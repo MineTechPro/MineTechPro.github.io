@@ -165,6 +165,102 @@ window.MINETECH_CONFIG = {
       }
     },
     {
+      id: "mining-ai-diag",
+      category: "mining",
+      code: "AI-DIAG",
+      image: "assets/images/mining-ai-diagnostics.jpg",
+      title: {
+        fa: "عیب‌یابی تخصصی هیدرولیک و مکانیک (تحلیل مدار LS/PC بیل ۴۵ تنی)",
+        en: "Senior Hydraulic & Mechanical AI Diagnostics (45T Excavator LS/PC Circuit)",
+        ar: "التشخيص الهندسي الذكي للهيدروليك والميكانيك (تحليل دائرة LS/PC لحفارة 45 طن)"
+      },
+      caption: {
+        fa: "نقشه‌برداری مهندسی از افت سرعت در دمای ۸۰ درجه روغن: تفکیک افت فشار پایلوت، نشت شاتل‌والو LS، اسپول رگولاتور PC/LS و فرسودگی روتیتینگ گروپ پیش از باز کردن پمپ.",
+        en: "Root-cause system mapping for hot-oil speed drop at 75–80°C: isolating Pilot Circuit decay, LS shuttle leakage, PC/LS regulator spool destroke & rotating group slippage before pulling the pump.",
+        ar: "تشخيص هندسي لهبوط السرعة عند 75-80°م: فصل هبوط ضغط البايلوت، تسرب صمامات LS، انحراف منظمات PC/LS وتآكل مجموعة الضخ قبل فك المضخة."
+      }
+    },
+    {
+      id: "mining-oa-reader",
+      category: "mining",
+      code: "OA-VISION",
+      image: "assets/images/mining-oa-report-reader.jpg",
+      title: {
+        fa: "خوانش تصویری برگه آزمایشگاه روغن و استخراج هشدارهای کلیدی (OA)",
+        en: "Vision AI Oil Lab Sheet Extraction & Automated Wear-Metal Alerts",
+        ar: "القراءة الذكية لتقارير مختبر الزيت واستخراج تنبيهات المعادن المتآكلة"
+      },
+      caption: {
+        fa: "تحلیل مستقیم عکس برگه روغن TOTAL RUBIA TIR 7400 در ۴۱ ساعت کارکرد: تشخیص فوری هشدار مس (28.23 ppm)، سرب (9.94 ppm) و سدیم (80.77 ppm) همراه با PQ و ویسکوزیته.",
+        en: "Direct photo parsing of a TOTAL RUBIA TIR 7400 oil report after 41h: instantly flagging Copper (28.23 ppm), Lead (9.94 ppm), Sodium (80.77 ppm), PQ index & 100°C viscosity.",
+        ar: "تحليل مباشر لصورة تقرير زيت TOTAL RUBIA TIR 7400 بعد 41 ساعة: رصد فوري لارتفاع النحاس (28.23 ppm) والرصاص (9.94 ppm) والصوديوم (80.77 ppm)."
+      }
+    },
+    {
+      id: "mining-oa-plan",
+      category: "mining",
+      code: "OA-RCA",
+      image: "assets/images/mining-oa-diagnosis-plan.jpg",
+      title: {
+        fa: "ریشه‌یابی تریبولوژیک نشت خنک‌کننده، خوردگی یاتاقان و برنامه راستی‌آزمایی",
+        en: "Tribological Root-Cause Diagnosis & Physical Verification Action Plan",
+        ar: "التشخيص التريبولوجي لتسرب سائل التبريد وتآكل المحامل وخطة التحقق الميداني"
+      },
+      caption: {
+        fa: "اثبات احتمال نشت آب رادیاتور علی‌رغم منفی‌بودن تست Crackle، تحلیل خوردگی شیمیایی یاتاقان‌های Cu/Pb در برابر کولر روغن و دستور تست فشار استاتیک، گلیکول و برش فیلتر (ASTM D6595).",
+        en: "Isolating coolant ingress despite negative Crackle test, distinguishing Cu/Pb bearing chemical corrosion from oil cooler leaching, and prescribing static pressure, glycol & ASTM D6595 filter cut-open checks.",
+        ar: "كشف تسرب سائل التبريد رغم سلبية اختبار الماء، وفصل التآكل الكيميائي لمحامل النحاس والرصاص عن مبرد الزيت مع خطة فحص الضغط وفحص الفلتر المجهري."
+      }
+    },
+    {
+      id: "mining-ecu-decode",
+      category: "mining",
+      code: "ECU-DTC",
+      image: "assets/images/mining-ecu-diagnosis.jpg",
+      title: {
+        fa: "سیستم دیاگ و ریشه‌یابی کدهای خطای ECU/DTC (کد CA2249 کوماتسو WA470-6)",
+        en: "ECU / DTC Fault Decoder & Root-Cause Ranking (Komatsu WA470-6 CA2249)",
+        ar: "نظام تشخيص وفك رموز أعطال ECU/DTC (الرمز CA2249 لجرافة كوماتسو WA470-6)"
+      },
+      caption: {
+        fa: "رمزگشایی دقیق کد CA2249 (معادل J1939 SPN 157 FMI 1/18) روی موتور SAA6D125E-5 با دسته‌بندی شرایط فیزیکی ریل مشترک HPCR و رتبه‌بندی ۶ سناریوی محتمل.",
+        en: "Full decoding of CA2249 (J1939 SPN 157 FMI 1/18) on Komatsu SAA6D125E-5 HPCR common-rail fuel system with physical vs. sensor separation and 6 probability-ranked failure scenarios.",
+        ar: "تحليل دقيق للرمز CA2249 (معيار J1939 SPN 157) لمحرك SAA6D125E-5 مع تصنيف الأعطال الفيزيائية للوقود وترتيب 6 سيناريوهات محتملة."
+      }
+    },
+    {
+      id: "mining-ecu-tree",
+      category: "mining",
+      code: "ECU-TREE",
+      image: "assets/images/mining-ecu-fault-tree.jpg",
+      title: {
+        fa: "درخت عیب‌یابی نقطه‌ای ECU (تست خلأ، لیمیتر ریل، ولتاژ ۵ ولت و برگشت انژکتور)",
+        en: "Point-by-Point ECU Workshop Fault Tree (Vacuum, Rail Limiter, 5V Ref & Spill Test)",
+        ar: "شجرة تشخيص الأعطال الميدانية خطوة بخطوة (فحص التفريغ، صمام الضغط، مرجع 5 فولت والراجع)"
+      },
+      caption: {
+        fa: "راهنمای عملی گام‌به‌گام با مقادیر دقیق شاپ‌منوال: خلأ زیر ۲۵ کیلوپاسکال، نشتی صفر میلی‌لیتر شیر لیمیتر، ولتاژ ۴.۷۵ تا ۵.۲۵ ولت سنسور و تست برگشت انژکتورها با Blanking Plugs.",
+        en: "Workshop step-by-step tree with exact shop-manual tolerances: suction vacuum <20–25 kPa, 0 mL/min rail limiter check, 4.75–5.25V sensor reference & injector return spill test.",
+        ar: "دليل ورشة خطوة بخطوة بقيم المصنع الدقيقة: تفريغ السحب دون 25 كيلوباسكال، فحص تسرب صمام الضغط، جهد 5 فولت وفحص راجع الحاقنات."
+      }
+    },
+    {
+      id: "mining-pm-service",
+      category: "mining",
+      code: "PM-WO",
+      image: "assets/images/mining-pm-service.jpg",
+      title: {
+        fa: "مدیریت سرویس‌های دوره‌ای (PM)، آلارم موعد، دستور کار و فهرست لوازم",
+        en: "Periodic Maintenance (PM) Tracking, Alarms, Work Orders & Service Kit BOM",
+        ar: "إدارة الصيانة الدورية (PM)، تنبيهات الموعد، أوامر العمل وقائمة القطع المطلوبة"
+      },
+      caption: {
+        fa: "پایش دقیق ساعت‌کار واقعی هر دستگاه (مثلاً بیل E01 / PC800)، هشدار هوشمند موعد سرویس، صدور دستور کار سرویس دوره‌ای و لیست دقیق فیلترها و روانکارهای مورد نیاز.",
+        en: "Exact SMU hour-meter tracking per machine (e.g. Excavator E01 / PC800), proactive PM alarms, automated service work orders, and exact filter/lubricant kit lists.",
+        ar: "تتبع دقيق لساعات التشغيل الفعلية لكل معدة، تنبيهات استباقية لموعد الصيانة، إصدار أوامر العمل وقائمة الفلاتر والزيوت المطلوبة."
+      }
+    },
+    {
       id: "mining-acoustic",
       category: "mining",
       code: "COMP-v7.1",

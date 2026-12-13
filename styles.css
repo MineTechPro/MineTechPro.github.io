@@ -966,7 +966,7 @@ html[dir="rtl"] .eyebrow {
 
 .module-tabs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-bottom: 1px solid var(--line-strong);
   background: var(--bg-steel);
 }
@@ -976,16 +976,17 @@ html[dir="rtl"] .eyebrow {
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-  padding: 15px 16px;
+  padding: 14px 15px;
   background: transparent;
   border: none;
   border-inline-end: 1px solid var(--line-subtle);
-  border-bottom: 2px solid transparent;
+  border-bottom: 1px solid var(--line-subtle);
+  box-shadow: inset 0 -2px 0 transparent;
   text-align: start;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, box-shadow 0.2s;
 }
 
-.module-tab-btn:last-child {
+.module-tab-btn:nth-child(5n) {
   border-inline-end: none;
 }
 
@@ -995,7 +996,7 @@ html[dir="rtl"] .eyebrow {
 
 .module-tab-btn.is-active {
   background: var(--bg-obsidian);
-  border-bottom-color: var(--amber);
+  box-shadow: inset 0 -2px 0 var(--amber);
 }
 
 .tab-code {
@@ -1288,8 +1289,61 @@ html[dir="rtl"] .eyebrow {
 }
 
 /* ============================================================================
-   SECTION 04: FIELD MOBILE ECOSYSTEM
+   SECTION 04: FIELD MOBILE ECOSYSTEM + PAPERLESS CALLOUT
    ============================================================================ */
+.paperless-banner {
+  border: 1px solid var(--line-strong);
+  border-inline-start: 3px solid var(--amber);
+  background: var(--bg-obsidian);
+  margin-bottom: 28px;
+}
+
+.paperless-main {
+  padding: clamp(20px, 2.8vw, 30px);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.paperless-main .body-copy {
+  margin-bottom: 0;
+}
+
+.paperless-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--bg-steel);
+}
+
+.paperless-pill {
+  padding: 18px 22px;
+  border-inline-end: 1px solid var(--line-subtle);
+}
+
+.paperless-pill:last-child {
+  border-inline-end: none;
+}
+
+.paperless-pill-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+.paperless-pill h4 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+  color: #ffffff;
+}
+
+.paperless-pill p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
 .mobile-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1367,7 +1421,184 @@ html[dir="rtl"] .eyebrow {
 }
 
 /* ============================================================================
-   SECTION 05: ENGINEERING DATASHEET (STANDARDS & OEM CATALOGS)
+   SECTION 05: ECONOMIC JUSTIFICATION (ROI) & COMPARATIVE MATRIX
+   ============================================================================ */
+.econ-manifesto {
+  padding: clamp(26px, 3.6vw, 44px);
+  background: linear-gradient(135deg, rgba(229, 160, 13, 0.08) 0%, rgba(15, 19, 24, 0.96) 55%, rgba(42, 157, 143, 0.08) 100%);
+  border: 1px solid var(--line-strong);
+  border-inline-start: 4px solid var(--amber);
+  margin-bottom: 32px;
+}
+
+.econ-headline {
+  font-size: clamp(22px, 2.8vw, 34px);
+  margin-bottom: 14px;
+  max-width: 980px;
+}
+
+.econ-manifesto-copy {
+  margin: 0;
+  font-size: clamp(15px, 1.35vw, 17px);
+  color: var(--ink-primary);
+  line-height: 1.9;
+  max-width: 1020px;
+}
+
+.econ-drivers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.econ-group {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-basalt);
+  display: flex;
+  flex-direction: column;
+}
+
+.econ-group-fleet {
+  border-top: 3px solid var(--amber);
+}
+
+.econ-group-plant {
+  border-top: 3px solid var(--teal);
+}
+
+.econ-group-head {
+  padding: 20px 24px;
+  background: var(--bg-steel);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.econ-group-head h3 {
+  margin: 10px 0 0;
+  font-size: 16.5px;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.econ-driver-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  padding: 17px 22px;
+  border-bottom: 1px solid var(--line-subtle);
+  align-items: start;
+}
+
+.econ-driver-row:last-child {
+  border-bottom: none;
+}
+
+.econ-driver-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--amber);
+  padding-top: 2px;
+}
+
+.econ-group-plant .econ-driver-num {
+  color: var(--teal-bright);
+}
+
+.econ-driver-row h4 {
+  margin: 0 0 6px;
+  font-size: 14.8px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.econ-driver-row p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.72;
+}
+
+.compare-panel {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-basalt);
+}
+
+.compare-head {
+  padding: clamp(20px, 3vw, 30px);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-steel);
+}
+
+.compare-head .body-copy {
+  margin-bottom: 0;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 15px 20px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line-subtle);
+  border-inline-end: 1px solid var(--line-subtle);
+  line-height: 1.7;
+}
+
+.compare-table th:last-child,
+.compare-table td:last-child {
+  border-inline-end: none;
+}
+
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table thead th {
+  background: #0c1015;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.compare-table thead th:last-child {
+  color: var(--amber);
+  background: rgba(229, 160, 13, 0.08);
+}
+
+.compare-table td.col-metric {
+  width: 24%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.compare-table td.col-trad {
+  width: 36%;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.compare-table td.col-mt {
+  width: 40%;
+  font-size: 13.8px;
+  color: var(--ink-primary);
+  background: rgba(229, 160, 13, 0.035);
+}
+
+/* ============================================================================
+   SECTION 06: ENGINEERING DATASHEET (STANDARDS & OEM CATALOGS)
    ============================================================================ */
 .datasheet-grid {
   display: grid;
@@ -1985,8 +2216,8 @@ html[dir="rtl"] .channel-value {
 .lightbox-shell {
   position: relative;
   z-index: 2;
-  width: min(1240px, 95vw);
-  max-height: 94dvh;
+  width: min(98vw, 1760px);
+  height: 96dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg-obsidian);
@@ -1997,8 +2228,12 @@ html[dir="rtl"] .channel-value {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--line-subtle);
+  background: var(--bg-basalt);
+  flex-shrink: 0;
 }
 
 .lightbox-meta {
@@ -2007,11 +2242,52 @@ html[dir="rtl"] .channel-value {
   gap: 12px;
 }
 
-.lb-close {
-  width: 36px;
-  height: 36px;
+.lb-zoom-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lb-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding-inline: 10px;
   background: var(--bg-steel);
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.lb-tool-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--bg-steel-hover);
+}
+
+.lb-zoom-level {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+  min-width: 48px;
+  text-align: center;
+}
+
+.lb-close {
+  width: 34px;
+  height: 34px;
+  background: var(--bg-steel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
   color: #ffffff;
   display: grid;
   place-items: center;
@@ -2022,31 +2298,74 @@ html[dir="rtl"] .channel-value {
   color: var(--amber);
 }
 
-.lightbox-stage {
+.lightbox-stage-wrap {
   position: relative;
   flex: 1;
   min-height: 0;
   background: #040507;
   display: flex;
+}
+
+.lightbox-stage {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 56px;
-  overflow: hidden;
+  padding: 14px 54px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-stage.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 20px;
+  cursor: grab;
+}
+
+.lightbox-stage.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.lightbox-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
 }
 
 .lightbox-stage img {
+  display: block;
   max-width: 100%;
-  max-height: 68dvh;
+  max-height: 76dvh;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  cursor: zoom-in;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.lightbox-stage.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+
+.lightbox-stage.is-dragging img {
+  cursor: grabbing;
 }
 
 .lb-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  z-index: 6;
   width: 42px;
   height: 42px;
-  background: rgba(15, 19, 24, 0.88);
+  background: rgba(15, 19, 24, 0.9);
   border: 1px solid var(--line-strong);
   color: #ffffff;
   display: grid;
@@ -2067,20 +2386,35 @@ html[dir="rtl"] .channel-value {
 }
 
 .lightbox-caption {
-  padding: 16px 20px;
+  padding: 12px 18px;
   border-top: 1px solid var(--line-subtle);
   background: var(--bg-basalt);
+  flex-shrink: 0;
+}
+
+.lb-caption-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
 }
 
 .lightbox-caption h4 {
-  margin: 0 0 5px;
-  font-size: 15.5px;
+  margin: 0;
+  font-size: 15px;
   color: #ffffff;
+}
+
+.lb-tip {
+  font-size: 11.8px;
+  color: var(--amber);
 }
 
 .lightbox-caption p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-secondary);
 }
 
@@ -2099,19 +2433,29 @@ html[dir="rtl"] .channel-value {
   }
 
   .module-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .module-tab-btn {
-    border-bottom: 1px solid var(--line-subtle);
+  .module-tab-btn:nth-child(5n) {
+    border-inline-end: 1px solid var(--line-subtle);
   }
 
   .module-stage,
   .heritage-grid,
+  .econ-drivers-grid,
   .datasheet-grid,
   .youtube-channel-panel,
   .contact-layout {
     grid-template-columns: 1fr;
+  }
+
+  .paperless-pills {
+    grid-template-columns: 1fr;
+  }
+
+  .paperless-pill {
+    border-inline-end: none;
+    border-bottom: 1px solid var(--line-subtle);
   }
 
   .module-stage-media,
@@ -2203,11 +2547,17 @@ html[dir="rtl"] .channel-value {
   }
 
   .lightbox-stage {
-    padding: 10px 10px;
+    padding: 10px;
+  }
+
+  .lb-open-raw span,
+  .lb-fit-btn,
+  .lb-tip {
+    display: none;
   }
 
   .lb-nav {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 }

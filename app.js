@@ -21,6 +21,14 @@
   // Lightbox state
   let lightboxItems = [];
   let lightboxIndex = 0;
+  let lbZoom = 1;
+  const LB_ZOOM_STEPS = [1, 1.45, 2.0, 2.5, 3.0];
+  let lbIsDragging = false;
+  let lbMovedDuringDrag = false;
+  let lbDragStartX = 0;
+  let lbDragStartY = 0;
+  let lbScrollStartX = 0;
+  let lbScrollStartY = 0;
 
   // DOM Elements
   const body = document.body;
@@ -57,11 +65,17 @@
   const lbCloseBtn = document.getElementById("lb-close");
   const lbPrevBtn = document.getElementById("lb-prev");
   const lbNextBtn = document.getElementById("lb-next");
+  const lbStage = document.getElementById("lb-stage");
   const lbImg = document.getElementById("lb-img");
   const lbCode = document.getElementById("lb-code");
   const lbCounter = document.getElementById("lb-counter");
   const lbTitle = document.getElementById("lb-title");
   const lbDesc = document.getElementById("lb-desc");
+  const lbZoomInBtn = document.getElementById("lb-zoom-in");
+  const lbZoomOutBtn = document.getElementById("lb-zoom-out");
+  const lbZoomResetBtn = document.getElementById("lb-zoom-reset");
+  const lbZoomLevelEl = document.getElementById("lb-zoom-level");
+  const lbOpenRawLink = document.getElementById("lb-open-raw");
 
   /* --------------------------------------------------------------------------
      HELPERS
@@ -247,12 +261,19 @@
     renderExtractionStage();
   }
 
+  function getTabImages(tab) {
+    if (!tab) return [];
+    if (Array.isArray(tab.images) && tab.images.length > 0) return tab.images;
+    return tab.secondaryImage ? [tab.image, tab.secondaryImage] : [tab.image];
+  }
+
   function renderExtractionStage() {
     const tabs = dict().extraction.tabs;
     const tab = tabs[activeExtractionIdx] || tabs[0];
     if (!tab) return;
 
-    const images = tab.secondaryImage ? [tab.image, tab.secondaryImage] : [tab.image];
+    const images = getTabImages(tab);
+    if (activeExtractionSubView >= images.length) activeExtractionSubView = 0;
     const currentSrc = images[activeExtractionSubView] || images[0];
 
     extCodeEl.textContent = tab.code;
@@ -264,11 +285,22 @@
 
     if (images.length > 1) {
       extScreenSwitchEl.hidden = false;
+      extScreenSwitchEl.innerHTML = images
+        .map(
+          (_, idx) => `
+        <button type="button" class="sub-screen-btn ${idx === activeExtractionSubView ? "is-active" : ""}" data-idx="${idx}" dir="ltr">VIEW 0${idx + 1}</button>
+      `
+        )
+        .join("");
       extScreenSwitchEl.querySelectorAll(".sub-screen-btn").forEach((b) => {
-        b.classList.toggle("is-active", Number(b.dataset.idx) === activeExtractionSubView);
+        b.addEventListener("click", () => {
+          activeExtractionSubView = Number(b.dataset.idx);
+          renderExtractionStage();
+        });
       });
     } else {
       extScreenSwitchEl.hidden = true;
+      extScreenSwitchEl.innerHTML = "";
     }
   }
 
@@ -302,7 +334,23 @@
   }
 
   function renderMobile() {
-    const screens = dict().mobile.screens;
+    const mob = dict().mobile;
+    const pillsEl = document.getElementById("mobile-paperless-pills");
+    if (pillsEl && mob.paperlessHighlights) {
+      pillsEl.innerHTML = mob.paperlessHighlights
+        .map(
+          (p) => `
+        <div class="paperless-pill">
+          <span class="paperless-pill-num" dir="ltr">${escapeHtml(p.num)}</span>
+          <h4>${escapeHtml(p.title)}</h4>
+          <p>${escapeHtml(p.desc)}</p>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    const screens = mob.screens;
     document.getElementById("mobile-grid").innerHTML = screens
       .map(
         (s, idx) => `
@@ -330,6 +378,49 @@
     `
       )
       .join("");
+  }
+
+  function renderEconomics() {
+    const ec = dict().economics;
+    if (!ec) return;
+
+    const renderList = (elId, items) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = items
+        .map(
+          (it) => `
+        <div class="econ-driver-row">
+          <span class="econ-driver-num" dir="ltr">${escapeHtml(it.num)}</span>
+          <div>
+            <h4>${escapeHtml(it.title)}</h4>
+            <p>${escapeHtml(it.desc)}</p>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    };
+
+    renderList("econ-fleet-list", ec.fleetDrivers);
+    renderList("econ-plant-list", ec.plantDrivers);
+
+    const headRow = document.getElementById("econ-compare-head");
+    const bodyEl = document.getElementById("econ-compare-body");
+    if (headRow && bodyEl) {
+      headRow.innerHTML = ec.compareCols.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+      bodyEl.innerHTML = ec.compareRows
+        .map(
+          (r) => `
+        <tr>
+          <td class="col-metric">${escapeHtml(r.metric)}</td>
+          <td class="col-trad">${escapeHtml(r.traditional)}</td>
+          <td class="col-mt">${escapeHtml(r.minetech)}</td>
+        </tr>
+      `
+        )
+        .join("");
+    }
   }
 
   function renderStandards() {
@@ -547,8 +638,38 @@
   }
 
   /* --------------------------------------------------------------------------
-     LIGHTBOX VIEWER
+     HIGH-PRECISION ZOOMABLE LIGHTBOX VIEWER (UP TO 300% + DRAG PAN)
      -------------------------------------------------------------------------- */
+  function applyLightboxZoom(newZoom) {
+    lbZoom = Math.max(1, Math.min(3.2, Number(newZoom.toFixed(2))));
+
+    if (lbZoom <= 1.01) {
+      lbZoom = 1;
+      lbStage.classList.remove("is-zoomed", "is-dragging");
+      lbImg.style.width = "";
+      lbImg.style.height = "";
+      lbZoomLevelEl.textContent = "FIT";
+      lbStage.scrollTo({ left: 0, top: 0 });
+      return;
+    }
+
+    lbStage.classList.add("is-zoomed");
+    const baseW = Math.max(lbImg.naturalWidth || 1024, Math.min(window.innerWidth * 0.9, 1180));
+    lbImg.style.width = Math.round(baseW * lbZoom) + "px";
+    lbImg.style.height = "auto";
+    lbZoomLevelEl.textContent = Math.round(lbZoom * 100) + "%";
+  }
+
+  function stepLightboxZoom(direction) {
+    if (direction > 0) {
+      const next = LB_ZOOM_STEPS.find((z) => z > lbZoom + 0.05);
+      applyLightboxZoom(next || LB_ZOOM_STEPS[LB_ZOOM_STEPS.length - 1]);
+    } else {
+      const prevList = LB_ZOOM_STEPS.filter((z) => z < lbZoom - 0.05);
+      applyLightboxZoom(prevList.length ? prevList[prevList.length - 1] : 1);
+    }
+  }
+
   function openLightbox(items, startIndex) {
     lightboxItems = items;
     lightboxIndex = startIndex || 0;
@@ -559,6 +680,7 @@
   }
 
   function closeLightbox() {
+    applyLightboxZoom(1);
     lightboxEl.classList.remove("is-open");
     lightboxEl.setAttribute("aria-hidden", "true");
     body.classList.remove("lightbox-open");
@@ -567,8 +689,10 @@
   function updateLightboxSlide() {
     const item = lightboxItems[lightboxIndex];
     if (!item) return;
+    applyLightboxZoom(1);
     lbImg.src = item.src;
     lbImg.alt = item.title || "MineTech Pro";
+    if (lbOpenRawLink) lbOpenRawLink.href = item.src;
     lbCode.textContent = item.code || "MINETECH PRO";
     lbCounter.textContent =
       lightboxItems.length > 1
@@ -617,6 +741,7 @@
     renderExtractionTabs();
     renderPlant();
     renderMobile();
+    renderEconomics();
     renderStandards();
     renderGallery();
     renderVideos();
@@ -663,18 +788,10 @@
     brandHomeBtn.addEventListener("click", lockToPanorama);
     footerPanoramaBtn.addEventListener("click", lockToPanorama);
 
-    // Extraction sub-view toggle (VIEW 01 / VIEW 02) & zoom
-    extScreenSwitchEl.querySelectorAll(".sub-screen-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeExtractionSubView = Number(btn.dataset.idx);
-        renderExtractionStage();
-      });
-    });
-
     const openExtractionZoom = () => {
       const tab = dict().extraction.tabs[activeExtractionIdx];
       if (!tab) return;
-      const imgs = tab.secondaryImage ? [tab.image, tab.secondaryImage] : [tab.image];
+      const imgs = getTabImages(tab);
       const items = imgs.map((src) => ({
         src,
         code: tab.code,
@@ -709,11 +826,67 @@
       });
     });
 
-    // Lightbox events
+    // Lightbox events & zoom/pan controls
     lbCloseBtn.addEventListener("click", closeLightbox);
     lbBackdrop.addEventListener("click", closeLightbox);
     lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
     lbNextBtn.addEventListener("click", () => stepLightbox(1));
+    lbZoomInBtn.addEventListener("click", () => stepLightboxZoom(1));
+    lbZoomOutBtn.addEventListener("click", () => stepLightboxZoom(-1));
+    lbZoomResetBtn.addEventListener("click", () => applyLightboxZoom(1));
+
+    // Click image to toggle 200% reading zoom (ignore after drag)
+    lbImg.addEventListener("click", () => {
+      if (lbMovedDuringDrag) {
+        lbMovedDuringDrag = false;
+        return;
+      }
+      if (lbZoom <= 1.01) {
+        applyLightboxZoom(2.0);
+      } else {
+        applyLightboxZoom(1);
+      }
+    });
+
+    // Mouse wheel zoom inside lightbox stage
+    lbStage.addEventListener(
+      "wheel",
+      (e) => {
+        if (!lightboxEl.classList.contains("is-open")) return;
+        if (e.ctrlKey || lbZoom <= 1.01) {
+          e.preventDefault();
+          stepLightboxZoom(e.deltaY < 0 ? 1 : -1);
+        }
+      },
+      { passive: false }
+    );
+
+    // Drag-to-pan when zoomed in
+    lbStage.addEventListener("mousedown", (e) => {
+      if (lbZoom <= 1.01 || e.button !== 0) return;
+      lbIsDragging = true;
+      lbMovedDuringDrag = false;
+      lbDragStartX = e.clientX;
+      lbDragStartY = e.clientY;
+      lbScrollStartX = lbStage.scrollLeft;
+      lbScrollStartY = lbStage.scrollTop;
+      lbStage.classList.add("is-dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!lbIsDragging) return;
+      const dx = e.clientX - lbDragStartX;
+      const dy = e.clientY - lbDragStartY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lbMovedDuringDrag = true;
+      lbStage.scrollLeft = lbScrollStartX - dx;
+      lbStage.scrollTop = lbScrollStartY - dy;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!lbIsDragging) return;
+      lbIsDragging = false;
+      lbStage.classList.remove("is-dragging");
+    });
 
     // Keyboard navigation
     document.addEventListener("keydown", (e) => {
@@ -726,6 +899,9 @@
       } else if (lightboxEl.classList.contains("is-open")) {
         if (e.key === "ArrowLeft") stepLightbox(-1);
         if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "+" || e.key === "=") stepLightboxZoom(1);
+        if (e.key === "-") stepLightboxZoom(-1);
+        if (e.key === "0") applyLightboxZoom(1);
       }
     });
 
