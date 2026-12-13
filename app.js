@@ -1,0 +1,683 @@
+/**
+ * ============================================================================
+ * MINETECH PRO — INTERACTIVE CONTROLLER
+ * Handles Pure Panorama Cover Mode, International Architectural Overlay Menu,
+ * Trilingual (FA / EN / AR) Rendering, Extraction Explorer, Gallery & Lightbox.
+ * ============================================================================
+ */
+(function () {
+  "use strict";
+
+  const CFG = window.MINETECH_CONFIG;
+  const I18N = window.MINETECH_I18N;
+
+  let currentLang = "fa";
+  let activeExtractionIdx = 0;
+  let activeExtractionSubView = 0;
+  let activeGalleryFilter = "all";
+  let activeHoveredChapter = 0;
+
+  // Lightbox state
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+
+  // DOM Elements
+  const body = document.body;
+  const siteContent = document.getElementById("site-content");
+  const archMenu = document.getElementById("arch-menu");
+  const menuOpenBtn = document.getElementById("menu-open-btn");
+  const menuCloseBtn = document.getElementById("menu-close-btn");
+  const coverEnterBtn = document.getElementById("cover-enter-btn");
+  const returnPanoramaBtn = document.getElementById("return-panorama-btn");
+  const brandHomeBtn = document.getElementById("brand-home-btn");
+  const menuViewAllBtn = document.getElementById("menu-view-all-btn");
+  const menuReturnCoverBtn = document.getElementById("menu-return-cover-btn");
+  const footerPanoramaBtn = document.getElementById("footer-panorama-btn");
+
+  const chapterListEl = document.getElementById("arch-chapter-list");
+  const previewNumEl = document.getElementById("arch-preview-num");
+  const previewImgEl = document.getElementById("arch-preview-img");
+  const previewTitleEl = document.getElementById("arch-preview-title");
+  const previewSubEl = document.getElementById("arch-preview-sub");
+
+  // Extraction Explorer DOM
+  const extTabsEl = document.getElementById("extraction-tabs");
+  const extCodeEl = document.getElementById("ext-stage-code");
+  const extImgEl = document.getElementById("ext-stage-img");
+  const extScreenSwitchEl = document.getElementById("ext-screen-switch");
+  const extHeadlineEl = document.getElementById("ext-stage-headline");
+  const extDescEl = document.getElementById("ext-stage-desc");
+  const extSpecsEl = document.getElementById("ext-stage-specs");
+  const extZoomBtn = document.getElementById("ext-zoom-btn");
+
+  // Lightbox DOM
+  const lightboxEl = document.getElementById("lightbox");
+  const lbBackdrop = document.getElementById("lightbox-backdrop");
+  const lbCloseBtn = document.getElementById("lb-close");
+  const lbPrevBtn = document.getElementById("lb-prev");
+  const lbNextBtn = document.getElementById("lb-next");
+  const lbImg = document.getElementById("lb-img");
+  const lbCode = document.getElementById("lb-code");
+  const lbCounter = document.getElementById("lb-counter");
+  const lbTitle = document.getElementById("lb-title");
+  const lbDesc = document.getElementById("lb-desc");
+
+  /* --------------------------------------------------------------------------
+     HELPERS
+     -------------------------------------------------------------------------- */
+  function getByPath(obj, path) {
+    return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : ""), obj);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function dict() {
+    return I18N[currentLang] || I18N.fa;
+  }
+
+  /* --------------------------------------------------------------------------
+     COVER MODE & ARCHITECTURAL OVERLAY MENU
+     -------------------------------------------------------------------------- */
+  function openMenu() {
+    archMenu.classList.add("is-open");
+    archMenu.setAttribute("aria-hidden", "false");
+    menuOpenBtn.setAttribute("aria-expanded", "true");
+    body.classList.add("menu-open");
+    updateMenuPreview(activeHoveredChapter);
+  }
+
+  function closeMenu() {
+    archMenu.classList.remove("is-open");
+    archMenu.setAttribute("aria-hidden", "true");
+    menuOpenBtn.setAttribute("aria-expanded", "false");
+    body.classList.remove("menu-open");
+  }
+
+  function unlockSite(targetSectionId) {
+    const wasLocked = body.classList.contains("cover-locked");
+    body.classList.remove("cover-locked");
+    siteContent.setAttribute("aria-hidden", "false");
+    closeMenu();
+
+    requestAnimationFrame(() => {
+      if (targetSectionId) {
+        const el = document.getElementById(targetSectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: wasLocked ? "auto" : "smooth", block: "start" });
+          history.replaceState(null, "", "#" + targetSectionId);
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+  }
+
+  function lockToPanorama() {
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    body.classList.add("cover-locked");
+    siteContent.setAttribute("aria-hidden", "true");
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     RENDER ARCHITECTURAL MENU CHAPTERS & CONTEXTUAL PREVIEW
+     -------------------------------------------------------------------------- */
+  function renderMenuChapters() {
+    const chapters = dict().nav.chapters;
+    chapterListEl.innerHTML = chapters
+      .map(
+        (ch, idx) => `
+      <li class="arch-chapter-item">
+        <button type="button" class="arch-chapter-btn ${idx === activeHoveredChapter ? "is-hovered" : ""}" data-chapter-idx="${idx}" data-target="${ch.id}">
+          <span class="arch-num" dir="ltr">${escapeHtml(ch.num)}</span>
+          <span class="arch-chapter-copy">
+            <span class="arch-chapter-title">${escapeHtml(ch.title)}</span>
+            <span class="arch-chapter-sub">${escapeHtml(ch.subtitle)}</span>
+          </span>
+          <svg class="arch-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </li>
+    `
+      )
+      .join("");
+
+    chapterListEl.querySelectorAll(".arch-chapter-btn").forEach((btn) => {
+      const idx = Number(btn.dataset.chapterIdx);
+      btn.addEventListener("mouseenter", () => updateMenuPreview(idx));
+      btn.addEventListener("focus", () => updateMenuPreview(idx));
+      btn.addEventListener("click", () => unlockSite(btn.dataset.target));
+    });
+
+    updateMenuPreview(activeHoveredChapter);
+  }
+
+  function updateMenuPreview(idx) {
+    const chapters = dict().nav.chapters;
+    const ch = chapters[idx] || chapters[0];
+    if (!ch) return;
+    activeHoveredChapter = idx;
+
+    chapterListEl.querySelectorAll(".arch-chapter-btn").forEach((btn, i) => {
+      btn.classList.toggle("is-hovered", i === idx);
+    });
+
+    previewNumEl.textContent = ch.num;
+    previewTitleEl.textContent = ch.title;
+    previewSubEl.textContent = ch.subtitle;
+    if (previewImgEl.getAttribute("src") !== ch.image) {
+      previewImgEl.style.opacity = "0.25";
+      previewImgEl.src = ch.image;
+      previewImgEl.onload = () => {
+        previewImgEl.style.opacity = "1";
+      };
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     RENDER SECTIONS
+     -------------------------------------------------------------------------- */
+  function renderHeritage() {
+    const h = dict().heritage;
+    const statsEl = document.getElementById("heritage-stats");
+    statsEl.innerHTML = h.stats
+      .map(
+        (s) => `
+      <div class="spec-cell">
+        <div class="spec-val-row">
+          <span class="spec-val" dir="ltr">${escapeHtml(s.value)}</span>
+          <span class="spec-unit">${escapeHtml(s.unit)}</span>
+        </div>
+        <div class="spec-label">${escapeHtml(s.label)}</div>
+      </div>
+    `
+      )
+      .join("");
+
+    const pillarsEl = document.getElementById("heritage-pillars");
+    pillarsEl.innerHTML = h.pillars
+      .map(
+        (p) => `
+      <div class="pillar-row">
+        <div class="pillar-row-head">
+          <span class="mono-tag" dir="ltr">${escapeHtml(p.code)}</span>
+          <h4>${escapeHtml(p.title)}</h4>
+        </div>
+        <p>${escapeHtml(p.desc)}</p>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  function renderExtractionTabs() {
+    const tabs = dict().extraction.tabs;
+    extTabsEl.innerHTML = tabs
+      .map(
+        (t, idx) => `
+      <button type="button" role="tab" aria-selected="${idx === activeExtractionIdx}" class="module-tab-btn ${idx === activeExtractionIdx ? "is-active" : ""}" data-tab-idx="${idx}">
+        <span class="tab-code" dir="ltr">${escapeHtml(t.code)}</span>
+        <span class="tab-name">${escapeHtml(t.name)}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    extTabsEl.querySelectorAll(".module-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeExtractionIdx = Number(btn.dataset.tabIdx);
+        activeExtractionSubView = 0;
+        renderExtractionTabs();
+        renderExtractionStage();
+      });
+    });
+
+    renderExtractionStage();
+  }
+
+  function renderExtractionStage() {
+    const tabs = dict().extraction.tabs;
+    const tab = tabs[activeExtractionIdx] || tabs[0];
+    if (!tab) return;
+
+    const images = tab.secondaryImage ? [tab.image, tab.secondaryImage] : [tab.image];
+    const currentSrc = images[activeExtractionSubView] || images[0];
+
+    extCodeEl.textContent = tab.code;
+    extImgEl.src = currentSrc;
+    extImgEl.alt = tab.headline;
+    extHeadlineEl.textContent = tab.headline;
+    extDescEl.textContent = tab.desc;
+    extSpecsEl.innerHTML = tab.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+
+    if (images.length > 1) {
+      extScreenSwitchEl.hidden = false;
+      extScreenSwitchEl.querySelectorAll(".sub-screen-btn").forEach((b) => {
+        b.classList.toggle("is-active", Number(b.dataset.idx) === activeExtractionSubView);
+      });
+    } else {
+      extScreenSwitchEl.hidden = true;
+    }
+  }
+
+  function renderPlant() {
+    const p = dict().plant;
+    document.getElementById("plant-twin-metrics").innerHTML = p.featuredTwinMetrics
+      .map(
+        (m) => `
+      <div class="plant-metric-cell">
+        <span class="plant-metric-k" dir="ltr">${escapeHtml(m.k)}</span>
+        <span class="plant-metric-v">${escapeHtml(m.v)}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("plant-cards-grid").innerHTML = p.cards
+      .map(
+        (c) => `
+      <article class="plant-card">
+        <div class="plant-card-meta">
+          <span class="mono-tag mono-teal" dir="ltr">${escapeHtml(c.code)}</span>
+          <span class="plant-card-std" dir="ltr">${escapeHtml(c.standard)}</span>
+        </div>
+        <h3>${escapeHtml(c.title)}</h3>
+        <p>${escapeHtml(c.desc)}</p>
+      </article>
+    `
+      )
+      .join("");
+  }
+
+  function renderMobile() {
+    const screens = dict().mobile.screens;
+    document.getElementById("mobile-grid").innerHTML = screens
+      .map(
+        (s, idx) => `
+      <article class="mobile-card">
+        <div class="mobile-bezel">
+          <img
+            src="${escapeHtml(s.image)}"
+            alt="${escapeHtml(s.title)}"
+            class="clickable-zoom"
+            data-zoom-src="${escapeHtml(s.image)}"
+            data-zoom-code="MOBILE-0${idx + 1}"
+            data-zoom-title="${escapeHtml(s.title)}"
+            data-zoom-desc="${escapeHtml(s.points.join(" • "))}"
+            loading="lazy"
+          >
+        </div>
+        <div class="mobile-card-body">
+          <span class="mobile-tag">${escapeHtml(s.tag)}</span>
+          <h3>${escapeHtml(s.title)}</h3>
+          <ul class="mobile-points">
+            ${s.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+          </ul>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+  }
+
+  function renderStandards() {
+    const st = dict().standards;
+    document.getElementById("standards-list").innerHTML = st.standardsList
+      .map(
+        (row) => `
+      <div class="data-row">
+        <span class="data-key" dir="ltr">${escapeHtml(row.code)}</span>
+        <span class="data-val">${escapeHtml(row.desc)}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("oem-list").innerHTML = st.oemGroups
+      .map(
+        (row) => `
+      <div class="data-row">
+        <span class="data-key" dir="ltr">${escapeHtml(row.brand)}</span>
+        <span class="data-val">${escapeHtml(row.detail)}</span>
+      </div>
+    `
+      )
+      .join("");
+
+    document.getElementById("arch-specs").innerHTML = st.archSpecs
+      .map(
+        (sp) => `
+      <div class="arch-spec-cell">
+        <strong>${escapeHtml(sp.k)}</strong>
+        <span>${escapeHtml(sp.v)}</span>
+      </div>
+    `
+      )
+      .join("");
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById("gallery-grid");
+    const items = CFG.gallery.filter(
+      (item) => activeGalleryFilter === "all" || item.category === activeGalleryFilter
+    );
+
+    grid.innerHTML = items
+      .map((item, idx) => {
+        const title = item.title[currentLang] || item.title.fa;
+        const caption = item.caption[currentLang] || item.caption.fa;
+        return `
+        <article class="gallery-card ${item.category === "mobile" ? "is-mobile-card" : ""}" data-gal-idx="${idx}" tabindex="0" role="button">
+          <div class="gallery-thumb">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}" loading="lazy">
+            <span class="gallery-thumb-code" dir="ltr">${escapeHtml(item.code)}</span>
+          </div>
+          <div class="gallery-card-body">
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(caption)}</p>
+          </div>
+        </article>
+      `;
+      })
+      .join("");
+
+    grid.querySelectorAll(".gallery-card").forEach((card) => {
+      const openCard = () => {
+        const idx = Number(card.dataset.galIdx);
+        const mapped = items.map((it) => ({
+          src: it.image,
+          code: it.code,
+          title: it.title[currentLang] || it.title.fa,
+          desc: it.caption[currentLang] || it.caption.fa
+        }));
+        openLightbox(mapped, idx);
+      };
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
+        }
+      });
+    });
+  }
+
+  function renderVideos() {
+    const vDict = dict().videos;
+    document.getElementById("yt-topics-list").innerHTML = vDict.topics
+      .map((t) => `<li>${escapeHtml(t)}</li>`)
+      .join("");
+
+    const embedGrid = document.getElementById("videos-embed-grid");
+    const activeVideos = (CFG.videos || []).filter((v) => v.youtubeId && v.youtubeId.trim().length > 0);
+
+    if (activeVideos.length === 0) {
+      embedGrid.hidden = true;
+      embedGrid.innerHTML = "";
+      return;
+    }
+
+    embedGrid.hidden = false;
+    embedGrid.innerHTML = activeVideos
+      .map((v) => {
+        const title = (v.title && (v.title[currentLang] || v.title.fa)) || "";
+        const summary = (v.summary && (v.summary[currentLang] || v.summary.fa)) || "";
+        const thumb = v.thumbnail || `https://i.ytimg.com/vi/${encodeURIComponent(v.youtubeId)}/hqdefault.jpg`;
+        return `
+        <article class="video-embed-card">
+          <div class="video-facade" data-yt-id="${escapeHtml(v.youtubeId)}">
+            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(title)}" loading="lazy">
+            <button type="button" class="video-play-btn" aria-label="${escapeHtml(vDict.watchBtn)}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="8,5 19,12 8,19"/>
+              </svg>
+            </button>
+          </div>
+          <div class="video-embed-body">
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(summary)}</p>
+          </div>
+        </article>
+      `;
+      })
+      .join("");
+
+    embedGrid.querySelectorAll(".video-facade").forEach((facade) => {
+      facade.addEventListener("click", () => {
+        const id = facade.dataset.ytId;
+        facade.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="MineTech Pro Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      });
+    });
+  }
+
+  function applyContactConfig() {
+    const c = CFG.contact;
+    const ytLink = document.getElementById("yt-channel-link");
+    if (ytLink) ytLink.href = c.youtubeChannelUrl;
+
+    const phone = document.getElementById("contact-phone");
+    if (phone) {
+      phone.href = "tel:" + c.phoneRaw;
+      phone.querySelector(".channel-value").textContent = c.phoneDisplay;
+    }
+    const tg = document.getElementById("contact-telegram");
+    if (tg) {
+      tg.href = c.telegramUrl;
+      tg.querySelector(".channel-value").textContent = c.telegramUrl.replace(/^https?:\/\//, "");
+    }
+    const wa = document.getElementById("contact-whatsapp");
+    if (wa) {
+      wa.href = c.whatsappUrl;
+    }
+    const em = document.getElementById("contact-email");
+    if (em) {
+      em.href = "mailto:" + c.email;
+      em.querySelector(".channel-value").textContent = c.email;
+    }
+    const yt = document.getElementById("contact-youtube");
+    if (yt) {
+      yt.href = c.youtubeChannelUrl;
+      yt.querySelector(".channel-value").textContent = "youtube.com/" + c.youtubeHandle;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     LIGHTBOX VIEWER
+     -------------------------------------------------------------------------- */
+  function openLightbox(items, startIndex) {
+    lightboxItems = items;
+    lightboxIndex = startIndex || 0;
+    updateLightboxSlide();
+    lightboxEl.classList.add("is-open");
+    lightboxEl.setAttribute("aria-hidden", "false");
+    body.classList.add("lightbox-open");
+  }
+
+  function closeLightbox() {
+    lightboxEl.classList.remove("is-open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+    body.classList.remove("lightbox-open");
+  }
+
+  function updateLightboxSlide() {
+    const item = lightboxItems[lightboxIndex];
+    if (!item) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.title || "MineTech Pro";
+    lbCode.textContent = item.code || "MINETECH PRO";
+    lbCounter.textContent =
+      lightboxItems.length > 1
+        ? `${String(lightboxIndex + 1).padStart(2, "0")} / ${String(lightboxItems.length).padStart(2, "0")}`
+        : "";
+    lbTitle.textContent = item.title || "";
+    lbDesc.textContent = item.desc || "";
+    lbPrevBtn.style.display = lightboxItems.length > 1 ? "grid" : "none";
+    lbNextBtn.style.display = lightboxItems.length > 1 ? "grid" : "none";
+  }
+
+  function stepLightbox(delta) {
+    if (lightboxItems.length <= 1) return;
+    lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+    updateLightboxSlide();
+  }
+
+  /* --------------------------------------------------------------------------
+     LANGUAGE APPLICATION (FA / EN / AR)
+     -------------------------------------------------------------------------- */
+  function setLanguage(lang) {
+    if (!I18N[lang]) lang = "fa";
+    currentLang = lang;
+    try {
+      localStorage.setItem("minetech_lang", lang);
+    } catch (_) {}
+
+    const d = dict();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = d.dir;
+    document.title = d.pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", d.metaDescription);
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.lang === lang);
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const val = getByPath(d, el.dataset.i18n);
+      if (typeof val === "string") el.textContent = val;
+    });
+
+    renderMenuChapters();
+    renderHeritage();
+    renderExtractionTabs();
+    renderPlant();
+    renderMobile();
+    renderStandards();
+    renderGallery();
+    renderVideos();
+    bindStaticZoomTriggers();
+  }
+
+  function bindStaticZoomTriggers() {
+    document.querySelectorAll(".clickable-zoom").forEach((img) => {
+      if (img.dataset.zoomBound) return;
+      img.dataset.zoomBound = "1";
+      img.addEventListener("click", () => {
+        const src = img.dataset.zoomSrc || img.src;
+        const code = img.dataset.zoomCode || "MINETECH PRO";
+        const found = CFG.gallery.find((g) => g.image === src);
+        const title =
+          img.dataset.zoomTitle ||
+          (found ? found.title[currentLang] || found.title.fa : img.alt);
+        const desc =
+          img.dataset.zoomDesc ||
+          (found ? found.caption[currentLang] || found.caption.fa : "");
+        openLightbox([{ src, code, title, desc }], 0);
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     EVENT WIRING & BOOTSTRAP
+     -------------------------------------------------------------------------- */
+  function init() {
+    applyContactConfig();
+
+    // Language buttons (in both top bar and architectural overlay menu)
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    // Menu & Panorama triggers
+    coverEnterBtn.addEventListener("click", openMenu);
+    menuOpenBtn.addEventListener("click", openMenu);
+    menuCloseBtn.addEventListener("click", closeMenu);
+    menuViewAllBtn.addEventListener("click", () => unlockSite("heritage"));
+    menuReturnCoverBtn.addEventListener("click", lockToPanorama);
+    returnPanoramaBtn.addEventListener("click", lockToPanorama);
+    brandHomeBtn.addEventListener("click", lockToPanorama);
+    footerPanoramaBtn.addEventListener("click", lockToPanorama);
+
+    // Extraction sub-view toggle (VIEW 01 / VIEW 02) & zoom
+    extScreenSwitchEl.querySelectorAll(".sub-screen-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeExtractionSubView = Number(btn.dataset.idx);
+        renderExtractionStage();
+      });
+    });
+
+    const openExtractionZoom = () => {
+      const tab = dict().extraction.tabs[activeExtractionIdx];
+      if (!tab) return;
+      const imgs = tab.secondaryImage ? [tab.image, tab.secondaryImage] : [tab.image];
+      const items = imgs.map((src) => ({
+        src,
+        code: tab.code,
+        title: tab.headline,
+        desc: tab.desc
+      }));
+      openLightbox(items, activeExtractionSubView);
+    };
+
+    extZoomBtn.addEventListener("click", openExtractionZoom);
+    extImgEl.addEventListener("click", openExtractionZoom);
+
+    // Gallery filters
+    document.querySelectorAll("#gallery-filters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeGalleryFilter = btn.dataset.filter;
+        document.querySelectorAll("#gallery-filters .filter-btn").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderGallery();
+      });
+    });
+
+    // Lightbox events
+    lbCloseBtn.addEventListener("click", closeLightbox);
+    lbBackdrop.addEventListener("click", closeLightbox);
+    lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
+    lbNextBtn.addEventListener("click", () => stepLightbox(1));
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lightboxEl.classList.contains("is-open")) {
+          closeLightbox();
+        } else if (archMenu.classList.contains("is-open")) {
+          closeMenu();
+        }
+      } else if (lightboxEl.classList.contains("is-open")) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      }
+    });
+
+    // Load saved language or default to Persian (fa)
+    let savedLang = "fa";
+    try {
+      const stored = localStorage.getItem("minetech_lang");
+      if (stored && I18N[stored]) savedLang = stored;
+    } catch (_) {}
+    setLanguage(savedLang);
+
+    // Respect direct section hashes if someone shares a deep link (e.g. #plant)
+    const initialHash = window.location.hash.replace("#", "").trim();
+    if (initialHash && document.getElementById(initialHash)) {
+      unlockSite(initialHash);
+    }
+  }
+
+  init();
+})();
