@@ -36,27 +36,27 @@
    */
   const KEYFRAMES = [
     // 0.0s — Establishing Wide Sunset Panorama (curtains parting)
-    { t: 0.0,  fx: 0.50, fy: 0.49, zoom: 1.07, roll:  0.000, px: -0.008, py:  0.004 },
-    // 3.2s — Aggressive aerial push-in toward open-pit rim
-    { t: 3.2,  fx: 0.62, fy: 0.54, zoom: 1.44, roll:  0.024, px:  0.018, py: -0.010 },
+    { t: 0.0,  fx: 0.50, fy: 0.49, zoom: 1.06, roll:  0.000, px: -0.008, py:  0.004 },
+    // 3.2s — Aerial push-in toward open-pit rim
+    { t: 3.2,  fx: 0.62, fy: 0.54, zoom: 1.32, roll:  0.022, px:  0.018, py: -0.010 },
     // 6.4s — Swoop deep into Open-Pit Crater locking onto Hydraulic Shovel (0.79, 0.69)
-    { t: 6.4,  fx: 0.77, fy: 0.67, zoom: 2.18, roll:  0.044, px:  0.036, py: -0.018 },
+    { t: 6.4,  fx: 0.77, fy: 0.67, zoom: 1.66, roll:  0.038, px:  0.036, py: -0.018 },
     // 9.4s — Dramatic slow-mo orbit over Pit Shovel, Loading Truck & Drill Rig
-    { t: 9.4,  fx: 0.73, fy: 0.71, zoom: 2.24, roll:  0.018, px: -0.024, py: -0.012 },
-    // 12.6s — Banking chase up the Haul Road past Heavy Mining Dump Trucks (0.67 -> 0.56)
-    { t: 12.6, fx: 0.58, fy: 0.71, zoom: 2.02, roll: -0.036, px: -0.034, py:  0.014 },
+    { t: 9.4,  fx: 0.73, fy: 0.71, zoom: 1.68, roll:  0.016, px: -0.024, py: -0.012 },
+    // 12.6s — Banking chase up the Haul Road past Heavy Mining Dump Trucks
+    { t: 12.6, fx: 0.58, fy: 0.70, zoom: 1.58, roll: -0.032, px: -0.034, py:  0.014 },
     // 15.5s — Rocket upward to Primary Crusher Tower under the glowing sunset (0.57, 0.42)
-    { t: 15.5, fx: 0.56, fy: 0.44, zoom: 2.14, roll: -0.028, px:  0.022, py:  0.020 },
+    { t: 15.5, fx: 0.56, fy: 0.44, zoom: 1.66, roll: -0.024, px:  0.022, py:  0.020 },
     // 18.6s — High-Action Fly-Along straight down the Illuminated Conveyor Belt (0.44, 0.48)
-    { t: 18.6, fx: 0.42, fy: 0.49, zoom: 2.16, roll:  0.038, px:  0.034, py: -0.014 },
+    { t: 18.6, fx: 0.42, fy: 0.49, zoom: 1.68, roll:  0.034, px:  0.034, py: -0.014 },
     // 21.8s — Sweep straight into Processing Plant SAG/Ball Mills & Silos (0.23, 0.58)
-    { t: 21.8, fx: 0.24, fy: 0.58, zoom: 2.12, roll:  0.028, px: -0.028, py: -0.016 },
+    { t: 21.8, fx: 0.24, fy: 0.58, zoom: 1.65, roll:  0.024, px: -0.028, py: -0.016 },
     // 24.8s — Low Hero Flyover past Circular Thickeners & Mine Control HQ (0.35, 0.72)
-    { t: 24.8, fx: 0.35, fy: 0.71, zoom: 1.94, roll: -0.026, px: -0.032, py:  0.014 },
+    { t: 24.8, fx: 0.35, fy: 0.70, zoom: 1.56, roll: -0.024, px: -0.032, py:  0.014 },
     // 28.2s — Epic Hollywood High-Speed Crane Pull-Back revealing full Pit-to-Plant Empire
-    { t: 28.2, fx: 0.50, fy: 0.49, zoom: 1.07, roll:  0.000, px: -0.008, py:  0.004 },
+    { t: 28.2, fx: 0.50, fy: 0.49, zoom: 1.06, roll:  0.000, px: -0.008, py:  0.004 },
     // 30.0s — Hold Majestic Wide Sunset Frame before seamless loop
-    { t: 30.0, fx: 0.50, fy: 0.49, zoom: 1.07, roll:  0.000, px: -0.008, py:  0.004 }
+    { t: 30.0, fx: 0.50, fy: 0.49, zoom: 1.06, roll:  0.000, px: -0.008, py:  0.004 }
   ];
 
   const state = {
@@ -175,18 +175,53 @@
       return fract(p.x * p.y);
     }
 
-    // Crisp telephoto GPU unsharp filter so 2.2x close-ups on shovel & conveyor stay razor-sharp
-    vec3 sampleSharp(vec2 uv, float sharpAmt) {
-      vec3 center = texture2D(uColorTex, uv).rgb;
-      if (sharpAmt <= 0.001) return center;
-      vec2 texel = 1.0 / uImageSize;
-      vec3 blur = (
-        texture2D(uColorTex, clamp(uv + vec2( texel.x,  0.0), 0.001, 0.999)).rgb +
-        texture2D(uColorTex, clamp(uv + vec2(-texel.x,  0.0), 0.001, 0.999)).rgb +
-        texture2D(uColorTex, clamp(uv + vec2( 0.0,  texel.y), 0.001, 0.999)).rgb +
-        texture2D(uColorTex, clamp(uv + vec2( 0.0, -texel.y), 0.001, 0.999)).rgb
-      ) * 0.25;
-      return clamp(center + (center - blur) * sharpAmt, 0.0, 1.0);
+    // Fast 5-tap Catmull-Rom bicubic texture reconstruction (eliminates bilinear zoom blur!)
+    vec3 sampleBicubic(vec2 uv) {
+      vec2 texSize = uImageSize;
+      vec2 samplePos = uv * texSize;
+      vec2 texPos1 = floor(samplePos - 0.5) + 0.5;
+      vec2 f = samplePos - texPos1;
+      vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+      vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+      vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+      vec2 w3 = f * f * (-0.5 + 0.5 * f);
+      vec2 w12 = w1 + w2;
+      vec2 offset12 = w2 / max(w12, vec2(0.0001));
+
+      vec2 texPos0 = (texPos1 - 1.0) / texSize;
+      vec2 texPos3 = (texPos1 + 2.0) / texSize;
+      vec2 texPos12 = (texPos1 + offset12) / texSize;
+
+      vec3 res = vec3(0.0);
+      res += texture2D(uColorTex, clamp(vec2(texPos12.x, texPos0.y),  0.001, 0.999)).rgb * (w12.x * w0.y);
+      res += texture2D(uColorTex, clamp(vec2(texPos0.x,  texPos12.y), 0.001, 0.999)).rgb * (w0.x  * w12.y);
+      res += texture2D(uColorTex, clamp(vec2(texPos12.x, texPos12.y), 0.001, 0.999)).rgb * (w12.x * w12.y);
+      res += texture2D(uColorTex, clamp(vec2(texPos3.x,  texPos12.y), 0.001, 0.999)).rgb * (w3.x  * w12.y);
+      res += texture2D(uColorTex, clamp(vec2(texPos12.x, texPos3.y),  0.001, 0.999)).rgb * (w12.x * w3.y);
+      float wSum = w12.x * (w0.y + w12.y + w3.y) + (w0.x + w3.x) * w12.y;
+      return clamp(res / max(wSum, 0.001), 0.0, 1.0);
+    }
+
+    // FidelityFX CAS (Contrast-Adaptive Sharpening): razor-sharp steel/machinery without halos
+    vec3 sampleCAS(vec2 uv, float sharpness) {
+      vec2 t = 1.0 / uImageSize;
+      vec3 e = sampleBicubic(uv);
+      if (sharpness <= 0.001) return e;
+
+      vec3 b = texture2D(uColorTex, clamp(uv + vec2( 0.0, -t.y), 0.001, 0.999)).rgb;
+      vec3 d = texture2D(uColorTex, clamp(uv + vec2(-t.x,  0.0), 0.001, 0.999)).rgb;
+      vec3 f = texture2D(uColorTex, clamp(uv + vec2( t.x,  0.0), 0.001, 0.999)).rgb;
+      vec3 h = texture2D(uColorTex, clamp(uv + vec2( 0.0,  t.y), 0.001, 0.999)).rgb;
+
+      vec3 mn = min(min(min(d, e), min(f, b)), h);
+      vec3 mx = max(max(max(d, e), max(f, b)), h);
+      vec3 amp = clamp(min(mn, 1.0 - mx) / max(mx, vec3(0.0001)), 0.0, 1.0);
+      amp = sqrt(amp);
+
+      float peak = -1.0 / mix(8.0, 5.0, sharpness);
+      vec3 w = amp * peak;
+      vec3 outCol = (e + (b + d + f + h) * w) / (1.0 + 4.0 * w);
+      return clamp(outCol, 0.0, 1.0);
     }
 
     void main() {
@@ -237,21 +272,21 @@
 
       vec2 finalUv = clamp(camUv - uParallax * (depth - 0.35), 0.001, 0.999);
 
-      // Adaptive telephoto sharpening (stronger during 2.2x close-ups on shovel & conveyor)
-      float sharpAmt = clamp((z - 1.12) * 0.42, 0.0, 0.52);
+      // Adaptive Contrast-Adaptive Sharpening (scales cleanly with zoom)
+      float casAmt = clamp(0.28 + (z - 1.06) * 0.85, 0.25, 0.92);
 
-      // Authentic Panavision peripheral anamorphic chromatic micro-fringe
+      // Authentic subtle Panavision edge glass character (minimal so center stays 100% crisp)
       vec2 radial = vUv - 0.5;
       float edgeDist = dot(radial, radial) * 4.0;
-      float ca = (0.00055 + abs(uRoll) * 0.009 + uDive * 0.0014) * edgeDist;
+      float ca = (0.00035 + abs(uRoll) * 0.005 + uDive * 0.0012) * edgeDist;
 
-      vec3 sharpCenter = sampleSharp(finalUv, sharpAmt);
+      vec3 crisp = sampleCAS(finalUv, casAmt);
       float rCh = texture2D(uColorTex, clamp(finalUv + radial * ca, 0.001, 0.999)).r;
       float bCh = texture2D(uColorTex, clamp(finalUv - radial * ca, 0.001, 0.999)).b;
-      vec3 col = vec3(mix(sharpCenter.r, rCh, 0.55), sharpCenter.g, mix(sharpCenter.b, bCh, 0.55));
+      vec3 col = vec3(mix(crisp.r, rCh, 0.28), crisp.g, mix(crisp.b, bCh, 0.28));
 
-      // Real Sun position in image UV (0.6230, 0.2882) -> dynamic Panavision sunset flare
-      vec2 sunImgUv = vec2(0.6230, 0.2882);
+      // Real Sun position in super-res UV (0.6228, 0.2870) -> dynamic Panavision sunset flare
+      vec2 sunImgUv = vec2(0.6228, 0.2870);
       vec2 sunDelta = finalUv - sunImgUv;
       vec2 sunVec = vec2(sunDelta.x * imageRatio, sunDelta.y);
       float sunDist = length(sunVec);
