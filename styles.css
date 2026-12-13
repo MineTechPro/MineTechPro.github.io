@@ -357,7 +357,7 @@ body:not(.cover-locked) .panorama-cover {
 .panorama-cover.is-revealed .panorama-img {
   transform: scale(1.06);
   opacity: 1;
-  animation: cinemaFallbackDrift 24s ease-in-out 2.2s infinite alternate;
+  animation: cinemaFallbackDrift 30s ease-in-out 2s infinite;
 }
 
 /* Once WebGL 2.5D depth engine is live, hand rendering completely to GPU shader */
@@ -369,13 +369,19 @@ body:not(.cover-locked) .panorama-cover {
 
 @keyframes cinemaFallbackDrift {
   0% {
-    transform: scale(1.06) translate3d(-1.1%, -0.5%, 0);
+    transform: scale(1.06) translate3d(0%, 0%, 0);
+  }
+  25% {
+    transform: scale(1.85) translate3d(-16%, -12%, 0) rotate(1.8deg);
   }
   50% {
-    transform: scale(1.10) translate3d(0.9%, 0.6%, 0);
+    transform: scale(1.85) translate3d(-4%, 4%, 0) rotate(-1.5deg);
+  }
+  75% {
+    transform: scale(1.80) translate3d(16%, -6%, 0) rotate(1.4deg);
   }
   100% {
-    transform: scale(1.07) translate3d(1.2%, -0.6%, 0);
+    transform: scale(1.06) translate3d(0%, 0%, 0);
   }
 }
 
@@ -470,6 +476,26 @@ body:not(.cover-locked) .panorama-cover {
 .panorama-cover.is-revealed .panorama-dock {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Whisper-thin 2px golden 30s cinema reel timeline along very bottom viewport edge */
+.cinema-progress-track {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.cinema-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(229, 160, 13, 0.65), #f2b705);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 /* Refined golden pulse shimmer on the entry button indicator dot */

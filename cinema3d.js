@@ -1,9 +1,14 @@
 /**
  * ============================================================================
- * MINETECH PRO — HOLLYWOOD 3D CINEMATIC COVER ENGINE (WebGL 2.5D Depth Relief)
- * True GPU depth-displaced 3D camera parallax, anamorphic sunset lens streak,
- * sunlit atmospheric mineral dust motes, and smooth widescreen curtain reveal.
- * Automatically suspends when leaving Panorama Cover (0% idle GPU usage).
+ * MINETECH PRO — 30-SECOND AUTONOMOUS HOLLYWOOD 3D ACTION DRONE REEL
+ * Pure directed aerial cinematography (ZERO mouse interaction required):
+ *   00–04s : IMAX Letterbox Reveal & Aerial Push-In over Sunset Panorama
+ *   04–10s : High-Speed Dive into Deep Open-Pit Crater -> Hydraulic Shovel & Drill
+ *   10–15s : Low-Altitude Haul Road Chase tracking Heavy Mining Dump Trucks
+ *   15–21s : Action Fly-Along from Primary Crusher down the Illuminated Conveyor Belt
+ *   21–26s : Processing Plant SAG Mills, Thickeners & Illuminated Mine Control HQ
+ *   26–30s : Epic Hollywood Crane Pull-Back to Full Pit-to-Plant Sunset Panorama
+ * Loops seamlessly every 30 seconds at 60fps; auto-pauses when reading site.
  * ============================================================================
  */
 (function () {
@@ -12,17 +17,49 @@
   const cover = document.getElementById("panorama-cover");
   const glCanvas = document.getElementById("cinema-gl-canvas");
   const dustCanvas = document.getElementById("cinema-dust-canvas");
+  const progressBar = document.getElementById("cinema-progress-fill");
   if (!cover || !glCanvas) return;
 
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Camera gimbal state (Steadicam damped targets)
+  const CYCLE_SECONDS = 30.0;
+
+  /**
+   * 30-SECOND DIRECTED HOLLYWOOD CAMERA KEYFRAMES
+   * Mapped to exact measured pixel coordinates inside hero-mine-plant.jpg:
+   *   t    : timestamp in seconds (0 .. 30)
+   *   fx,fy: camera focus point in normalized image UV (0..1)
+   *   zoom : telephoto focal zoom (1.06 wide -> 2.25 action close-up)
+   *   roll : helicopter/drone banking angle in radians
+   *   px,py: 2.5D depth parallax stereo sweep vector
+   */
+  const KEYFRAMES = [
+    // 0.0s — Establishing Wide Sunset Panorama (curtains parting)
+    { t: 0.0,  fx: 0.50, fy: 0.49, zoom: 1.07, roll:  0.000, px: -0.008, py:  0.004 },
+    // 3.2s — Aggressive aerial push-in toward open-pit rim
+    { t: 3.2,  fx: 0.62, fy: 0.54, zoom: 1.44, roll:  0.024, px:  0.018, py: -0.010 },
+    // 6.4s — Swoop deep into Open-Pit Crater locking onto Hydraulic Shovel (0.79, 0.69)
+    { t: 6.4,  fx: 0.77, fy: 0.67, zoom: 2.18, roll:  0.044, px:  0.036, py: -0.018 },
+    // 9.4s — Dramatic slow-mo orbit over Pit Shovel, Loading Truck & Drill Rig
+    { t: 9.4,  fx: 0.73, fy: 0.71, zoom: 2.24, roll:  0.018, px: -0.024, py: -0.012 },
+    // 12.6s — Banking chase up the Haul Road past Heavy Mining Dump Trucks (0.67 -> 0.56)
+    { t: 12.6, fx: 0.58, fy: 0.71, zoom: 2.02, roll: -0.036, px: -0.034, py:  0.014 },
+    // 15.5s — Rocket upward to Primary Crusher Tower under the glowing sunset (0.57, 0.42)
+    { t: 15.5, fx: 0.56, fy: 0.44, zoom: 2.14, roll: -0.028, px:  0.022, py:  0.020 },
+    // 18.6s — High-Action Fly-Along straight down the Illuminated Conveyor Belt (0.44, 0.48)
+    { t: 18.6, fx: 0.42, fy: 0.49, zoom: 2.16, roll:  0.038, px:  0.034, py: -0.014 },
+    // 21.8s — Sweep straight into Processing Plant SAG/Ball Mills & Silos (0.23, 0.58)
+    { t: 21.8, fx: 0.24, fy: 0.58, zoom: 2.12, roll:  0.028, px: -0.028, py: -0.016 },
+    // 24.8s — Low Hero Flyover past Circular Thickeners & Mine Control HQ (0.35, 0.72)
+    { t: 24.8, fx: 0.35, fy: 0.71, zoom: 1.94, roll: -0.026, px: -0.032, py:  0.014 },
+    // 28.2s — Epic Hollywood High-Speed Crane Pull-Back revealing full Pit-to-Plant Empire
+    { t: 28.2, fx: 0.50, fy: 0.49, zoom: 1.07, roll:  0.000, px: -0.008, py:  0.004 },
+    // 30.0s — Hold Majestic Wide Sunset Frame before seamless loop
+    { t: 30.0, fx: 0.50, fy: 0.49, zoom: 1.07, roll:  0.000, px: -0.008, py:  0.004 }
+  ];
+
   const state = {
-    mouseX: 0,
-    mouseY: 0,
-    camX: 0,
-    camY: 0,
     introProgress: prefersReduced ? 1 : 0,
     diveTarget: 0,
     dive: 0,
@@ -30,10 +67,15 @@
     lastTime: performance.now(),
     running: false,
     glReady: false,
-    rafId: null
+    rafId: null,
+    // Smoothed live velocity for synced 3D dust motes
+    prevFx: 0.5,
+    prevFy: 0.49,
+    velX: 0,
+    velY: 0,
+    liveZoom: 1.07
   };
 
-  // Expose cinematic hooks for app.js (e.g., dive-in transition & replay on return)
   window.MINETECH_CINEMA = {
     setDive(active) {
       state.diveTarget = active ? 1 : 0;
@@ -61,7 +103,35 @@
   };
 
   /* --------------------------------------------------------------------------
-     WEBGL 2.5D DEPTH-DISPLACED SHADER SETUP
+     SMOOTH CINEMATIC KEYFRAME INTERPOLATOR (Smootherstep + Velocity Feel)
+     -------------------------------------------------------------------------- */
+  function smootherstep(t) {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * t * (t * (t * 6 - 15) + 10);
+  }
+
+  function sampleReel(cycleTime) {
+    let i = 0;
+    while (i < KEYFRAMES.length - 2 && cycleTime >= KEYFRAMES[i + 1].t) {
+      i++;
+    }
+    const a = KEYFRAMES[i];
+    const b = KEYFRAMES[i + 1];
+    const span = Math.max(0.001, b.t - a.t);
+    const k = smootherstep((cycleTime - a.t) / span);
+
+    return {
+      fx: a.fx + (b.fx - a.fx) * k,
+      fy: a.fy + (b.fy - a.fy) * k,
+      zoom: a.zoom + (b.zoom - a.zoom) * k,
+      roll: a.roll + (b.roll - a.roll) * k,
+      px: a.px + (b.px - a.px) * k,
+      py: a.py + (b.py - a.py) * k
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+     WEBGL HOLLYWOOD 3D ACTION CAMERA + DEPTH RELIEF + GPU SHARPENING SHADER
      -------------------------------------------------------------------------- */
   const gl =
     !prefersReduced &&
@@ -83,7 +153,6 @@
     }
   `;
 
-  // Hollywood Anamorphic 2.5D Depth-Parallax + Panavision Sunset Streak + Subtle 35mm Filmic Grade
   const FRAG_SRC = `
     precision highp float;
     varying vec2 vUv;
@@ -92,26 +161,13 @@
     uniform sampler2D uDepthTex;
     uniform vec2 uResolution;
     uniform vec2 uImageSize;
-    uniform vec2 uCamOffset;
+    uniform vec2 uFocus;
     uniform float uZoom;
+    uniform float uRoll;
+    uniform vec2 uParallax;
     uniform float uTime;
     uniform float uIntro;
     uniform float uDive;
-
-    // Cover-fit UV mapping so image preserves exact aspect ratio on any viewport
-    vec2 coverUv(vec2 uv) {
-      float canvasRatio = uResolution.x / max(uResolution.y, 1.0);
-      float imageRatio = uImageSize.x / max(uImageSize.y, 1.0);
-      vec2 scale = vec2(1.0);
-      if (canvasRatio > imageRatio) {
-        scale.y = imageRatio / canvasRatio;
-      } else {
-        scale.x = canvasRatio / imageRatio;
-      }
-      // Subtle focus bias toward pit & plant center (y ~ 0.49)
-      vec2 centered = (uv - vec2(0.5, 0.49)) * scale + vec2(0.5, 0.49);
-      return centered;
-    }
 
     float hash21(vec2 p) {
       p = fract(p * vec2(123.34, 456.21));
@@ -119,77 +175,124 @@
       return fract(p.x * p.y);
     }
 
+    // Crisp telephoto GPU unsharp filter so 2.2x close-ups on shovel & conveyor stay razor-sharp
+    vec3 sampleSharp(vec2 uv, float sharpAmt) {
+      vec3 center = texture2D(uColorTex, uv).rgb;
+      if (sharpAmt <= 0.001) return center;
+      vec2 texel = 1.0 / uImageSize;
+      vec3 blur = (
+        texture2D(uColorTex, clamp(uv + vec2( texel.x,  0.0), 0.001, 0.999)).rgb +
+        texture2D(uColorTex, clamp(uv + vec2(-texel.x,  0.0), 0.001, 0.999)).rgb +
+        texture2D(uColorTex, clamp(uv + vec2( 0.0,  texel.y), 0.001, 0.999)).rgb +
+        texture2D(uColorTex, clamp(uv + vec2( 0.0, -texel.y), 0.001, 0.999)).rgb
+      ) * 0.25;
+      return clamp(center + (center - blur) * sharpAmt, 0.0, 1.0);
+    }
+
     void main() {
-      // Base cover UV + gentle cinematic breathing & Hollywood opening push-in
-      vec2 baseUv = coverUv(vUv);
+      float canvasRatio = uResolution.x / max(uResolution.y, 1.0);
+      float imageRatio = uImageSize.x / max(uImageSize.y, 1.0);
 
-      // Push zoom slightly inward to guarantee zero edge-bleed during 3D parallax
-      float totalZoom = 1.085 + uZoom + (1.0 - uIntro) * 0.13 + uDive * 0.11;
-      vec2 zUv = (baseUv - vec2(0.5, 0.50)) / totalZoom + vec2(0.5, 0.50);
+      // Compute exact aspect-cover scale factors
+      vec2 coverScale = vec2(1.0);
+      if (canvasRatio > imageRatio) {
+        coverScale.y = imageRatio / canvasRatio;
+      } else {
+        coverScale.x = canvasRatio / imageRatio;
+      }
 
-      // Gentle 3D camera crane pitch tilt during opening reveal
-      zUv.y -= (1.0 - uIntro) * 0.028;
+      // Effective zoom (includes opening crane push-in + dive on menu open)
+      float z = uZoom + (1.0 - uIntro) * 0.16 + uDive * 0.18;
 
-      // Two-pass iterative parallax refinement for buttery-smooth 3D relief
-      float d0 = texture2D(uDepthTex, clamp(zUv, 0.002, 0.998)).r;
-      vec2 shift0 = uCamOffset * (d0 - 0.34);
-      float d1 = texture2D(uDepthTex, clamp(zUv - shift0 * 0.55, 0.002, 0.998)).r;
+      // Subtle helicopter banking roll around viewport center (in aspect-corrected space)
+      vec2 centered = vUv - 0.5;
+      float c = cos(uRoll);
+      float s = sin(uRoll);
+      vec2 aspectPos = vec2(centered.x * canvasRatio, centered.y);
+      vec2 rotated = vec2(
+        aspectPos.x * c - aspectPos.y * s,
+        aspectPos.x * s + aspectPos.y * c
+      );
+      vec2 rotUv = vec2(rotated.x / canvasRatio, rotated.y);
+
+      // Extra safety zoom margin when banking so rotated corners NEVER expose edges
+      float rollMargin = 1.0 + abs(sin(uRoll)) * (canvasRatio + 1.0 / max(canvasRatio, 0.5)) * 0.42;
+      float effZoom = z * rollMargin;
+
+      // Exact visible half-extents inside image UV space
+      vec2 halfVis = (0.5 * coverScale) / effZoom;
+      vec2 safePad = abs(uParallax) * 0.78 + vec2(0.008);
+      vec2 minFocus = min(vec2(0.5), halfVis + safePad);
+      vec2 maxFocus = max(vec2(0.5), 1.0 - halfVis - safePad);
+      vec2 safeFocus = clamp(uFocus, minFocus, maxFocus);
+
+      // Base directed camera UV
+      vec2 camUv = safeFocus + (rotUv * coverScale) / effZoom;
+
+      // Two-pass 2.5D depth-map parallax projection (true 3D spatial relief!)
+      float d0 = texture2D(uDepthTex, clamp(camUv, 0.002, 0.998)).r;
+      vec2 shift0 = uParallax * (d0 - 0.36);
+      float d1 = texture2D(uDepthTex, clamp(camUv - shift0 * 0.55, 0.002, 0.998)).r;
       float depth = mix(d0, d1, 0.55);
 
-      vec2 displacedUv = clamp(zUv - uCamOffset * (depth - 0.32), 0.001, 0.999);
+      vec2 finalUv = clamp(camUv - uParallax * (depth - 0.35), 0.001, 0.999);
 
-      // Ultra-subtle anamorphic edge chromatic separation (authentic cinema glass, barely perceptible)
+      // Adaptive telephoto sharpening (stronger during 2.2x close-ups on shovel & conveyor)
+      float sharpAmt = clamp((z - 1.12) * 0.42, 0.0, 0.52);
+
+      // Authentic Panavision peripheral anamorphic chromatic micro-fringe
       vec2 radial = vUv - 0.5;
-      float caAmt = (0.00055 + uDive * 0.0012) * dot(radial, radial) * 4.0;
-      float r = texture2D(uColorTex, clamp(displacedUv + radial * caAmt, 0.001, 0.999)).r;
-      float g = texture2D(uColorTex, displacedUv).g;
-      float b = texture2D(uColorTex, clamp(displacedUv - radial * caAmt, 0.001, 0.999)).b;
-      vec3 col = vec3(r, g, b);
+      float edgeDist = dot(radial, radial) * 4.0;
+      float ca = (0.00055 + abs(uRoll) * 0.009 + uDive * 0.0014) * edgeDist;
 
-      // Real Sun position in image UV (measured: 0.6230, 0.2882) anchored to far sky plane
+      vec3 sharpCenter = sampleSharp(finalUv, sharpAmt);
+      float rCh = texture2D(uColorTex, clamp(finalUv + radial * ca, 0.001, 0.999)).r;
+      float bCh = texture2D(uColorTex, clamp(finalUv - radial * ca, 0.001, 0.999)).b;
+      vec3 col = vec3(mix(sharpCenter.r, rCh, 0.55), sharpCenter.g, mix(sharpCenter.b, bCh, 0.55));
+
+      // Real Sun position in image UV (0.6230, 0.2882) -> dynamic Panavision sunset flare
       vec2 sunImgUv = vec2(0.6230, 0.2882);
-      vec2 sunOffset = displacedUv - sunImgUv;
-      // Compensate aspect for circular halo
-      float imgAspect = uImageSize.x / max(uImageSize.y, 1.0);
-      vec2 sunVec = vec2(sunOffset.x * imgAspect, sunOffset.y);
+      vec2 sunDelta = finalUv - sunImgUv;
+      vec2 sunVec = vec2(sunDelta.x * imageRatio, sunDelta.y);
       float sunDist = length(sunVec);
 
-      // Breathing warm golden sunset glow & Panavision horizontal anamorphic lens streak
-      float pulse = 0.92 + 0.08 * sin(uTime * 0.75) + 0.04 * cos(uTime * 1.35);
-      float sunHalo = exp(-sunDist * 4.2) * 0.22 * pulse;
-      float sunCore = exp(-sunDist * 14.0) * 0.18 * pulse;
-      float anamorphicStreak = exp(-abs(sunVec.y) * 34.0) * exp(-abs(sunVec.x) * 2.1) * 0.24 * pulse;
+      float pulse = 0.90 + 0.10 * sin(uTime * 0.9) + 0.05 * cos(uTime * 1.6);
+      float sunHalo = exp(-sunDist * 3.8) * 0.24 * pulse;
+      float sunCore = exp(-sunDist * 13.0) * 0.20 * pulse;
+      float anamorphicStreak = exp(-abs(sunVec.y) * 32.0) * exp(-abs(sunVec.x) * 1.9) * 0.26 * pulse;
 
-      // Subtle atmospheric sunset light shafts drifting over pit haze
+      // Sweeping golden sunset atmospheric rays across pit & crusher dust
       float angle = atan(sunVec.y, sunVec.x);
-      float rays = pow(max(0.0, 0.5 + 0.5 * sin(angle * 7.0 + uTime * 0.14)), 3.0);
-      float volumetric = rays * exp(-sunDist * 2.6) * smoothstep(-0.08, 0.26, sunVec.y) * 0.095 * pulse;
+      float rays = pow(max(0.0, 0.5 + 0.5 * sin(angle * 7.0 + uTime * 0.22)), 3.0);
+      float volumetric = rays * exp(-sunDist * 2.4) * smoothstep(-0.08, 0.30, sunVec.y) * 0.10 * pulse;
 
-      // Subtle golden industrial highlight shimmer on lit plant structures
-      float warmLuma = smoothstep(0.62, 0.95, col.r * 0.65 + col.g * 0.35);
-      float lightLife = warmLuma * (0.045 * sin(uTime * 1.6 + displacedUv.x * 12.0));
+      // Subtle warm industrial tungsten glow life on plant lights & truck headlights
+      float warmLamp = smoothstep(0.66, 0.96, col.r * 0.65 + col.g * 0.35);
+      float lampPulse = warmLamp * (0.055 * (0.5 + 0.5 * sin(uTime * 2.2 + finalUv.x * 16.0)));
 
-      vec3 sunGold = vec3(1.0, 0.73, 0.34);
-      vec3 streakTint = vec3(1.0, 0.80, 0.48);
+      vec3 sunGold = vec3(1.0, 0.72, 0.32);
+      vec3 streakGold = vec3(1.0, 0.81, 0.49);
       col += sunGold * (sunHalo + sunCore + volumetric);
-      col += streakTint * anamorphicStreak;
-      col += vec3(1.0, 0.78, 0.38) * max(0.0, lightLife);
+      col += streakGold * anamorphicStreak;
+      col += vec3(1.0, 0.78, 0.38) * lampPulse;
 
-      // Filmic subtle contrast S-curve + opening exposure fade from cinema black
-      col = mix(col, smoothstep(vec3(0.0), vec3(1.0), col), 0.12);
+      // Hollywood filmic contrast & subtle teal-shadow / warm-highlight cinema grade
+      vec3 shadowLift = vec3(0.008, 0.014, 0.022) * (1.0 - smoothstep(0.0, 0.45, dot(col, vec3(0.333))));
+      col = mix(col, smoothstep(vec3(0.0), vec3(1.0), col), 0.14) + shadowLift;
 
-      // Gentle optical cinema vignette (opens wider after intro reveal)
-      float vigStrength = mix(0.68, 0.24, uIntro) + uDive * 0.28;
-      float vig = 1.0 - smoothstep(0.36, 0.96, length((vUv - 0.5) * vec2(1.18, 1.05))) * vigStrength;
+      // Dynamic cinema optical vignette (tightens subtly during action close-ups!)
+      float actionVig = mix(0.24, 0.40, clamp((z - 1.1) / 1.2, 0.0, 1.0));
+      float vigStrength = mix(0.72, actionVig, uIntro) + uDive * 0.28;
+      float vig = 1.0 - smoothstep(0.34, 0.96, length((vUv - 0.5) * vec2(1.16, 1.04))) * vigStrength;
       col *= vig;
 
-      // Opening exposure bloom from pure cinema obsidian
-      float exposure = smoothstep(0.0, 0.72, uIntro);
-      col *= mix(0.08, 1.0, exposure);
-      col *= (1.0 - uDive * 0.35);
+      // Opening exposure bloom from cinema black
+      float exposure = smoothstep(0.0, 0.70, uIntro);
+      col *= mix(0.06, 1.0, exposure);
+      col *= (1.0 - uDive * 0.36);
 
-      // Whisper-fine 35mm film grain (prevents color banding, feels like real ARRI cinema)
-      float grain = (hash21(vUv * uResolution + fract(uTime) * 100.0) - 0.5) * 0.015;
+      // Subtle 35mm IMAX film grain
+      float grain = (hash21(vUv * uResolution + fract(uTime) * 100.0) - 0.5) * 0.016;
       col += grain;
 
       gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -251,8 +354,10 @@
       uDepthTex: gl.getUniformLocation(program, "uDepthTex"),
       uResolution: gl.getUniformLocation(program, "uResolution"),
       uImageSize: gl.getUniformLocation(program, "uImageSize"),
-      uCamOffset: gl.getUniformLocation(program, "uCamOffset"),
+      uFocus: gl.getUniformLocation(program, "uFocus"),
       uZoom: gl.getUniformLocation(program, "uZoom"),
+      uRoll: gl.getUniformLocation(program, "uRoll"),
+      uParallax: gl.getUniformLocation(program, "uParallax"),
       uTime: gl.getUniformLocation(program, "uTime"),
       uIntro: gl.getUniformLocation(program, "uIntro"),
       uDive: gl.getUniformLocation(program, "uDive")
@@ -289,24 +394,24 @@
   }
 
   /* --------------------------------------------------------------------------
-     SUBTLE 3D SUNLIT MINERAL DUST MOTES (ATMOSPHERIC FILM LAYER)
+     3D ATMOSPHERIC MINERAL DUST & SUNSET MOTES (SYNCED TO DRONE VELOCITY!)
      -------------------------------------------------------------------------- */
   const dustCtx = dustCanvas && !prefersReduced ? dustCanvas.getContext("2d") : null;
-  const MOTES_COUNT = 38;
+  const MOTES_COUNT = 46;
   const motes = [];
 
   function seedMotes() {
     motes.length = 0;
     for (let i = 0; i < MOTES_COUNT; i++) {
-      const z = 0.25 + Math.random() * 0.75; // 3D depth plane
+      const z = 0.25 + Math.random() * 0.85;
       motes.push({
         x: Math.random(),
-        y: 0.14 + Math.random() * 0.82,
+        y: 0.10 + Math.random() * 0.85,
         z,
-        vx: (0.003 + Math.random() * 0.007) * (Math.random() > 0.25 ? 1 : -0.6) * z,
-        vy: -(0.0015 + Math.random() * 0.0045) * z,
-        r: 0.7 + z * 1.9,
-        alpha: 0.12 + Math.random() * 0.34,
+        vx: (0.004 + Math.random() * 0.008) * z,
+        vy: -(0.002 + Math.random() * 0.005) * z,
+        r: 0.8 + z * 2.0,
+        alpha: 0.14 + Math.random() * 0.34,
         phase: Math.random() * Math.PI * 2
       });
     }
@@ -318,45 +423,43 @@
     const h = dustCanvas.height;
     dustCtx.clearRect(0, 0, w, h);
 
-    const introFade = Math.min(1, Math.max(0, (state.introProgress - 0.3) / 0.7));
+    const introFade = Math.min(1, Math.max(0, (state.introProgress - 0.25) / 0.75));
     if (introFade <= 0.01) return;
+
+    const zoomScale = 0.85 + (state.liveZoom - 1.0) * 0.45;
 
     for (let i = 0; i < motes.length; i++) {
       const m = motes[i];
-      m.x += m.vx * dt;
-      m.y += m.vy * dt;
-      if (m.x > 1.05) m.x = -0.05;
-      if (m.x < -0.05) m.x = 1.05;
-      if (m.y < 0.05) {
-        m.y = 0.98;
-        m.x = Math.random();
-      }
+      // Dust flies past camera in opposite direction of live 3D drone velocity!
+      m.x += (m.vx - state.velX * 1.45 * m.z) * dt;
+      m.y += (m.vy - state.velY * 1.45 * m.z) * dt;
 
-      // Parallax shift matching WebGL 3D camera
-      const px = (m.x - state.camX * m.z * 0.95) * w;
-      const py = (m.y - state.camY * m.z * 0.75) * h;
+      if (m.x > 1.08) m.x -= 1.16;
+      if (m.x < -0.08) m.x += 1.16;
+      if (m.y > 1.06) m.y -= 1.12;
+      if (m.y < -0.06) m.y += 1.12;
 
-      // Brighter near sunset light corridor
-      const sunDx = m.x - 0.62;
-      const sunDy = m.y - 0.32;
-      const sunBoost = Math.exp(-(sunDx * sunDx + sunDy * sunDy) * 4.5);
-      const twinkle = 0.68 + 0.32 * Math.sin(t * 1.4 + m.phase);
-      const a = m.alpha * (0.5 + 0.9 * sunBoost) * twinkle * introFade * (1 - state.dive * 0.7);
+      const px = m.x * w;
+      const py = m.y * h;
+      const radius = m.r * 2.5 * zoomScale;
 
-      const grad = dustCtx.createRadialGradient(px, py, 0, px, py, m.r * 2.4);
-      grad.addColorStop(0, `rgba(255, 224, 165, ${a.toFixed(3)})`);
-      grad.addColorStop(0.5, `rgba(242, 183, 75, ${(a * 0.45).toFixed(3)})`);
-      grad.addColorStop(1, "rgba(242, 183, 75, 0)");
+      const twinkle = 0.65 + 0.35 * Math.sin(t * 1.8 + m.phase);
+      const a = m.alpha * twinkle * introFade * (1 - state.dive * 0.7);
+
+      const grad = dustCtx.createRadialGradient(px, py, 0, px, py, radius);
+      grad.addColorStop(0, `rgba(255, 224, 160, ${a.toFixed(3)})`);
+      grad.addColorStop(0.5, `rgba(242, 183, 65, ${(a * 0.42).toFixed(3)})`);
+      grad.addColorStop(1, "rgba(242, 183, 65, 0)");
 
       dustCtx.fillStyle = grad;
       dustCtx.beginPath();
-      dustCtx.arc(px, py, m.r * 2.4, 0, Math.PI * 2);
+      dustCtx.arc(px, py, radius, 0, Math.PI * 2);
       dustCtx.fill();
     }
   }
 
   /* --------------------------------------------------------------------------
-     MAIN 60FPS CINEMA RENDER LOOP
+     MAIN 60FPS AUTONOMOUS 30-SECOND HOLLYWOOD REEL LOOP
      -------------------------------------------------------------------------- */
   function resizeCanvases() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -389,39 +492,52 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - state.lastTime) / 1000));
     state.lastTime = now;
     const elapsed = (now - state.startTime) / 1000;
+    const cycleTime = elapsed % CYCLE_SECONDS;
 
-    // 2.6-second Hollywood opening reveal progression
-    const rawIntro = Math.min(1, elapsed / 2.6);
-    state.introProgress = easeOutQuart(rawIntro);
+    // 2.3-second Hollywood opening reveal
+    state.introProgress = easeOutQuart(Math.min(1, elapsed / 2.3));
 
-    // Smooth cinema dive interpolation when clicking into menu
+    // Smooth dive on menu open
     state.dive += (state.diveTarget - state.dive) * Math.min(1, dt * 6.5);
 
-    // Autonomous slow Hollywood aerial helicopter crane drift (continuous figure-8)
-    const driftX = Math.sin(elapsed * 0.24) * 0.022 + Math.cos(elapsed * 0.13) * 0.008;
-    const driftY = Math.cos(elapsed * 0.20) * 0.012 + Math.sin(elapsed * 0.11) * 0.005;
+    // Sample the directed 30-second Hollywood drone flight path
+    const shot = sampleReel(cycleTime);
 
-    // Combine autonomous aerial flight with Steadicam-damped mouse 3D gimbal
-    const targetX = driftX + state.mouseX * 0.032;
-    const targetY = driftY + state.mouseY * 0.020;
+    // Organic high-altitude helicopter gimbal micro-breath (feels genuinely airborne!)
+    const rotorX = Math.sin(elapsed * 1.15) * 0.0022 + Math.cos(elapsed * 2.1) * 0.0009;
+    const rotorY = Math.cos(elapsed * 0.95) * 0.0018 + Math.sin(elapsed * 1.85) * 0.0008;
+    const rotorRoll = Math.sin(elapsed * 0.82) * 0.0035;
 
-    const damping = Math.min(1, dt * 3.2);
-    state.camX += (targetX - state.camX) * damping;
-    state.camY += (targetY - state.camY) * damping;
+    const liveFx = shot.fx + rotorX;
+    const liveFy = shot.fy + rotorY;
+    const liveRoll = shot.roll + rotorRoll;
+    state.liveZoom = shot.zoom;
 
-    // Subtle zoom breathing (gentle aerial push-pull)
-    const breathZoom = (Math.sin(elapsed * 0.19) * 0.5 + 0.5) * 0.042;
+    // Track instantaneous flight velocity for 3D dust flow
+    const rawVx = (liveFx - state.prevFx) / dt;
+    const rawVy = (liveFy - state.prevFy) / dt;
+    state.velX += (Math.max(-0.35, Math.min(0.35, rawVx)) - state.velX) * Math.min(1, dt * 4.5);
+    state.velY += (Math.max(-0.35, Math.min(0.35, rawVy)) - state.velY) * Math.min(1, dt * 4.5);
+    state.prevFx = liveFx;
+    state.prevFy = liveFy;
 
     if (state.glReady && program) {
       gl.useProgram(program);
       gl.uniform2f(uniforms.uResolution, glCanvas.width, glCanvas.height);
       gl.uniform2f(uniforms.uImageSize, imgNaturalW, imgNaturalH);
-      gl.uniform2f(uniforms.uCamOffset, state.camX, state.camY);
-      gl.uniform1f(uniforms.uZoom, breathZoom);
+      gl.uniform2f(uniforms.uFocus, liveFx, liveFy);
+      gl.uniform1f(uniforms.uZoom, shot.zoom);
+      gl.uniform1f(uniforms.uRoll, liveRoll);
+      gl.uniform2f(uniforms.uParallax, shot.px, shot.py);
       gl.uniform1f(uniforms.uTime, elapsed);
       gl.uniform1f(uniforms.uIntro, state.introProgress);
       gl.uniform1f(uniforms.uDive, state.dive);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    // Update whisper-thin 2px golden cinema timeline hairline along very bottom edge
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${(cycleTime / CYCLE_SECONDS).toFixed(4)})`;
     }
 
     renderDust(dt, elapsed);
@@ -444,26 +560,6 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-     INTERACTIVE STEADICAM GIMBAL & LIFECYCLE EVENTS
-     -------------------------------------------------------------------------- */
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      if (!document.body.classList.contains("cover-locked")) return;
-      const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-      const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
-      state.mouseX = Math.max(-1, Math.min(1, nx));
-      state.mouseY = Math.max(-1, Math.min(1, ny));
-    },
-    { passive: true }
-  );
-
-  window.addEventListener("pointerleave", () => {
-    state.mouseX = 0;
-    state.mouseY = 0;
-  });
-
   window.addEventListener("resize", resizeCanvases, { passive: true });
 
   document.addEventListener("visibilitychange", () => {
@@ -474,7 +570,6 @@
     }
   });
 
-  // Trigger smooth Hollywood letterbox curtain opening on page load
   seedMotes();
   resizeCanvases();
   initWebGL();
