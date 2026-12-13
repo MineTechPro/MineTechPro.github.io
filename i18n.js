@@ -365,6 +365,19 @@ window.MINETECH_I18N = {
       channelCardTitle: "کانال رسمی یوتیوب MineTech Pro",
       channelCardDesc: "برای مشاهده ویدیوهای کارکرد واقعی نرم‌افزار، بررسی ماژول‌های استخراج و کارخانه فرآوری و آخرین به‌روزرسانی‌های مهندسی، کانال رسمی یوتیوب ما را دنبال کنید.",
       openChannelBtn: "مشاهده کانال یوتیوب (@MineTechPro-s6)",
+      filters: {
+        all: "همه ویدیوها (۵)",
+        fa: "فارسی (۳)",
+        en: "English (۱)",
+        ar: "العربية (۱)"
+      },
+      langBadge: {
+        fa: "زبان ویدیو: فارسی",
+        en: "زبان ویدیو: انگلیسی",
+        ar: "زبان ویدیو: عربی"
+      },
+      playInline: "پخش در همین صفحه",
+      openOnYoutube: "مشاهده در یوتیوب",
       topicsTitle: "محورهای ویدیوهای معرفی در کانال",
       topics: [
         "مرور یکپارچه ۳ فضای کاری MineTech Pro v2.0 (استخراج، کارخانه فرآوری و هلدینگ)",
@@ -757,6 +770,19 @@ window.MINETECH_I18N = {
       channelCardTitle: "Official MineTech Pro YouTube Channel",
       channelCardDesc: "Visit our official channel for live software walkthroughs, engineering breakdowns across open-pit extraction and mineral processing plants, and version releases.",
       openChannelBtn: "Visit YouTube Channel (@MineTechPro-s6)",
+      filters: {
+        all: "All Videos (5)",
+        fa: "Persian (3)",
+        en: "English (1)",
+        ar: "Arabic (1)"
+      },
+      langBadge: {
+        fa: "Audio: Persian",
+        en: "Audio: English",
+        ar: "Audio: Arabic"
+      },
+      playInline: "Play Inline",
+      openOnYoutube: "Open on YouTube",
       topicsTitle: "Featured Engineering Walkthrough Series",
       topics: [
         "Unified architecture tour across Extraction, Processing Plant & Unified HQ workspaces",
@@ -1149,6 +1175,19 @@ window.MINETECH_I18N = {
       channelCardTitle: "القناة الرسمية لـ MineTech Pro على يوتيوب",
       channelCardDesc: "تابع قناتنا الرسمية لمشاهدة عروض التشغيل الحقيقية، والتفاصيل الهندسية لوحدات المنجم والمصنع، وأحدث التحديثات التقنية.",
       openChannelBtn: "زيارة قناة يوتيوب (@MineTechPro-s6)",
+      filters: {
+        all: "جميع الفيديوهات (5)",
+        fa: "الفارسية (3)",
+        en: "English (1)",
+        ar: "العربية (1)"
+      },
+      langBadge: {
+        fa: "لغة الفيديو: الفارسية",
+        en: "لغة الفيديو: الإنجليزية",
+        ar: "لغة الفيديو: العربية"
+      },
+      playInline: "تشغيل في الصفحة",
+      openOnYoutube: "فتح في يوتيوب",
       topicsTitle: "محاور الفيديوهات الهندسية في القناة",
       topics: [
         "جولة متكاملة في بيئات العمل الثلاث (الاستخراج، مصنع المعالجة ولوحة القيادة العليا)",

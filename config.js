@@ -25,19 +25,90 @@ window.MINETECH_CONFIG = {
 
   /**
    * YOUTUBE VIDEOS
-   * Whenever you have YouTube video links, add an entry below with the
-   * 11-character YouTube video ID inside `youtubeId`.
-   * Example: https://www.youtube.com/watch?v=ABC123xyz90 -> youtubeId: "ABC123xyz90"
+   * 5 official multilingual walkthrough videos (3 Persian, 1 English, 1 Arabic).
+   * Embedded cleanly from 0:00 via youtube-nocookie.com with direct YouTube links.
    */
   videos: [
-    // Add live video objects here when ready:
-    // {
-    //   youtubeId: "",
-    //   category: "mining", // "mining" | "plant" | "mobile"
-    //   thumbnail: "assets/images/mining-pai-loader-critical.jpg",
-    //   title: { fa: "...", en: "...", ar: "..." },
-    //   summary: { fa: "...", en: "...", ar: "..." }
-    // }
+    {
+      youtubeId: "e2rTkYys1Uk",
+      audioLang: "fa",
+      code: "PLANT · PAI",
+      thumbnail: "assets/images/yt-e2rTkYys1Uk.jpg",
+      title: {
+        fa: "معرفی عملی فضای کاری کارخانه فرآوری و دوقلوی دیجیتال خط سری (Plant PAI)",
+        en: "Processing Plant Workspace & Series-Line Digital Twin (Plant PAI)",
+        ar: "شرح عملي لبيئة مصنع المعالجة والتوأم الرقمي لخط الإنتاج (Plant PAI)"
+      },
+      summary: {
+        fa: "نمایش واقعی نقشه زنده خط فرآوری (سنگ‌شکن HP400، نوار نقاله، آسیاب SAG، پمپ اسلاری، تیکنر، فن کوره)، همجوشی ۵ سیگنال سلامت و ترازوی اقتصادی شات‌داون.",
+        en: "Live Persian walkthrough of the series-line process blueprint (HP400 crusher, conveyor, SAG mill, slurry pump, thickener, kiln fan), 5-signal fusion, and Shutdown ROI.",
+        ar: "عرض عملي بالفارسية لمخطط خط المعالجة المتسلسل ودمج 5 إشارات صحة وحساب العائد الاقتصادي للتوقف المخطط."
+      }
+    },
+    {
+      youtubeId: "tizUQS6fhfU",
+      audioLang: "fa",
+      code: "MINING · FLEET",
+      thumbnail: "assets/images/yt-tizUQS6fhfU.jpg",
+      title: {
+        fa: "معرفی عملی محیط نرم‌افزار ناوگان و استخراج (پارت‌بوک، تعمیرات، OTR و OA)",
+        en: "Mining Fleet & Extraction Desktop Walkthrough (Parts, Work Orders, OTR & OA)",
+        ar: "جولة عملية في بيئة عمل الأسطول والاستخراج (القطع، الصيانة، الإطارات والزيت)"
+      },
+      summary: {
+        fa: "مرور عملی ماژول‌های کارگاهی بخش استخراج شامل تاریخچه تعمیرات و تحلیل خرابی، پارت‌بوک آفلاین، سرویس دوره‌ای PM، کدهای ECU، لاستیک معدنی، آنالیز روغن و KPI.",
+        en: "Hands-on Persian tour across mining workshop modules: Work Orders & RCA, offline OEM Parts Book, PM scheduling, ECU codes, OTR tyres, oil tribology, fuel & KPIs.",
+        ar: "جولة ميدانية بالفارسية عبر وحدات ورشة التعدين: سجل الإصلاحات، كتالوجات القطع، الصيانة الدورية، ECU، إطارات OTR وتحليل الزيوت."
+      }
+    },
+    {
+      youtubeId: "hm7_m9Mzbfc",
+      audioLang: "fa",
+      code: "OVERVIEW · FA",
+      thumbnail: "assets/images/mining-pai-loader-critical.jpg",
+      title: {
+        fa: "انقلاب در مدیریت ماشین‌آلات سنگین؛ از توقف‌های پرهزینه تا بهره‌وری هوشمند",
+        en: "Transforming Heavy Machinery Management — From Costly Downtime to Predictive Control",
+        ar: "تحوّل في إدارة الآليات الثقيلة؛ من التوقفات المكلفة إلى الكفاءة الذكية"
+      },
+      summary: {
+        fa: "معرفی جامع قابلیت‌های MineTech Pro در حذف توقف‌های ناگهانی ناوگان معدنی، کنترل هزینه‌های تعمیرات و یکپارچه‌سازی پایش وضعیت ماشین‌آلات سنگین.",
+        en: "Comprehensive Persian overview of how MineTech Pro eliminates unplanned fleet downtime, lowers maintenance TCO, and unifies heavy machinery diagnostics.",
+        ar: "عرض شامل بالفارسية لكيفية القضاء على التوقفات المفاجئة للأسطول وخفض تكاليف الصيانة وتوحيد تشخيص المعدات الثقيلة."
+      }
+    },
+    {
+      youtubeId: "7C4_gtpk1sE",
+      audioLang: "en",
+      code: "OVERVIEW · EN",
+      thumbnail: "assets/images/mining-boardroom-hq.jpg",
+      title: {
+        fa: "معرفی بین‌المللی MineTech Pro به زبان انگلیسی (کنترل ناوگان و کاهش توقفات)",
+        en: "MineTech Pro: Master Your Fleet to End Downtime, Cut Costs & Boost Productivity",
+        ar: "العرض الدولي لمنظومة MineTech Pro بالإنجليزية (إنهاء التوقفات وخفض التكاليف)"
+      },
+      summary: {
+        fa: "ارائه کامل نرم‌افزار به زبان انگلیسی ویژه مدیران و پروژه‌های بین‌المللی؛ شامل عیب‌یابی ECU، مدیریت تایر OTR، تریبولوژی روغن، سوخت و گزارش‌های اجرایی.",
+        en: "Official English presentation covering full heavy-fleet mastery: ECU troubleshooting trees, OTR tyre management, oil analysis, fuel telemetry, and executive KPIs.",
+        ar: "العرض الرسمي باللغة الإنجليزية لإدارة الأسطول الثقيل: شجرة أعطال ECU، مراقبة الإطارات، تحليل الزيوت والوقود ومؤشرات الإدارة."
+      }
+    },
+    {
+      youtubeId: "JH6mN_nhX2g",
+      audioLang: "ar",
+      code: "OVERVIEW · AR",
+      thumbnail: "assets/images/yt-JH6mN_nhX2g.jpg",
+      title: {
+        fa: "معرفی MineTech Pro به زبان عربی (پایان توقف ماشین‌آلات و کنترل هوشمند)",
+        en: "End Equipment Downtime: Smart Heavy Machinery Control with MineTech Pro",
+        ar: "نهاية توقف المعدات! تحكم ذكي بالآليات الثقيلة مع MineTech Pro"
+      },
+      summary: {
+        fa: "ارائه رسمی رابط کاربری عربی MineTech Pro شامل مدیریت لاستیک معدنی (OTR)، بهای ساعتی (CPH)، آنالیز روغن، مدیریت سوخت و داشبوردهای مدیریتی.",
+        en: "Official Arabic showcase highlighting the native Arabic interface across OTR tyre economics (CPH), oil analysis, ECU diagnostics, fuel tracking, and fleet KPIs.",
+        ar: "العرض الرسمي للواجهة العربية الكاملة لمنظومة MineTech Pro شاملاً إدارة إطارات التعدين (OTR)، التكلفة الساعية، تحليل الزيوت، الوقود ومؤشرات الأداء."
+      }
+    }
   ],
 
   /**

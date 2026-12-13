@@ -400,13 +400,21 @@
     <!-- SECTION 07: YOUTUBE CHANNEL & TECHNICAL WALKTHROUGHS -->
     <section class="section section-dark" id="videos">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="videos.eyebrow"></span>
-          <h2 class="section-title" data-i18n="videos.heading"></h2>
-          <p class="section-lead" data-i18n="videos.intro"></p>
+        <div class="section-header gallery-head-row">
+          <div>
+            <span class="eyebrow" data-i18n="videos.eyebrow"></span>
+            <h2 class="section-title" data-i18n="videos.heading"></h2>
+            <p class="section-lead" data-i18n="videos.intro"></p>
+          </div>
+          <div class="gallery-filters" id="video-filters" role="group" aria-label="Video Language Filter">
+            <button type="button" class="filter-btn is-active" data-vfilter="all" data-i18n="videos.filters.all"></button>
+            <button type="button" class="filter-btn" data-vfilter="fa" data-i18n="videos.filters.fa"></button>
+            <button type="button" class="filter-btn" data-vfilter="en" data-i18n="videos.filters.en"></button>
+            <button type="button" class="filter-btn" data-vfilter="ar" data-i18n="videos.filters.ar"></button>
+          </div>
         </div>
 
-        <!-- Live Embedded Videos Grid (auto-rendered whenever videos are added to config.js) -->
+        <!-- Live Embedded Videos Grid (auto-rendered from config.js) -->
         <div class="videos-embed-grid" id="videos-embed-grid" hidden></div>
 
         <!-- Official Channel Showcase Card -->

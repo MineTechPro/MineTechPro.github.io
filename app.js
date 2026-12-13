@@ -15,6 +15,7 @@
   let activeExtractionIdx = 0;
   let activeExtractionSubView = 0;
   let activeGalleryFilter = "all";
+  let activeVideoFilter = "all";
   let activeHoveredChapter = 0;
 
   // Lightbox state
@@ -420,24 +421,45 @@
       .join("");
 
     const embedGrid = document.getElementById("videos-embed-grid");
-    const activeVideos = (CFG.videos || []).filter((v) => v.youtubeId && v.youtubeId.trim().length > 0);
+    const allVideos = (CFG.videos || []).filter((v) => v.youtubeId && v.youtubeId.trim().length > 0);
 
-    if (activeVideos.length === 0) {
+    // Filter by selected video language tab
+    let list = allVideos.filter(
+      (v) => activeVideoFilter === "all" || v.audioLang === activeVideoFilter
+    );
+
+    // Prioritize videos matching the active UI language first when viewing "all"
+    if (activeVideoFilter === "all") {
+      const matching = list.filter((v) => v.audioLang === currentLang);
+      const others = list.filter((v) => v.audioLang !== currentLang);
+      list = [...matching, ...others];
+    }
+
+    if (list.length === 0) {
       embedGrid.hidden = true;
       embedGrid.innerHTML = "";
       return;
     }
 
+    // Make the lead video span full-width when total is odd so the 2-col grid stays balanced
+    const featureLead = list.length % 2 === 1;
+
     embedGrid.hidden = false;
-    embedGrid.innerHTML = activeVideos
-      .map((v) => {
+    embedGrid.innerHTML = list
+      .map((v, idx) => {
         const title = (v.title && (v.title[currentLang] || v.title.fa)) || "";
         const summary = (v.summary && (v.summary[currentLang] || v.summary.fa)) || "";
         const thumb = v.thumbnail || `https://i.ytimg.com/vi/${encodeURIComponent(v.youtubeId)}/hqdefault.jpg`;
+        const langBadge = (vDict.langBadge && vDict.langBadge[v.audioLang]) || v.audioLang.toUpperCase();
+        const ytWatchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(v.youtubeId)}`;
+        const isFeatured = featureLead && idx === 0;
+        const isPlant = (v.code || "").includes("PLANT");
+
         return `
-        <article class="video-embed-card">
-          <div class="video-facade" data-yt-id="${escapeHtml(v.youtubeId)}">
+        <article class="video-embed-card ${isFeatured ? "is-featured-video" : ""}">
+          <div class="video-facade" data-yt-id="${escapeHtml(v.youtubeId)}" data-yt-title="${escapeHtml(title)}">
             <img src="${escapeHtml(thumb)}" alt="${escapeHtml(title)}" loading="lazy">
+            <span class="video-lang-pill">${escapeHtml(langBadge)}</span>
             <button type="button" class="video-play-btn" aria-label="${escapeHtml(vDict.watchBtn)}">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="8,5 19,12 8,19"/>
@@ -445,18 +467,50 @@
             </button>
           </div>
           <div class="video-embed-body">
+            <div class="video-embed-meta">
+              <span class="mono-tag ${isPlant ? "mono-teal" : ""}" dir="ltr">${escapeHtml(v.code || "VIDEO")}</span>
+              <span class="mono-dim" dir="ltr">YOUTUBE HD</span>
+            </div>
             <h3>${escapeHtml(title)}</h3>
             <p>${escapeHtml(summary)}</p>
+            <div class="video-embed-actions">
+              <button type="button" class="video-inline-trigger" data-play-card="${idx}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6,4 20,12 6,20"/>
+                </svg>
+                <span>${escapeHtml(vDict.playInline || vDict.watchBtn)}</span>
+              </button>
+              <a href="${ytWatchUrl}" target="_blank" rel="noopener noreferrer" class="video-ext-link">
+                <span>${escapeHtml(vDict.openOnYoutube || "YouTube")}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </div>
           </div>
         </article>
       `;
       })
       .join("");
 
+    const mountIframe = (facade) => {
+      if (!facade || facade.dataset.playing) return;
+      facade.dataset.playing = "1";
+      const id = facade.dataset.ytId;
+      const t = facade.dataset.ytTitle || "MineTech Pro Video";
+      facade.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${escapeHtml(t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    };
+
     embedGrid.querySelectorAll(".video-facade").forEach((facade) => {
-      facade.addEventListener("click", () => {
-        const id = facade.dataset.ytId;
-        facade.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="MineTech Pro Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      facade.addEventListener("click", () => mountIframe(facade));
+    });
+
+    embedGrid.querySelectorAll(".video-inline-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".video-embed-card");
+        const facade = card ? card.querySelector(".video-facade") : null;
+        mountIframe(facade);
       });
     });
   }
@@ -641,6 +695,17 @@
           b.classList.toggle("is-active", b === btn);
         });
         renderGallery();
+      });
+    });
+
+    // Video language filters
+    document.querySelectorAll("#video-filters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeVideoFilter = btn.dataset.vfilter;
+        document.querySelectorAll("#video-filters .filter-btn").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderVideos();
       });
     });
 
