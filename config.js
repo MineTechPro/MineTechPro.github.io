@@ -9,7 +9,7 @@ window.MINETECH_CONFIG = {
     name: "MineTech Pro",
     version: "v2.0 Enterprise",
     copyrightYear: "2026",
-    repoUrl: "https://github.com/Rezahla/minetech-pro"
+    repoUrl: "https://github.com/MineTechPro/MineTechPro.github.io"
   },
 
   contact: {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rezahla.github.io/minetech-pro/sitemap.xml
+Sitemap: https://minetechpro.github.io/sitemap.xml
