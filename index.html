@@ -76,9 +76,9 @@
   </header>
 
   <!-- ======================================================================
-       STATE 1: PURE UNOBSTRUCTED FULL-BLEED MINE & PLANT PANORAMA COVER
-       Zero clutter, zero floating cards — pure mine & plant photograph with
-       a single precision action button at the bottom edge.
+       STATE 1: HOLLYWOOD 3D CINEMATIC MINE & PLANT PANORAMA COVER
+       Real WebGL 2.5D depth-map 3D camera parallax, anamorphic sunset rays,
+       sunlit dust motes & widescreen curtain reveal — zero center clutter.
        ====================================================================== -->
   <section class="panorama-cover" id="panorama-cover" aria-label="MineTech Pro Mine & Processing Plant">
     <div class="panorama-media">
@@ -87,8 +87,12 @@
         alt="Open-Pit Mine and Mineral Processing Plant — MineTech Pro"
         class="panorama-img"
       >
+      <canvas class="cinema-gl-canvas" id="cinema-gl-canvas" aria-hidden="true"></canvas>
+      <canvas class="cinema-dust-canvas" id="cinema-dust-canvas" aria-hidden="true"></canvas>
       <div class="panorama-edge-top" aria-hidden="true"></div>
       <div class="panorama-edge-bottom" aria-hidden="true"></div>
+      <div class="cinema-shutter cinema-shutter-top" aria-hidden="true"></div>
+      <div class="cinema-shutter cinema-shutter-bottom" aria-hidden="true"></div>
     </div>
 
     <div class="panorama-dock">
@@ -705,6 +709,7 @@
 
   <script src="config.js"></script>
   <script src="i18n.js"></script>
+  <script src="cinema3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -135,6 +135,21 @@ body:not(.cover-locked) .top-bar {
   border-bottom-color: var(--line-subtle);
 }
 
+body.cover-locked .top-bar {
+  animation: topBarCinemaIn 0.9s var(--ease) 0.55s both;
+}
+
+@keyframes topBarCinemaIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .top-bar-inner {
   height: 100%;
   max-width: 1600px;
@@ -296,8 +311,8 @@ body.cover-locked .panorama-return-btn {
 }
 
 /* ============================================================================
-   STATE 1: FULL-BLEED PURE MINE & PLANT PANORAMA COVER
-   Strictly uncluttered background with only bottom precision button
+   STATE 1: HOLLYWOOD 3D CINEMATIC MINE & PLANT PANORAMA COVER
+   WebGL 2.5D depth-map camera relief + widescreen curtain reveal + zero clutter
    ============================================================================ */
 .panorama-cover {
   position: fixed;
@@ -305,10 +320,10 @@ body.cover-locked .panorama-return-btn {
   z-index: 40;
   width: 100%;
   height: 100dvh;
-  background: #06080a;
+  background: #050709;
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+  transition: opacity 0.6s var(--ease), visibility 0.6s var(--ease);
 }
 
 body:not(.cover-locked) .panorama-cover {
@@ -322,14 +337,100 @@ body:not(.cover-locked) .panorama-cover {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: #050709;
 }
 
 .panorama-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 48%;
-  filter: contrast(1.03) saturate(1.04);
+  object-position: center 49%;
+  filter: contrast(1.03) saturate(1.05);
+  transform: scale(1.14);
+  opacity: 0.2;
+  transition: transform 2.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.8s ease;
+  will-change: transform;
+}
+
+.panorama-cover.is-revealed .panorama-img {
+  transform: scale(1.06);
+  opacity: 1;
+  animation: cinemaFallbackDrift 24s ease-in-out 2.2s infinite alternate;
+}
+
+/* Once WebGL 2.5D depth engine is live, hand rendering completely to GPU shader */
+.panorama-cover.has-webgl .panorama-img {
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+@keyframes cinemaFallbackDrift {
+  0% {
+    transform: scale(1.06) translate3d(-1.1%, -0.5%, 0);
+  }
+  50% {
+    transform: scale(1.10) translate3d(0.9%, 0.6%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(1.2%, -0.6%, 0);
+  }
+}
+
+.cinema-gl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.panorama-cover.has-webgl .cinema-gl-canvas {
+  opacity: 1;
+}
+
+.cinema-dust-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hollywood 2.39:1 Widescreen Anamorphic Letterbox Curtain Opening */
+.cinema-shutter {
+  position: absolute;
+  inset-inline: 0;
+  height: 14.5vh;
+  background: #040608;
+  z-index: 4;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 2.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinema-shutter-top {
+  top: 0;
+  border-bottom: 1px solid rgba(229, 160, 13, 0.16);
+}
+
+.cinema-shutter-bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(229, 160, 13, 0.16);
+}
+
+.panorama-cover.is-revealed .cinema-shutter-top {
+  transform: translateY(-102%);
+}
+
+.panorama-cover.is-revealed .cinema-shutter-bottom {
+  transform: translateY(102%);
 }
 
 /* Whisper-thin edge vignettes ONLY at very top/bottom edge for button legibility */
@@ -340,15 +441,17 @@ body:not(.cover-locked) .panorama-cover {
   height: 105px;
   background: linear-gradient(to bottom, rgba(6, 8, 10, 0.62) 0%, rgba(6, 8, 10, 0) 100%);
   pointer-events: none;
+  z-index: 3;
 }
 
 .panorama-edge-bottom {
   position: absolute;
   bottom: 0;
   inset-inline: 0;
-  height: 130px;
-  background: linear-gradient(to top, rgba(6, 8, 10, 0.72) 0%, rgba(6, 8, 10, 0) 100%);
+  height: 135px;
+  background: linear-gradient(to top, rgba(6, 8, 10, 0.74) 0%, rgba(6, 8, 10, 0) 100%);
   pointer-events: none;
+  z-index: 3;
 }
 
 .panorama-dock {
@@ -359,8 +462,17 @@ body:not(.cover-locked) .panorama-cover {
   justify-content: center;
   padding-inline: 16px;
   z-index: 5;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s var(--ease) 0.95s, transform 0.9s var(--ease) 0.95s;
 }
 
+.panorama-cover.is-revealed .panorama-dock {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Refined golden pulse shimmer on the entry button indicator dot */
 .cover-action-btn {
   display: inline-flex;
   align-items: center;
@@ -374,14 +486,15 @@ body:not(.cover-locked) .panorama-cover {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), transform 0.25s var(--ease);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 .cover-action-btn:hover {
   border-color: var(--amber);
   background: rgba(9, 11, 14, 0.92);
   transform: translateY(-2px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(229, 160, 13, 0.35);
 }
 
 html[dir="rtl"] .cover-action-btn {
@@ -394,6 +507,34 @@ html[dir="rtl"] .cover-action-btn {
   background: var(--amber);
   border-radius: 1px;
   flex-shrink: 0;
+  animation: dotBreathe 2.6s ease-in-out infinite;
+}
+
+@keyframes dotBreathe {
+  0%, 100% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 0 rgba(229, 160, 13, 0.45);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 0 6px rgba(229, 160, 13, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-shutter {
+    display: none;
+  }
+  .panorama-img {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .panorama-dock {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .cover-action-icon {

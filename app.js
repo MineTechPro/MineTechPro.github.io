@@ -100,6 +100,9 @@
      COVER MODE & ARCHITECTURAL OVERLAY MENU
      -------------------------------------------------------------------------- */
   function openMenu() {
+    if (window.MINETECH_CINEMA && body.classList.contains("cover-locked")) {
+      window.MINETECH_CINEMA.setDive(true);
+    }
     archMenu.classList.add("is-open");
     archMenu.setAttribute("aria-hidden", "false");
     menuOpenBtn.setAttribute("aria-expanded", "true");
@@ -108,6 +111,9 @@
   }
 
   function closeMenu() {
+    if (window.MINETECH_CINEMA && body.classList.contains("cover-locked")) {
+      window.MINETECH_CINEMA.setDive(false);
+    }
     archMenu.classList.remove("is-open");
     archMenu.setAttribute("aria-hidden", "true");
     menuOpenBtn.setAttribute("aria-expanded", "false");
@@ -117,6 +123,7 @@
   function unlockSite(targetSectionId) {
     const wasLocked = body.classList.contains("cover-locked");
     body.classList.remove("cover-locked");
+    if (window.MINETECH_CINEMA) window.MINETECH_CINEMA.pause();
     siteContent.setAttribute("aria-hidden", "false");
     closeMenu();
 
@@ -140,6 +147,9 @@
     siteContent.setAttribute("aria-hidden", "true");
     if (window.location.hash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    if (window.MINETECH_CINEMA) {
+      window.MINETECH_CINEMA.replayIntro();
     }
   }
 
