@@ -1598,19 +1598,36 @@ html[dir="rtl"] .eyebrow {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: stretch;
 }
 
 .video-facade {
   position: relative;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 16 / 9;
   background: #050608;
   overflow: hidden;
   cursor: pointer;
 }
 
-.video-facade img {
+.video-embed-card.is-featured-video .video-facade {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 320px;
+}
+
+.video-facade img,
+.video-facade iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-facade img {
   object-fit: cover;
   opacity: 0.88;
   transition: opacity 0.25s, transform 0.35s var(--ease);
@@ -1640,12 +1657,6 @@ html[dir="rtl"] .eyebrow {
   background: var(--amber);
   color: #090b0e;
   transform: scale(1.05);
-}
-
-.video-facade iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
 }
 
 .video-lang-pill {
@@ -2150,6 +2161,12 @@ html[dir="rtl"] .channel-value {
   .videos-embed-grid,
   .video-embed-card.is-featured-video {
     grid-template-columns: 1fr;
+  }
+
+  .video-embed-card.is-featured-video .video-facade {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
   }
 }
 
