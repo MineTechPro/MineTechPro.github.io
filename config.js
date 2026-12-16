@@ -25,10 +25,26 @@ window.MINETECH_CONFIG = {
 
   /**
    * YOUTUBE VIDEOS
-   * 5 official multilingual walkthrough videos (3 Persian, 1 English, 1 Arabic).
+   * 6 official multilingual walkthrough videos (4 Persian, 1 English, 1 Arabic).
    * Embedded cleanly from 0:00 via youtube-nocookie.com with direct YouTube links.
    */
   videos: [
+    {
+      youtubeId: "E8VxPbrD6T4",
+      audioLang: "fa",
+      code: "3D ACOUSTIC · LAB",
+      thumbnail: "assets/images/mining-diesel-turbo-3d.jpg",
+      title: {
+        fa: "تست واقعی و کور آزمایشگاه صوتی ۳بعدی (کوبش انژکتور CAT 3406E + کمپرس صوتی Cummins NTA855)",
+        en: "Real Blind Tests — 3D Acoustic Lab (CAT 3406E Running Diesel + Cummins NTA855 Compression)",
+        ar: "اختبارات ميدانية حقيقية لمختبر الصوتيات ثلاثي الأبعاد (CAT 3406E وCummins NTA855)"
+      },
+      summary: {
+        fa: "دو تست واقعی بدون اطلاعات قبلی: تفکیک ۴ باند فرکانسی موتور روشن CAT 3406E، تشخیص کوبش انژکتور با دستورکار CAT ET، و کشف افت بحرانی کمپرس تا ۳۹٪ روی Cummins NTA855 با مدل سه‌بعدی بدون باز کردن یک پیچ.",
+        en: "Two real blind workshop tests in Persian: 4-band spectral separation on a running CAT 3406E diesel with CAT ET action plan, plus 3D acoustic relative compression uncovering 39% compression loss on a Cummins NTA855 without removing a single bolt.",
+        ar: "اختباران ميدانيان حقيقيان بالفارسية: فصل 4 نطاقات ترددية لمحرك CAT 3406E عامل مع خطة فحص CAT ET، وكشف هبوط انضغاط حرج بنسبة 39% على Cummins NTA855 بنموذج ثلاثي الأبعاد دون فك مسمار واحد."
+      }
+    },
     {
       youtubeId: "e2rTkYys1Uk",
       audioLang: "fa",
@@ -162,6 +178,54 @@ window.MINETECH_CONFIG = {
         fa: "پایش هم‌زمان موتور دیزل، سیستم هیدرولیک، گیربکس گردان و حرکتی به همراه ماتریس سهم وزنی ۶ ماژول و خروجی رسمی PDF/A4.",
         en: "Simultaneous telemetry across diesel engine, hydraulics, swing and travel drives with 6-module risk contribution matrix and printable A4 engineering reports.",
         ar: "مراقبة متزامنة لمحرك الديزل والهيدروليك ومحركات الدوران والحركة مع مصفوفة أوزان 6 وحدات وتقارير A4 رسمية."
+      }
+    },
+    {
+      id: "mining-diesel-turbo-3d",
+      category: "mining",
+      code: "DIESEL-3D",
+      image: "assets/images/mining-diesel-turbo-3d.jpg",
+      title: {
+        fa: "آزمایشگاه صوتی ۳بعدی موتور دیزل روشن و توربوشارژر (CAT 3406E)",
+        en: "3D Running Heavy Diesel & Turbocharger Acoustic Lab (CAT 3406E)",
+        ar: "مختبر الصوتيات ثلاثي الأبعاد لمحرك الديزل العامل والتوربو (CAT 3406E)"
+      },
+      caption: {
+        fa: "مدل برش‌خورده سه‌بعدی همگام با سیگنال صوتی و طیف ۴ بانده فرکانسی؛ تفکیک کوبش احتراق و نیلینگ انژکتور (۸۳.۲٪)، فیلر سوپاپ، یاتاقان شاتون و سوت توربو با حذف نویز A/B و هسته فیزیکی کاملاً آفلاین.",
+        en: "Interactive 3D inline-6 & turbo cutaway synchronized with live waveform and 4-band spectrum—isolating injector combustion knock (83.2%), valve tappet, rod bearings, and turbo whine offline with A/B noise cancellation.",
+        ar: "نموذج مقطعي ثلاثي الأبعاد متزامن مع الموجة الصوتية والطيف رباعي النطاق؛ يفصل طرق الحاقن (83.2%) وخلوص الصمامات ومحامل الذراع وصفير التوربو محلياً بالكامل مع إلغاء ضوضاء A/B."
+      }
+    },
+    {
+      id: "mining-hyd-pump-3d",
+      category: "mining",
+      code: "HYD-PUMP-3D",
+      image: "assets/images/mining-hyd-pump-3d.jpg",
+      title: {
+        fa: "آزمایشگاه صوتی ۳بعدی پمپ هیدرولیک پیستون محوری (K3V / K5V)",
+        en: "3D Axial-Piston Hydraulic Main Pump Acoustic Lab (K3V / K5V)",
+        ar: "مختبر الصوتيات ثلاثي الأبعاد لمضخة الهيدروليك المحورية (K3V / K5V)"
+      },
+      caption: {
+        fa: "مدل برش‌خورده سه‌بعدی پمپ ۹ پیستونه همراه با ماژول حذف هوشمند نویز موتور دیزل و گاردان (A/B)؛ تفکیک هوادار شدن مکش، کاویتاسیون بخار، ضربه سواش‌پلیت، شیر فشارشکن و خرابی بلبرینگ شفت ورودی (۹۰٪).",
+        en: "3D cutaway 9-piston main pump lab with smart A/B diesel & driveshaft noise subtraction—separating suction aeration, vapor cavitation, swashplate impact, relief squeal, and input shaft bearing faults (90%).",
+        ar: "نموذج مقطعي ثلاثي الأبعاد لمضخة محورية ذات 9 مكابس مع إزالة ذكية لضوضاء محرك الديزل (A/B)؛ يفصل دخول الهواء والتكهف وصدمة اللوح المائل وصمام التنفيس وعطل محمل عمود الإدخال (90%)."
+      }
+    },
+    {
+      id: "mining-comp-3d",
+      category: "mining",
+      code: "COMP-3D",
+      image: "assets/images/mining-comp-3d.jpg",
+      title: {
+        fa: "کمپرس صوتی ۳بعدی حین استارت (مدل برش‌خورده بلوک سیلندر)",
+        en: "3D Acoustic Relative Compression Cutaway (Cranking Engine Lab)",
+        ar: "مختبر الانضغاط الصوتي ثلاثي الأبعاد أثناء التدوير (نموذج مقطعي للأسطوانات)"
+      },
+      caption: {
+        fa: "تحلیل هارمونیک ۷۲۰ درجه میل‌لنگ در دور استارت (115.5 RPM) با قفل خودکار سیکل‌ها (4/5)، سنجش افت دور باتری (-0.1%) و نقشه رنگی افت کمپرس نسبی تک‌تک سیلندرها روی بلوک سه‌بعدی بدون باز کردن یک پیچ.",
+        en: "720-degree crankshaft harmonic analysis during cranking (115.5 RPM) with automated cycle lock (4/5), battery droop check (-0.1%), and color-coded cylinder compression gauges on a live 3D engine block without pulling an injector.",
+        ar: "تحليل توافقي لـ 720 درجة للعمود المرفقي أثناء التدوير (115.5 RPM) مع قفل آلي للدورات (4/5)، فحص هبوط البطارية (-0.1%) وخريطة ملونة لانضغاط كل أسطوانة على كتلة محرك ثلاثية الأبعاد دون فك أي حاقن."
       }
     },
     {

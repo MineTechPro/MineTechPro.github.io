@@ -32,15 +32,15 @@ window.MINETECH_I18N = {
         {
           id: "extraction",
           num: "02",
-          title: "فضای کاری ناوگان و استخراج (۱۹ ماژول)",
-          subtitle: "دوقلوی دیجیتال PAI، عیب‌یابی هیدرولیک/AI، آنالیز روغن OA، دیاگ ECU، کمپرس صوتی، PM، حفاری و OTR",
-          image: "assets/images/mining-ai-diagnostics.jpg"
+          title: "فضای کاری ناوگان و استخراج (۲۱ ماژول)",
+          subtitle: "آزمایشگاه صوتی ۳بعدی (دیزل روشن، پمپ هیدرولیک و کمپرس)، دوقلوی PAI، عیب‌یابی هیدرولیک، OA، دیاگ ECU، PM و OTR",
+          image: "assets/images/mining-diesel-turbo-3d.jpg"
         },
         {
           id: "plant",
           num: "03",
           title: "فضای کاری کارخانه فرآوری (۱۲ ماژول)",
-          subtitle: "دوقلوی دیجیتال خط سری، ترازوی شات‌داون ROI، ارتعاش ISO 20816-3، لاینر، SKF و VFD",
+          subtitle: "دوقلوی دیجیتال خط سری، شات‌داون ROI، ارتعاش ISO 20816-3 و آزمایشگاه صوتی ۳بعدی پمپ اسلاری، لاینر، SKF و VFD",
           image: "assets/images/plant-pai-digital-twin.jpg"
         },
         {
@@ -68,15 +68,15 @@ window.MINETECH_I18N = {
           id: "gallery",
           num: "07",
           title: "گالری واقعی محیط نرم‌افزار (با زوم تا ۳۰۰٪)",
-          subtitle: "۲۲ تصویر واقعی و بدون روتوش از عیب‌یابی هیدرولیک، OA، ECU، PM، کارخانه و موبایل",
+          subtitle: "۲۵ تصویر واقعی و بدون روتوش از آزمایشگاه صوتی ۳بعدی، عیب‌یابی هیدرولیک، OA، ECU، PM، کارخانه و موبایل",
           image: "assets/images/mining-oa-diagnosis-plan.jpg"
         },
         {
           id: "videos",
           num: "08",
           title: "ویدیوهای تخصصی و کانال یوتیوب",
-          subtitle: "۵ ویدیوی معرفی عملی به فارسی، انگلیسی و عربی در کانال رسمی MineTech Pro",
-          image: "assets/images/yt-e2rTkYys1Uk.jpg"
+          subtitle: "۶ ویدیوی معرفی عملی به فارسی، انگلیسی و عربی (از جمله تست کور آزمایشگاه صوتی ۳بعدی) در کانال MineTech Pro",
+          image: "assets/images/mining-diesel-turbo-3d.jpg"
         },
         {
           id: "contact",
@@ -99,7 +99,7 @@ window.MINETECH_I18N = {
       quoteRole: "طراح و توسعه‌دهنده MineTech Pro • ۲۰ سال سابقه میدانی ماشین‌آلات معدنی",
       stats: [
         { value: "20", unit: "سال", label: "تجربه عملی و میدانی در ماشین‌آلات سنگین معدنی" },
-        { value: "+31", unit: "ماژول", label: "۱۹ ماژول ناوگان استخراج + ۱۲ ماژول کارخانه فرآوری" },
+        { value: "+33", unit: "ماژول", label: "۲۱ ماژول ناوگان و آزمایشگاه صوتی ۳بعدی + ۱۲ ماژول کارخانه" },
         { value: "+800K", unit: "قطعه", label: "رکورد آفلاین قطعات فنی و +۱۰۰ پارت‌بوک اصلی OEM" },
         { value: "100%", unit: "آفلاین", label: "عملکرد پایدار در سایت‌های بدون آنتن و اینترنت" }
       ],
@@ -124,7 +124,7 @@ window.MINETECH_I18N = {
 
     extraction: {
       eyebrow: "02 / فضای کاری ناوگان و استخراج معدن",
-      heading: "۱۹ ماژول تخصصی عیب‌یابی، پایش وضعیت و مدیریت ناوگان ماشین‌آلات سنگین",
+      heading: "۲۱ ماژول تخصصی عیب‌یابی، آزمایشگاه صوتی ۳بعدی و مدیریت ناوگان سنگین",
       intro: "طراحی‌شده برای دامپتراک‌ها، بیل‌های مکانیکی، لودرها، بولدوزرها و دستگاه‌های حفاری. برای مطالعه دقیق نوشته‌های داخل هر تصویر، روی تصویر کلیک کرده و تا ۳۰۰٪ زوم کنید.",
       tabs: [
         {
@@ -142,6 +142,23 @@ window.MINETECH_I18N = {
             "منحنی تخریب P-F و محاسبه دقیق عمر باقی‌مانده (RUL) به ساعت",
             "اولویت‌بندی ریسک کل ناوگان (Portfolio Priority) و صدور مستقیم دستور کار و درخواست خرید",
             "خروجی رسمی و چاپی A4 / PDF برای جلسات فنی و هیئت‌مدیره"
+          ]
+        },
+        {
+          id: "acoustic3d",
+          code: "3D · ACOUSTIC",
+          name: "آزمایشگاه صوتی ۳بعدی",
+          images: [
+            "assets/images/mining-diesel-turbo-3d.jpg",
+            "assets/images/mining-hyd-pump-3d.jpg"
+          ],
+          headline: "عیب‌یابی صوتی ۳بعدی موتور دیزل روشن، توربو و پمپ هیدرولیک — کاملاً آفلاین بدون سخت‌افزار گران",
+          desc: "دقیقاً برای خط مقدم معادن ساخته شده است: برخلاف سیستم‌های چند ده‌هزار دلاری کارخانه‌ای (نیازمند سنسورهای سیمی و اینترنت دائم)، هسته فیزیکی پردازش سیگنال و مدل‌های برش‌خورده سه‌بعدی MineTech Pro به‌صورت کاملاً آفلاین و در کمتر از ۲ دقیقه از شکستن بلوک، ذوب شدن پیستون و باز کردن بی‌مورد موتور یا پمپ هیدرولیک جلوگیری می‌کنند.",
+          specs: [
+            "آزمایشگاه ۳بعدی موتور دیزل روشن و توربو: تفکیک ۴ باند فرکانسی کوبش انژکتور، فیلر سوپاپ، یاتاقان شاتون/ثابت و سوت توربو همگام با مدل سه‌بعدی",
+            "آزمایشگاه ۳بعدی پمپ هیدرولیک پیستون محوری (K3V / K5V): تفکیک هوادار شدن مکش، کاویتاسیون بخار، ضربه سواش‌پلیت، شیر ریلیف و بلبرینگ شفت ورودی",
+            "حذف هوشمند نویز موتور دیزل، فن و گاردان (A/B) برای عایق‌سازی دقیق صدای پمپ هیدرولیک در محیط پرسر‌وصدای کارگاه",
+            "مکمل تخصصی دیاگ‌های OEM (مانند CAT ET و Komatsu) با دستورکار ۲ دقیقه‌ای راستی‌آزمایی کارگاهی بدون دستکاری خطرناک سیستم سوخت"
           ]
         },
         {
@@ -195,16 +212,19 @@ window.MINETECH_I18N = {
         },
         {
           id: "acoustic",
-          code: "COMP · v7.1",
-          name: "کمپرس صوتی موتور",
-          images: ["assets/images/mining-acoustic-dyno.jpg"],
-          headline: "تست کمپرس نسبی سیلندرها بدون باز کردن حتی یک سوزن انژکتور",
-          desc: "مرکز Acoustic Dyno Lab v7.1 با تحلیل هارمونیک ۷۲۰ درجه میل‌لنگ از روی فایل صوتی کوتاه استارت خالص (WAV)، افت کمپرس تک‌تک سیلندرهای موتورهای ۴، ۶، ۸، ۱۲ و ۱۶ سیلندر معدنی را تشخیص داده و هم‌زمان سلامت باتری، استارتر و افت دور (RPM Droop) را می‌سنجد.",
+          code: "COMP · 3D",
+          name: "کمپرس صوتی ۳بعدی",
+          images: [
+            "assets/images/mining-comp-3d.jpg",
+            "assets/images/mining-acoustic-dyno.jpg"
+          ],
+          headline: "تست کمپرس نسبی سیلندرها روی مدل برش‌خورده سه‌بعدی بدون باز کردن حتی یک پیچ",
+          desc: "آزمایشگاه کمپرس صوتی ۳بعدی (COMP 3D) با تحلیل هارمونیک ۷۲۰ درجه میل‌لنگ از روی صدای چندثانیه‌ای استارت خالص، افت کمپرس تک‌تک سیلندرهای موتورهای ۴ تا ۱۶ سیلندر معدنی را روی بلوک سه‌بعدی همگام با پالس‌های TDC نمایش داده و هم‌زمان سلامت باتری، استارتر و افت دور (RPM Droop) را می‌سنجد.",
           specs: [
+            "نمایشگر برش‌خورده سه‌بعدی سیلندرها همگام با پالس‌های TDC و نقشه درصدی بانک سیلندرها",
+            "گیت اعتبارسنجی خودکار قفل سیکل‌ها (PASS GATE)، خطای تکرارپذیری (MAD) و افت دور باتری",
             "پشتیبانی کامل از ترتیب احتراق موتورهای دیزل سنگین (CAT، Komatsu، Cummins، Volvo)",
-            "گیت اعتبارسنجی خودکار قفل سیکل‌ها (PASS GATE) و خطای تکرارپذیری (MAD)",
-            "نقشه درصدی بانک سیلندرها با تفکیک سیلندر سالم، مشکوک به افت و سیلندر مرده",
-            "جلوگیری از باز کردن بی‌مورد سرسیلندر یا موتور سالم با راهنمای عملی مکانیک"
+            "کشف افت بحرانی کمپرس و جلوگیری از باز کردن بی‌مورد سرسیلندر یا موتور سالم در کمتر از ۲ دقیقه"
           ]
         },
         {
@@ -298,9 +318,9 @@ window.MINETECH_I18N = {
       cards: [
         {
           code: "PLANT · CBM",
-          standard: "ISO 20816-3",
-          title: "پایش تجهیزات دوار، ارتعاشات و حرارت",
-          desc: "ارزیابی قطعی زون‌های A/B/C/D در گروه‌های ۱ و ۲ (پایه صلب و انعطاف‌پذیر)، پایش اختلاف دمای یاتاقان (ΔT)، سرنخ‌های جهتی H/V/A برای تفکیک آنبالانسی، ناهم‌محوری، لقی پایه و یاتاقان، با مستثنی‌سازی صریح سرندهای ارتعاشی و پوسته‌های زیر ۱۲۰ دور."
+          standard: "ISO 20816-3 · 3D LAB",
+          title: "پایش تجهیزات دوار، ارتعاشات و آزمایشگاه صوتی ۳بعدی پمپ اسلاری",
+          desc: "ارزیابی قطعی زون‌های A/B/C/D در گروه‌های ۱ و ۲، پایش اختلاف دمای یاتاقان (ΔT) و تفکیک جهتی H/V/A؛ به همراه آزمایشگاه صوتی-ارتعاشی ۳بعدی پمپ اسلاری و بیرینگ برای تفکیک کاویتاسیون، خرابی بیرینگ و سیل خشک‌کار (با مستثنی‌سازی صریح سرندها و پوسته‌های زیر ۱۲۰ دور)."
         },
         {
           code: "PLANT · LINER",
@@ -400,8 +420,8 @@ window.MINETECH_I18N = {
       fleetDrivers: [
         {
           num: "01",
-          title: "عیب‌یابی تخصصی موتور، هیدرولیک و برق (ECU + COMP)",
-          desc: "تشخیص ریشه‌ای ایرادات موتور، سیستم هیدرولیک و کدهای خطای ECU (SPN/FMI) بدون معطلی نمایندگی، به همراه تست کمپرس صوتی (COMP) از روی صدای استارت برای جلوگیری از باز کردن بی‌مورد موتور و تعویض قطعه سالم."
+          title: "آزمایشگاه صوتی ۳بعدی، دیاگ ECU و عیب‌یابی هیدرولیک",
+          desc: "آزمایشگاه صوتی ۳بعدی و آفلاین برای موتور روشن/توربو، پمپ هیدرولیک (K3V/K5V) و کمپرس حین استارت بدون نیاز به سخت‌افزارهای چند ده‌هزار دلاری کارخانه‌ای — همراه با عیب‌یابی هیدرولیک و ECU (SPN/FMI) برای جلوگیری از شکستن بلوک، ذوب پیستون و باز کردن بی‌مورد."
         },
         {
           num: "02",
@@ -469,12 +489,12 @@ window.MINETECH_I18N = {
         {
           metric: "عمق فنی و عیب‌یابی واقعی کارگاه",
           traditional: "محدود به انبارداری، ثبت دستی فرم‌ها و چک‌لیست‌های ساده اداری؛ بدون توان تحلیل علت خرابی.",
-          minetech: "عیب‌یابی ریشه‌ای هیدرولیک (LS/PC)، موتور، ECU/VFD، کمپرس صوتی (COMP)، تریبولوژی روغن، ISO 20816-3 و SKF."
+          minetech: "آزمایشگاه صوتی ۳بعدی (دیزل روشن/توربو، پمپ هیدرولیک، کمپرس و پمپ اسلاری)، هیدرولیک (LS/PC)، ECU/VFD، آنالیز روغن، ISO 20816-3 و SKF."
         },
         {
           metric: "جلوگیری از تعویض قطعه سالم و آزمون‌وخطا",
-          traditional: "هیچ ابزار پیش‌تشخیصی ندارند؛ تعمیرگاه ناچار به باز کردن موتور/پمپ یا تعویض قطعات سالم می‌شود.",
-          minetech: "تفکیک قطعی قطعه معیوب پیش از دمونتاژ با تست کمپرس صوتی، درخت خطای ECU و برنامه راستی‌آزمایی OA."
+          traditional: "هیچ ابزار پیش‌تشخیصی ندارند؛ ابزارهای خارجی هم نیازمند سخت‌افزار چند ده‌هزار دلاری، سیم‌کشی و اینترنت دائم هستند.",
+          minetech: "تفکیک قطعی قطعه معیوب در کمتر از ۲ دقیقه پیش از دمونتاژ با آزمایشگاه صوتی ۳بعدی آفلاین، درخت خطای ECU و برنامه راستی‌آزمایی OA."
         },
         {
           metric: "یکپارچگی معدن (استخراج) و کارخانه فرآوری",
@@ -545,10 +565,10 @@ window.MINETECH_I18N = {
 
     gallery: {
       eyebrow: "07 / گالری واقعی محیط نرم‌افزار",
-      heading: "۲۲ تصویر واقعی از محیط عملیاتی MineTech Pro v2.0 (قابل زوم تا ۳۰۰٪)",
+      heading: "۲۵ تصویر واقعی از محیط عملیاتی MineTech Pro v2.0 (قابل زوم تا ۳۰۰٪)",
       intro: "تمامی تصاویر زیر مستقیماً و بدون تغییر از محیط واقعی نرم‌افزار ثبت شده‌اند. روی هر تصویر کلیک کنید و با دکمه‌های زوم (+ / -) یا اسکرول موس، تمام جزئیات و متن‌های تخصصی داخل صفحه را با وضوح کامل بخوانید.",
       filters: {
-        all: "همه بخش‌ها (۲۲)",
+        all: "همه بخش‌ها (۲۵)",
         mining: "ناوگان و استخراج",
         plant: "کارخانه فرآوری",
         mobile: "اپلیکیشن موبایل"
@@ -560,13 +580,13 @@ window.MINETECH_I18N = {
     videos: {
       eyebrow: "08 / کانال یوتیوب و ویدیوهای معرفی",
       heading: "آشنایی تصویری با عملکرد واقعی ماژول‌ها در یوتیوب",
-      intro: "ویدیوهای معرفی بخش‌های مختلف استخراج، کارخانه فرآوری، تست کمپرس صوتی موتور و دوقلوی دیجیتال از طریق کانال رسمی یوتیوب MineTech Pro منتشر می‌شوند.",
+      intro: "ویدیوهای معرفی بخش‌های مختلف استخراج، کارخانه فرآوری، آزمایشگاه صوتی ۳بعدی (موتور روشن و کمپرس صوتی) و دوقلوی دیجیتال از طریق کانال رسمی یوتیوب MineTech Pro منتشر می‌شوند.",
       channelCardTitle: "کانال رسمی یوتیوب MineTech Pro",
       channelCardDesc: "برای مشاهده ویدیوهای کارکرد واقعی نرم‌افزار، بررسی ماژول‌های استخراج و کارخانه فرآوری و آخرین به‌روزرسانی‌های مهندسی، کانال رسمی یوتیوب ما را دنبال کنید.",
       openChannelBtn: "مشاهده کانال یوتیوب (@MineTechPro-s6)",
       filters: {
-        all: "همه ویدیوها (۵)",
-        fa: "فارسی (۳)",
+        all: "همه ویدیوها (۶)",
+        fa: "فارسی (۴)",
         en: "English (۱)",
         ar: "العربية (۱)"
       },
@@ -579,9 +599,10 @@ window.MINETECH_I18N = {
       openOnYoutube: "مشاهده در یوتیوب",
       topicsTitle: "محورهای ویدیوهای معرفی در کانال",
       topics: [
+        "تست واقعی و کور آزمایشگاه صوتی ۳بعدی: موتور روشن CAT 3406E و کمپرس صوتی Cummins NTA855",
         "مرور یکپارچه ۳ فضای کاری MineTech Pro v2.0 (استخراج، کارخانه فرآوری و هلدینگ)",
         "دوقلوی دیجیتال خط فرآوری (Plant PAI) و محاسبه زنده ترازوی اقتصادی شات‌داون",
-        "عیب‌یابی هیدرولیک، آنالیز روغن (OA)، کدهای ECU و تست کمپرس صوتی موتور",
+        "عیب‌یابی هیدرولیک، آنالیز روغن (OA)، کدهای ECU و آزمایشگاه ۳بعدی پمپ هیدرولیک",
         "مهندسی حفاری IADC، مدیریت تایر OTR/TKPH و اپلیکیشن موبایل بدون کاغذ"
       ],
       watchBtn: "پخش ویدیو"
@@ -644,15 +665,15 @@ window.MINETECH_I18N = {
         {
           id: "extraction",
           num: "02",
-          title: "Mining Fleet & Extraction Workspace (19 Modules)",
-          subtitle: "PAI Digital Twin, Hydraulic AI Diagnostics, Oil Analysis, ECU Fault Trees, Acoustic Dyno, PM & OTR",
-          image: "assets/images/mining-ai-diagnostics.jpg"
+          title: "Mining Fleet & Extraction Workspace (21 Modules)",
+          subtitle: "3D Acoustic Labs (Running Diesel/Turbo, Hydraulic Pump & COMP 3D), PAI Digital Twin, Oil Lab, ECU, PM & OTR",
+          image: "assets/images/mining-diesel-turbo-3d.jpg"
         },
         {
           id: "plant",
           num: "03",
           title: "Mineral Processing Plant Workspace (12 Modules)",
-          subtitle: "Series-Line Digital Twin, Shutdown ROI, ISO 20816-3 CBM, Liner Wear, SKF & VFD",
+          subtitle: "Series-Line Digital Twin, Shutdown ROI, ISO 20816-3 & 3D Slurry Pump Acoustic Lab, Liner Wear, SKF & VFD",
           image: "assets/images/plant-pai-digital-twin.jpg"
         },
         {
@@ -680,15 +701,15 @@ window.MINETECH_I18N = {
           id: "gallery",
           num: "07",
           title: "Real Software Interface Gallery (Up to 300% Zoom)",
-          subtitle: "22 unretouched live captures across Diagnostics, Oil Lab, ECU, PM, Plant & Mobile Apps",
+          subtitle: "25 unretouched live captures across 3D Acoustic Labs, Diagnostics, Oil Lab, ECU, PM, Plant & Mobile Apps",
           image: "assets/images/mining-oa-diagnosis-plan.jpg"
         },
         {
           id: "videos",
           num: "08",
           title: "Technical Walkthroughs & YouTube Channel",
-          subtitle: "5 official walkthrough videos in Persian, English, and Arabic on @MineTechPro-s6",
-          image: "assets/images/yt-e2rTkYys1Uk.jpg"
+          subtitle: "6 official walkthrough videos in Persian, English, and Arabic (incl. 3D Acoustic Lab blind tests) on @MineTechPro-s6",
+          image: "assets/images/mining-diesel-turbo-3d.jpg"
         },
         {
           id: "contact",
@@ -711,7 +732,7 @@ window.MINETECH_I18N = {
       quoteRole: "Creator & Lead Architect of MineTech Pro • 20 Years Field Heavy Machinery Experience",
       stats: [
         { value: "20", unit: "YRS", label: "Hands-on heavy mining machinery field engineering" },
-        { value: "+31", unit: "MOD", label: "19 Extraction & Fleet + 12 Processing Plant modules" },
+        { value: "+33", unit: "MOD", label: "21 Extraction & 3D Acoustic Lab + 12 Processing Plant modules" },
         { value: "+800K", unit: "OEM", label: "Offline technical part records & 100+ OEM catalogs" },
         { value: "100%", unit: "LOCAL", label: "Zero-internet reliability for remote mine sites" }
       ],
@@ -736,7 +757,7 @@ window.MINETECH_I18N = {
 
     extraction: {
       eyebrow: "02 / MINING FLEET & EXTRACTION WORKSPACE",
-      heading: "19 Specialized Modules for Deep Diagnostics, Predictive Maintenance & Fleet Control",
+      heading: "21 Specialized Modules for 3D Acoustic Diagnostics, Predictive Maintenance & Fleet Control",
       intro: "Purpose-built for haul trucks, hydraulic excavators, wheel loaders, dozers, and blast-hole drill rigs. Click any live screenshot to zoom up to 300% and inspect every technical line.",
       tabs: [
         {
@@ -754,6 +775,23 @@ window.MINETECH_I18N = {
             "P-F degradation curve tracking with remaining useful life (RUL) in operating hours",
             "Fleet-wide Portfolio Priority ranking with 1-click work order & parts requisition dispatch",
             "Formal A4 / PDF engineering reports ready for technical and executive review"
+          ]
+        },
+        {
+          id: "acoustic3d",
+          code: "3D · ACOUSTIC",
+          name: "3D Acoustic Diagnostic Lab",
+          images: [
+            "assets/images/mining-diesel-turbo-3d.jpg",
+            "assets/images/mining-hyd-pump-3d.jpg"
+          ],
+          headline: "Offline 3D Acoustic Diagnostics for Running Heavy Diesels, Turbochargers & Hydraulic Pumps",
+          desc: "Engineered specifically for the mining frontline: unlike tens-of-thousands-dollar factory hardware requiring wired sensors and permanent cloud access, MineTech Pro's offline physical DSP core and interactive 3D cutaway models pinpoint critical engine and hydraulic pump faults in under 2 minutes—preventing cracked blocks, melted pistons, and unnecessary teardowns.",
+          specs: [
+            "3D Running Diesel & Turbo Lab: 4-band spectral separation isolating injector knock, valve tappet, rod/main bearing knock & turbo whine synced with a live 3D cutaway",
+            "3D Axial-Piston Hydraulic Pump Lab (K3V / K5V): distinguishes suction aeration, vapor cavitation, swashplate impact, relief squeal & input shaft bearing failure",
+            "Smart A/B diesel engine, fan & driveshaft noise subtraction isolating true pump acoustics inside noisy workshops",
+            "Complements OEM diag tools (CAT ET, Komatsu, Cummins) with safe 2-minute workshop verification checklists"
           ]
         },
         {
@@ -807,16 +845,19 @@ window.MINETECH_I18N = {
         },
         {
           id: "acoustic",
-          code: "COMP · v7.1",
-          name: "Acoustic Compression Lab",
-          images: ["assets/images/mining-acoustic-dyno.jpg"],
-          headline: "Non-Invasive Relative Cylinder Compression Without Pulling a Single Injector",
-          desc: "Acoustic Dyno Lab v7.1 performs 720-degree crankshaft harmonic analysis directly from a short cranking audio recording (WAV), isolating relative compression loss across 4, 6, 8, 12, and 16-cylinder heavy diesels while simultaneously checking cranking RPM and battery/starter voltage droop.",
+          code: "COMP · 3D",
+          name: "3D Acoustic Compression",
+          images: [
+            "assets/images/mining-comp-3d.jpg",
+            "assets/images/mining-acoustic-dyno.jpg"
+          ],
+          headline: "Non-Invasive 3D Cutaway Relative Cylinder Compression Without Pulling a Single Bolt",
+          desc: "The 3D Acoustic Compression Lab performs 720-degree crankshaft harmonic analysis directly from a short cranking recording—animating relative compression loss across 4 to 16-cylinder heavy diesels on a synchronized 3D cutaway engine block while checking cranking RPM and battery/starter voltage droop.",
           specs: [
+            "Live 3D cutaway cylinder block synchronized with TDC cranking pulses and per-cylinder compression gauges",
+            "Automated cycle-lock validation gate (PASS GATE), repeatability tracking (MAD) & battery RPM droop check",
             "Full firing-order support for heavy mining diesels (CAT, Komatsu, Cummins, Volvo)",
-            "Automated cycle-lock validation gate (PASS GATE) and repeatability verification (MAD)",
-            "Per-cylinder health map separating healthy, borderline, and dead cylinders",
-            "Prevents unnecessary teardown of healthy engines with clear first-cylinder mechanic guidance"
+            "Uncovers severe compression loss in under 2 minutes without unnecessary cylinder-head teardown"
           ]
         },
         {
@@ -910,9 +951,9 @@ window.MINETECH_I18N = {
       cards: [
         {
           code: "PLANT · CBM",
-          standard: "ISO 20816-3",
-          title: "Rotating Equipment Vibration & Thermal Monitoring",
-          desc: "Deterministic ISO 20816-3 Zone A/B/C/D evaluation (Groups 1 & 2, Rigid/Flexible), bearing thermal ΔT tracking, directional H/V/A fault separation (unbalance, misalignment, looseness, bearing, lubrication), with honest scope exclusion for screens and <120 RPM mill shells."
+          standard: "ISO 20816-3 · 3D LAB",
+          title: "Rotating Equipment Vibration, Thermal & 3D Slurry Pump Acoustic Lab",
+          desc: "Deterministic ISO 20816-3 Zone A/B/C/D evaluation, bearing thermal ΔT tracking & H/V/A directional fault separation—enhanced with an interactive 3D Slurry Pump & Bearing Acoustic-Vibration Lab isolating cavitation, bearing faults, and dry-running seals (with honest scope exclusions for screens and <120 RPM mill shells)."
         },
         {
           code: "PLANT · LINER",
@@ -1012,8 +1053,8 @@ window.MINETECH_I18N = {
       fleetDrivers: [
         {
           num: "01",
-          title: "Engine, Hydraulic & Electrical Diagnostics (ECU + COMP)",
-          desc: "Root-cause isolation of engine, hydraulic, and ECU (SPN/FMI) faults without dealer delays—paired with non-invasive Acoustic Compression (COMP) to prevent unnecessary teardowns and healthy-part replacements."
+          title: "3D Acoustic Lab, Hydraulic & ECU Diagnostics (Offline Core)",
+          desc: "Software-first, offline 3D acoustic labs for running diesels/turbochargers, hydraulic pumps (K3V/K5V) & cranking compression without tens-of-thousands-dollar factory hardware—paired with hydraulic & ECU (SPN/FMI) trees to prevent cracked blocks, melted pistons, and needless teardowns."
         },
         {
           num: "02",
@@ -1081,12 +1122,12 @@ window.MINETECH_I18N = {
         {
           metric: "Workshop Diagnostic Engineering Depth",
           traditional: "Limited to warehouse inventory, static work logs, and administrative checklists with zero fault-analysis intelligence.",
-          minetech: "Deep hydraulic (LS/PC), engine, ECU/VFD, Acoustic Compression (COMP), Oil Tribology, ISO 20816-3 & SKF engineering."
+          minetech: "3D Acoustic Labs (Running Diesel/Turbo, Hydraulic Pump, COMP & Slurry Pump), LS/PC Hydraulics, ECU/VFD, Oil Lab, ISO 20816-3 & SKF."
         },
         {
           metric: "Preventing Unnecessary Teardowns & Part Swaps",
-          traditional: "No pre-teardown verification; mechanics rely on costly trial-and-error replacement of healthy assemblies.",
-          minetech: "Pinpoints the exact failed component before disassembly via Acoustic Dyno, ECU fault trees & OA physical checks."
+          traditional: "No pre-teardown verification; external tools require costly wired factory hardware and permanent cloud connectivity.",
+          minetech: "Isolates failed components in under 2 minutes before disassembly via offline 3D Acoustic Labs, ECU fault trees & OA physical checks."
         },
         {
           metric: "Pit-to-Plant Operational Integration",
@@ -1157,10 +1198,10 @@ window.MINETECH_I18N = {
 
     gallery: {
       eyebrow: "07 / REAL SOFTWARE INTERFACE GALLERY",
-      heading: "22 Unretouched Live Screens from MineTech Pro v2.0 (Zoom Up to 300%)",
+      heading: "25 Unretouched Live Screens from MineTech Pro v2.0 (Zoom Up to 300%)",
       intro: "Every screenshot below is captured directly from the operational MineTech Pro v2.0 desktop and mobile applications. Click any screen to zoom up to 300% and pan freely to read every engineering line.",
       filters: {
-        all: "All Modules (22)",
+        all: "All Modules (25)",
         mining: "Mining & Extraction",
         plant: "Processing Plant",
         mobile: "Mobile App"
@@ -1172,13 +1213,13 @@ window.MINETECH_I18N = {
     videos: {
       eyebrow: "08 / YOUTUBE CHANNEL & TECHNICAL WALKTHROUGHS",
       heading: "Watch Real Engineering Workflows on the Official YouTube Channel",
-      intro: "In-depth walkthroughs of extraction fleet diagnostics, mineral processing digital twins, acoustic cylinder compression testing, and field workflows are published on the official MineTech Pro YouTube channel.",
+      intro: "In-depth walkthroughs of extraction fleet diagnostics, 3D acoustic labs (running diesel, turbo & relative compression), mineral processing digital twins, and field workflows are published on the official MineTech Pro YouTube channel.",
       channelCardTitle: "Official MineTech Pro YouTube Channel",
       channelCardDesc: "Visit our official channel for live software walkthroughs, engineering breakdowns across open-pit extraction and mineral processing plants, and version releases.",
       openChannelBtn: "Visit YouTube Channel (@MineTechPro-s6)",
       filters: {
-        all: "All Videos (5)",
-        fa: "Persian (3)",
+        all: "All Videos (6)",
+        fa: "Persian (4)",
         en: "English (1)",
         ar: "Arabic (1)"
       },
@@ -1191,9 +1232,10 @@ window.MINETECH_I18N = {
       openOnYoutube: "Open on YouTube",
       topicsTitle: "Featured Engineering Walkthrough Series",
       topics: [
+        "Real blind tests of the 3D Acoustic Lab: CAT 3406E Running Diesel & Cummins NTA855 Relative Compression",
         "Unified architecture tour across Extraction, Processing Plant & Unified HQ workspaces",
         "Series-Line Plant Digital Twin (PAI) & real-time Shutdown Economic ROI modeling",
-        "Hydraulic LS/PC diagnostics, Oil Analysis (OA), ECU fault trees & Acoustic Dyno Lab",
+        "Hydraulic LS/PC diagnostics, Oil Analysis (OA), ECU fault trees & 3D Hydraulic Pump Acoustic Lab",
         "IADC drill bit economics, OTR/TKPH tyre management & paperless mobile sync"
       ],
       watchBtn: "Play Video"
@@ -1256,15 +1298,15 @@ window.MINETECH_I18N = {
         {
           id: "extraction",
           num: "02",
-          title: "بيئة عمل الأسطول والاستخراج (19 وحدة)",
-          subtitle: "التوأم الرقمي PAI، تشخيص الهيدروليك، تحليل الزيوت OA، أعطال ECU، الفحص الصوتي، PM وOTR",
-          image: "assets/images/mining-ai-diagnostics.jpg"
+          title: "بيئة عمل الأسطول والاستخراج (21 وحدة)",
+          subtitle: "مختبر الصوتيات ثلاثي الأبعاد (الديزل العامل، مضخة الهيدروليك والانضغاط)، التوأم PAI، تحليل الزيوت، ECU وOTR",
+          image: "assets/images/mining-diesel-turbo-3d.jpg"
         },
         {
           id: "plant",
           num: "03",
           title: "بيئة عمل مصنع المعالجة (12 وحدة)",
-          subtitle: "التوأم الرقمي لخط الإنتاج، عائد التوقف ROI، اهتزاز ISO 20816-3، البطانات، SKF وVFD",
+          subtitle: "التوأم الرقمي لخط الإنتاج، عائد التوقف ROI، اهتزاز ISO 20816-3 ومختبر صوتيات مضخة الملاط 3D، البطانات، SKF وVFD",
           image: "assets/images/plant-pai-digital-twin.jpg"
         },
         {
@@ -1292,15 +1334,15 @@ window.MINETECH_I18N = {
           id: "gallery",
           num: "07",
           title: "معرض الصور الحقيقية لبيئة النظام (تكبير حتى 300%)",
-          subtitle: "22 لقطة حقيقية مباشرة لتشخيص الهيدروليك والزيوت وECU وPM والمصنع وتطبيق الجوال",
+          subtitle: "25 لقطة حقيقية مباشرة لمختبر الصوتيات ثلاثي الأبعاد والهيدروليك والزيوت وECU وPM والمصنع وتطبيق الجوال",
           image: "assets/images/mining-oa-diagnosis-plan.jpg"
         },
         {
           id: "videos",
           num: "08",
           title: "الفيديوهات الهندسية وقناة يوتيوب",
-          subtitle: "5 فيديوهات رسمية بالفارسية والإنجليزية والعربية عبر قناة MineTech Pro",
-          image: "assets/images/yt-e2rTkYys1Uk.jpg"
+          subtitle: "6 فيديوهات رسمية بالفارسية والإنجليزية والعربية (منها اختبارات مختبر الصوتيات 3D) عبر قناة MineTech Pro",
+          image: "assets/images/mining-diesel-turbo-3d.jpg"
         },
         {
           id: "contact",
@@ -1323,7 +1365,7 @@ window.MINETECH_I18N = {
       quoteRole: "مصمم ومطور MineTech Pro • 20 عاماً من الخبرة الميدانية في المعدات التعدينية",
       stats: [
         { value: "20", unit: "عاماً", label: "خبرة ميدانية مباشرة في آليات ومعدات التعدين الثقيلة" },
-        { value: "+31", unit: "وحدة", label: "19 وحدة للأسطول والاستخراج + 12 وحدة لمصنع المعالجة" },
+        { value: "+33", unit: "وحدة", label: "21 وحدة للأسطول ومختبر الصوتيات 3D + 12 وحدة لمصنع المعالجة" },
         { value: "+800K", unit: "قطعة", label: "سجل محلي لقطع الغيار وأكثر من 100 كتالوج OEM أصلي" },
         { value: "100%", unit: "أوفلاين", label: "تشغيل مستقر بالكامل في المواقع الخالية من الإنترنت" }
       ],
@@ -1348,7 +1390,7 @@ window.MINETECH_I18N = {
 
     extraction: {
       eyebrow: "02 / بيئة عمل الأسطول والاستخراج التعديني",
-      heading: "19 وحدة متخصصة للتشخيص العميق، الصيانة التنبؤية وإدارة أسطول المعدات الثقيلة",
+      heading: "21 وحدة متخصصة لمختبر الصوتيات ثلاثي الأبعاد، التشخيص العميق وإدارة الأسطول الثقيل",
       intro: "مصممة لشاحنات التعدين، الحفارات، الجرافات، البلدوزرات وحفارات التفجير. انقر على أي صورة لتكبيرها حتى 300% وقراءة جميع النصوص الهندسية بوضوح تام.",
       tabs: [
         {
@@ -1366,6 +1408,23 @@ window.MINETECH_I18N = {
             "تتبع منحنى التدهور P-F وحساب دقيق للعمر التشغيلي المتبقي بالساعات (RUL)",
             "ترتيب أولوية المخاطر على مستوى الأسطول بالكامل مع إصدار فوري لأوامر العمل وطلبات القطع",
             "طباعة تقارير رسمية بصيغة A4 / PDF لاجتماعات الإدارة الهندسية والتنفيذية"
+          ]
+        },
+        {
+          id: "acoustic3d",
+          code: "3D · ACOUSTIC",
+          name: "مختبر الصوتيات 3D",
+          images: [
+            "assets/images/mining-diesel-turbo-3d.jpg",
+            "assets/images/mining-hyd-pump-3d.jpg"
+          ],
+          headline: "تشخيص صوتي ثلاثي الأبعاد لمحركات الديزل العاملة والتوربو ومضخات الهيدروليك — بالكامل دون إنترنت",
+          desc: "صُمم خصيصاً للخطوط الأمامية للمناجم: على عكس الأنظمة الصناعية باهظة الثمن التي تتطلب حساسات سلكية وإنترنت دائم، يعمل محرك الإشارة الفيزيائي والنماذج المقطعية ثلاثية الأبعاد في MineTech Pro محلياً بالكامل ليمنع في أقل من دقيقتين كسر كتلة المحرك أو انصهار المكابس أو الفك غير المبرر للمضخات.",
+          specs: [
+            "مختبر 3D لمحرك الديزل العامل والتوربو: فصل 4 نطاقات ترددية لطرق الحاقن، خلوص الصمامات، محامل الذراع وصفير التوربو",
+            "مختبر 3D لمضخة الهيدروليك المحورية (K3V / K5V): فصل دخول الهواء، التكهف، صدمة اللوح المائل، صمام التنفيس ومحمل العمود",
+            "إزالة ذكية لضوضاء محرك الديزل والمروحة وعمود الكردان (A/B) لعزل صوت المضخة بدقة داخل الورش الصاخبة",
+            "مكمّل تخصصي لأجهزة التشخيص OEM (مثل CAT ET وKomatsu) مع خطة تحقق ميداني آمنة خلال دقيقتين"
           ]
         },
         {
@@ -1419,16 +1478,19 @@ window.MINETECH_I18N = {
         },
         {
           id: "acoustic",
-          code: "COMP · v7.1",
-          name: "الفحص الصوتي للمحرك",
-          images: ["assets/images/mining-acoustic-dyno.jpg"],
-          headline: "قياس الانضغاط النسبي للأسطوانات بدون فك أي حاقن وقود",
-          desc: "يقوم مختبر Acoustic Dyno Lab v7.1 بالتحليل التوافقي لـ 720 درجة للعمود المرفقي مباشرةً من تسجيل صوتي قصير لتشغيل المحرك (WAV)، ليكشف هبوط الضغط في كل أسطوانة لمحركات الديزل الثقيلة (4 إلى 16 أسطوانة) مع تقييم البطارية والبادئ.",
+          code: "COMP · 3D",
+          name: "الانضغاط الصوتي 3D",
+          images: [
+            "assets/images/mining-comp-3d.jpg",
+            "assets/images/mining-acoustic-dyno.jpg"
+          ],
+          headline: "قياس الانضغاط النسبي للأسطوانات بنموذج مقطعي ثلاثي الأبعاد بدون فك مسمار واحد",
+          desc: "يقوم مختبر الانضغاط الصوتي ثلاثي الأبعاد (COMP 3D) بالتحليل التوافقي لـ 720 درجة للعمود المرفقي من تسجيل قصير لتدوير المحرك، ويعرض هبوط ضغط كل أسطوانة (4 إلى 16 أسطوانة) على كتلة محرك ثلاثية الأبعاد متزامنة مع نبضات TDC مع فحص البطارية والبادئ.",
           specs: [
+            "نموذج مقطعي ثلاثي الأبعاد متزامن مع نبضات TDC وخريطة ملونة لنسب انضغاط كل أسطوانة",
+            "بوابة تحقق آلي لقفل الدورات (PASS GATE)، مقياس دقة التكرار (MAD) وفحص هبوط دورة البطارية",
             "دعم كامل لترتيب الاشتعال لمحركات التعدين الثقيلة (CAT وKomatsu وCummins وVolvo)",
-            "بوابة تحقق آلي لقفل الدورات (PASS GATE) ومقياس دقة التكرار (MAD)",
-            "خريطة نسبية لكل أسطوانة تفصل بوضوح بين السليم والضعيف والمعطل",
-            "منع فك المحركات السليمة مع توجيه عملي دقيق لأول أسطوانة للفحص"
+            "كشف الهبوط الحرج للانضغاط ومنع فك المحركات السليمة خلال أقل من دقيقتين"
           ]
         },
         {
@@ -1522,9 +1584,9 @@ window.MINETECH_I18N = {
       cards: [
         {
           code: "PLANT · CBM",
-          standard: "ISO 20816-3",
-          title: "مراقبة المعدات الدوارة والاهتزازات والحرارة",
-          desc: "تقييم قطعي لمناطق الاهتزاز A/B/C/D (المجموعتان 1 و2، القواعد الصلبة والمرنة)، ومراقبة فرق حرارة المحامل ΔT، وفصل الأعطال عبر الاتجاهات H/V/A مع الاستثناء الصريح للغرابيل والمطاحن دون 120 دورة."
+          standard: "ISO 20816-3 · 3D LAB",
+          title: "مراقبة المعدات الدوارة ومختبر صوتيات مضخة الملاط ثلاثي الأبعاد",
+          desc: "تقييم قطعي لمناطق الاهتزاز A/B/C/D ومراقبة فرق حرارة المحامل ΔT وفصل الاتجاهات H/V/A، مع مختبر صوتي-اهتزازي ثلاثي الأبعاد لمضخات الملاط والمحامل يفصل التكهف وعطل المحمل ومانع التسرب الجاف (مع الاستثناء الصريح للغرابيل والمطاحن دون 120 دورة)."
         },
         {
           code: "PLANT · LINER",
@@ -1624,8 +1686,8 @@ window.MINETECH_I18N = {
       fleetDrivers: [
         {
           num: "01",
-          title: "التشخيص التخصصي للمحرك والهيدروليك والكهرباء (ECU + COMP)",
-          desc: "كشف جذري لأعطال المحرك والهيدروليك ورموز ECU (SPN/FMI) دون انتظار الوكيل، مع الفحص الصوتي للانضغاط (COMP) لمنع فك المحركات السليمة وتبديل القطع غير التالفة."
+          title: "مختبر الصوتيات 3D، تشخيص الهيدروليك وأعطال ECU",
+          desc: "مختبرات صوتية ثلاثية الأبعاد ومحلية لمحرك الديزل العامل والتوربو ومضخات الهيدروليك (K3V/K5V) والانضغاط دون الحاجة لأجهزة باهظة الثمن؛ مع تشخيص الهيدروليك وECU لمنع كسر الكتلة وانصهار المكابس والفك غير المبرر."
         },
         {
           num: "02",
@@ -1693,12 +1755,12 @@ window.MINETECH_I18N = {
         {
           metric: "العمق الفني والتشخيص الحقيقي بالورشة",
           traditional: "تقتصر على الجرد المخزني وقوائم فحص إدارية بسيطة دون أي قدرة على تشخيص جذور الأعطال.",
-          minetech: "تشخيص هندسي عميق للهيدروليك (LS/PC)، المحركات، ECU/VFD، الفحص الصوتي COMP، الزيوت وISO 20816-3."
+          minetech: "مختبرات الصوتيات 3D (الديزل العامل/التوربو، مضخة الهيدروليك، الانضغاط ومضخة الملاط)، الهيدروليك (LS/PC)، ECU/VFD، الزيوت وISO 20816-3."
         },
         {
           metric: "منع فك وتبديل القطع السليمة",
-          traditional: "لا توفر أدوات فحص مسبق؛ مما يضطر الورشة للتبديل التجريبي وفك مكونات سليمة بتكلفة عالية.",
-          minetech: "عزل القطعة التالفة قبل الفك عبر الفحص الصوتي وأشجار ECU وخطط التحقق الميداني لتحليل الزيت."
+          traditional: "لا توفر أدوات فحص مسبق، بينما تتطلب الأنظمة الخارجية معدات سلكية باهظة وإنترنت دائم.",
+          minetech: "عزل القطعة التالفة في أقل من دقيقتين قبل الفك عبر مختبرات الصوتيات 3D المحلية وأشجار ECU وخطط تحقق تحليل الزيت."
         },
         {
           metric: "تكامل الاستخراج ومصنع المعالجة",
@@ -1769,10 +1831,10 @@ window.MINETECH_I18N = {
 
     gallery: {
       eyebrow: "07 / معرض الواجهات الحقيقية للنظام",
-      heading: "22 لقطة حقيقية من بيئة التشغيل الفعلية لـ MineTech Pro v2.0 (تكبير حتى 300%)",
+      heading: "25 لقطة حقيقية من بيئة التشغيل الفعلية لـ MineTech Pro v2.0 (تكبير حتى 300%)",
       intro: "جميع الصور التالية مأخوذة مباشرةً من بيئة العمل الحقيقية للنظام. انقر على أي صورة واستخدم التكبير حتى 300% لقراءة جميع النصوص والتفاصيل الهندسية بوضوح تام.",
       filters: {
-        all: "جميع الأقسام (22)",
+        all: "جميع الأقسام (25)",
         mining: "الأسطول والاستخراج",
         plant: "مصنع المعالجة",
         mobile: "تطبيق الجوال"
@@ -1784,13 +1846,13 @@ window.MINETECH_I18N = {
     videos: {
       eyebrow: "08 / قناة يوتيوب والشروحات الهندسية",
       heading: "شاهد الأداء الفعلي لوحدات النظام عبر قناة يوتيوب الرسمية",
-      intro: "تُنشر الشروحات المرئية لوحدات الاستخراج ومصنع المعالجة والفحص الصوتي للمحرك والتوأم الرقمي عبر القناة الرسمية لـ MineTech Pro على يوتيوب.",
+      intro: "تُنشر الشروحات المرئية لوحدات الاستخراج ومصنع المعالجة ومختبر الصوتيات ثلاثي الأبعاد (الديزل العامل والانضغاط الصوتي) والتوأم الرقمي عبر القناة الرسمية لـ MineTech Pro على يوتيوب.",
       channelCardTitle: "القناة الرسمية لـ MineTech Pro على يوتيوب",
       channelCardDesc: "تابع قناتنا الرسمية لمشاهدة عروض التشغيل الحقيقية، والتفاصيل الهندسية لوحدات المنجم والمصنع، وأحدث التحديثات التقنية.",
       openChannelBtn: "زيارة قناة يوتيوب (@MineTechPro-s6)",
       filters: {
-        all: "جميع الفيديوهات (5)",
-        fa: "الفارسية (3)",
+        all: "جميع الفيديوهات (6)",
+        fa: "الفارسية (4)",
         en: "English (1)",
         ar: "العربية (1)"
       },
@@ -1803,9 +1865,10 @@ window.MINETECH_I18N = {
       openOnYoutube: "فتح في يوتيوب",
       topicsTitle: "محاور الفيديوهات الهندسية في القناة",
       topics: [
+        "اختبارات حقيقية لمختبر الصوتيات 3D: ديزل CAT 3406E العامل والانضغاط الصوتي لـ Cummins NTA855",
         "جولة متكاملة في بيئات العمل الثلاث (الاستخراج، مصنع المعالجة ولوحة القيادة العليا)",
         "التوأم الرقمي لخط المعالجة (Plant PAI) والحساب الحي للعائد الاقتصادي للتوقف",
-        "التشخيص الهيدروليكي وتحليل الزيوت (OA) وأعطال ECU والفحص الصوتي للمحرك",
+        "التشخيص الهيدروليكي وتحليل الزيوت (OA) وأعطال ECU ومختبر مضخة الهيدروليك 3D",
         "هندسة الحفر IADC، إدارة الإطارات OTR/TKPH وتطبيق الجوال بدون ورق"
       ],
       watchBtn: "تشغيل الفيديو"
