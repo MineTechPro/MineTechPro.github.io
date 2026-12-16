@@ -96,6 +96,14 @@
     return I18N[currentLang] || I18N.fa;
   }
 
+  function trackEvent(path, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    } catch (_) {}
+  }
+
   /* --------------------------------------------------------------------------
      COVER MODE & ARCHITECTURAL OVERLAY MENU
      -------------------------------------------------------------------------- */
@@ -182,7 +190,11 @@
       const idx = Number(btn.dataset.chapterIdx);
       btn.addEventListener("mouseenter", () => updateMenuPreview(idx));
       btn.addEventListener("focus", () => updateMenuPreview(idx));
-      btn.addEventListener("click", () => unlockSite(btn.dataset.target));
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+        trackEvent(`view/section-${target}`, `Opened Section (${target})`);
+        unlockSite(target);
+      });
     });
 
     updateMenuPreview(activeHoveredChapter);
@@ -263,6 +275,8 @@
       btn.addEventListener("click", () => {
         activeExtractionIdx = Number(btn.dataset.tabIdx);
         activeExtractionSubView = 0;
+        const tab = dict().extraction.tabs[activeExtractionIdx];
+        if (tab) trackEvent(`tab/${tab.id}`, `Extraction Tab (${tab.code})`);
         renderExtractionTabs();
         renderExtractionStage();
       });
@@ -638,6 +652,7 @@
       facade.dataset.playing = "1";
       const id = facade.dataset.ytId;
       const t = facade.dataset.ytTitle || "MineTech Pro Video";
+      trackEvent(`video/play-${id}`, `Played Video (${id})`);
       facade.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="${escapeHtml(t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     };
 
@@ -652,36 +667,59 @@
         mountIframe(facade);
       });
     });
+
+    embedGrid.querySelectorAll(".video-ext-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const card = link.closest(".video-embed-card");
+        const facade = card ? card.querySelector(".video-facade") : null;
+        const id = facade ? facade.dataset.ytId : "youtube";
+        trackEvent(`video/youtube-${id}`, `Opened Video on YouTube (${id})`);
+      });
+    });
   }
 
   function applyContactConfig() {
     const c = CFG.contact;
+    const bindTrack = (el, path, title) => {
+      if (!el || el.dataset.trackBound) return;
+      el.dataset.trackBound = "1";
+      el.addEventListener("click", () => trackEvent(path, title));
+    };
+
     const ytLink = document.getElementById("yt-channel-link");
-    if (ytLink) ytLink.href = c.youtubeChannelUrl;
+    if (ytLink) {
+      ytLink.href = c.youtubeChannelUrl;
+      bindTrack(ytLink, "contact/youtube-channel", "Clicked YouTube Channel Banner");
+    }
 
     const phone = document.getElementById("contact-phone");
     if (phone) {
       phone.href = "tel:" + c.phoneRaw;
       phone.querySelector(".channel-value").textContent = c.phoneDisplay;
+      bindTrack(phone, "contact/phone", "Clicked Direct Phone");
     }
     const tg = document.getElementById("contact-telegram");
     if (tg) {
       tg.href = c.telegramUrl;
       tg.querySelector(".channel-value").textContent = c.telegramUrl.replace(/^https?:\/\//, "");
+      bindTrack(tg, "contact/telegram", "Clicked Telegram Contact");
     }
     const wa = document.getElementById("contact-whatsapp");
     if (wa) {
       wa.href = c.whatsappUrl;
+      bindTrack(wa, "contact/whatsapp", "Clicked WhatsApp Contact");
     }
     const em = document.getElementById("contact-email");
     if (em) {
       em.href = "mailto:" + c.email;
       em.querySelector(".channel-value").textContent = c.email;
+      bindTrack(em, "contact/email", "Clicked Email Contact");
     }
     const yt = document.getElementById("contact-youtube");
     if (yt) {
       yt.href = c.youtubeChannelUrl;
       yt.querySelector(".channel-value").textContent = "youtube.com/" + c.youtubeHandle;
+      bindTrack(yt, "contact/youtube", "Clicked YouTube Contact Card");
     }
   }
 
@@ -823,14 +861,24 @@
 
     // Language buttons (in both top bar and architectural overlay menu)
     document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        if (lang !== currentLang) trackEvent(`lang/${lang}`, `Switched Language (${lang.toUpperCase()})`);
+        setLanguage(lang);
+      });
     });
 
     // Menu & Panorama triggers
-    coverEnterBtn.addEventListener("click", openMenu);
+    coverEnterBtn.addEventListener("click", () => {
+      trackEvent("click/enter-platform", "Clicked Explore Platform Cover Button");
+      openMenu();
+    });
     menuOpenBtn.addEventListener("click", openMenu);
     menuCloseBtn.addEventListener("click", closeMenu);
-    menuViewAllBtn.addEventListener("click", () => unlockSite("heritage"));
+    menuViewAllBtn.addEventListener("click", () => {
+      trackEvent("view/all-sections", "Clicked View All Sections");
+      unlockSite("heritage");
+    });
     menuReturnCoverBtn.addEventListener("click", lockToPanorama);
     returnPanoramaBtn.addEventListener("click", lockToPanorama);
     brandHomeBtn.addEventListener("click", lockToPanorama);
