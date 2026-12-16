@@ -413,73 +413,152 @@ window.MINETECH_I18N = {
     },
 
     economics: {
-      eyebrow: "05 / توجیه اقتصادی (ROI) و تحلیل مقایسه‌ای مهندسی",
-      heading: "MineTech Pro یک هزینه اضافه نیست؛ سپر جلوگیری از خسارت‌های پنهان و میلیاردی معدن و کارخانه است",
-      manifesto: "چه از مسیر جلوگیری از یک تشخیص اشتباه در موتور، هیدرولیک، برق و خطوط فرآوری، چه با کشف برند پرضرر لاستیک یا سرمته و علت واقعی سایش، چه با صرفه‌جویی ده‌ها بشکه روغن و کنترل دقیق سوخت، و چه با شفاف‌سازی گلوگاه‌های هزینه و توقفات برای هیئت‌مدیره — عملکرد تنها یکی از ماژول‌های این سامانه کل هزینه سرمایه‌گذاری آن را جبران می‌کند و کل مجموعه به‌عنوان سود خالص و دانش فنی ماندگار در سازمان باقی می‌ماند.",
-      fleetGroupTitle: "بخش اول: محورهای بازگشت سرمایه در استخراج و ناوگان ماشین‌آلات معدنی (Mobile Fleet)",
+      eyebrow: "05 / توجیه اقتصادی (ROI)، تحلیل گلوگاه‌های زیان و مرزهای واقعی سیستم",
+      heading: "تحلیل مالی و مهندسی: چرا عملکرد صحیح تنها یک ماژول، کل هزینه سرمایه‌گذاری سامانه را بازمی‌گرداند؟",
+      manifesto: "در معادن و کارخانه‌های فرآوری، بزرگ‌ترین زیان‌ها معمولاً در سرفصل «خرید نرم‌افزار» نیست؛ بلکه در ۵ گلوگاه پنهان و تکراری رخ می‌دهد: تشخیص اشتباه و تعویض قطعه سالم، اسقاط زودهنگام لاستیک و سرمته بدون ریشه‌یابی، هدررفت سوخت و روغن به دلیل خطای کاغذی ساعت‌شمار، توقف ناگهانی خط سری و آسیب به پوسته تجهیزات، و نبود تصویر عددی از بهای تمام‌شده واقعی (TCO). MineTech Pro یک هزینه اداری نیست؛ یک ابزار مهندسی برای بستن همین نشتی‌های مستقیم نقدینگی و تبدیل تجربه فردی به سرمایه دانش سازمانی است.",
+      roiTitle: "جدول توجیه اقتصادی: مقایسه وضعیت سنتی با تأثیر واقعی MineTech Pro",
+      roiSub: "ارزیابی مبتنی بر واقعیت‌های کارگاهی و مالی معادن و کارخانه‌های فرآوری — بدون اعداد تبلیغاتی و بزرگ‌نمایی؛ هر سطر یک مسیر مستقل و قابل ممیزی برای بازگشت سرمایه (Payback) است.",
+      roiCols: [
+        "محور صرفه‌جویی / گلوگاه زیان",
+        "وضعیت سنتی و چالش مالی فعلی معدن",
+        "تأثیر مهندسی واقعی با MineTech Pro",
+        "نتیجه مالی و توجیه اقتصادی (ROI)"
+      ],
+      roiRows: [
+        {
+          num: "ROI · 01",
+          axis: "اهرم نیروی متخصص و حذف تشخیص اشتباه",
+          statusQuo: "استخدام تنها یک کارشناس عیب‌یاب حرفه‌ای حدود ۷۰ میلیون تومان در ماه (۸۴۰ میلیون تومان در سال) پیش از بیمه، اسکان و سربار هزینه دارد و باز هم یک نفر هم‌زمان بر تمام حوزه‌ها (هیدرولیک، موتور، برق، روغن و صوت) مسلط نیست؛ یک تشخیص اشتباه نیز میلیاردها تومان خسارت و خواب دستگاه می‌زند.",
+          impact: "عیب‌یابی ساختاریافته موتور، هیدرولیک (LS/PC)، برق (ECU/VFD)، آنالیز روغن (OA) و آزمایشگاه صوتی ۳بعدی آفلاین زیر ۲ دقیقه (دیزل روشن/توربو، پمپ هیدرولیک، کمپرس استارت و پمپ اسلاری) در دسترس کل تیم کارگاه و کارخانه.",
+          outcome: "پیشگیری از تنها یک تعویض قطعه سالم، اورهال بی‌مورد یا شکستن بلوک/پمپ، خسارت‌های میلیاردی را متوقف کرده و در مقایسه با دستمزد سالانه یک کارشناس، بازگشت سرمایه سریع می‌سازد."
+        },
+        {
+          num: "ROI · 02",
+          axis: "لاستیک معدنی (OTR) و کشف زیان واقعی برندها",
+          statusQuo: "نبود آمار عددی و مستند از زیان سالانه هر برند در کارکرد و اسقاط زودهنگام؛ در روش سنتی تقریباً تمام خرابی‌های تایر بدون ریشه‌یابی فنی گردن «جنس لاستیک» انداخته می‌شود.",
+          impact: "گزارش عددی زیان سالانه و بهای ساعتی (CPH) هر برند روی نقشه CAD محورها + عیب‌یابی علمی علت واقعی خرابی (تفکیک کیفیت برند از فشار باد سرد، اضافه‌بار/TKPH، وضعیت جاده یا عدم جابه‌جایی به‌موقع).",
+          outcome: "حذف خرید برندهای پرضرر در مناقصه‌های بعدی و جلوگیری از اسقاط زودهنگام لاستیک‌های گران‌قیمت معدنی از طریق اصلاح دقیق علت عملیاتی."
+        },
+        {
+          num: "ROI · 03",
+          axis: "حذف کاغذبازی ساعت‌شمار (SMU) و صرفه‌جویی روغن",
+          statusQuo: "خطای ثبت دستی ساعت‌کار، گم‌شدن برگه‌های کاغذی و نبود تفسیر آزمایشگاه روغن باعث دو زیان هم‌زمان می‌شود: تعویض زودهنگام روغن سالم «از روی احتیاط» یا تعویض دیرهنگام و نادیده‌گرفتن نشت کولر/گردوغبار.",
+          impact: "ثبت شیفتی کارکرد در ۲ تا ۳ دقیقه همراه با عکس واقعی کیلومترشمار/ساعت‌شمار (SMU) بدون ۱ ساعت اختلاف + تبدیل خودکار گزارش آزمایشگاه روغن (OA) به برنامه راستی‌آزمایی کارگاهی.",
+          outcome: "صرفه‌جویی مستقیم ده‌ها بشکه روغن در سال، حذف کامل خطای کاغذی و افزایش محسوس عمر مفید موتور، گیربکس و سیستم هیدرولیک."
+        },
+        {
+          num: "ROI · 04",
+          axis: "کنترل سوخت، حفاری (CPM) و لاینر کارخانه",
+          statusQuo: "نامشخص بودن اضافه‌مصرف سوخت و درجازنی (Idle) در شیفت‌ها، خرید سرمته حفاری بدون آمار واقعی هزینه هر متر (CPM) و تأخیر در تعویض لاینر آسیاب/سنگ‌شکن که ریسک آسیب به پوسته (Shell) دارد.",
+          impact: "پایش انحراف سوخت و ساعت Idle به تفکیک دستگاه/شیفت/اپراتور، ماتریس مقایسه اقتصادی برندهای سرمته بر مبنای CPM دوگانه و IADC، و مدل سایش لاینر بر مبنای تناژ با هشدار محافظت از پوسته و هزینه بر تن.",
+          outcome: "کشف تنها چند درصد اضافه‌مصرف سوخت یا پیشگیری از فقط یک آسیب سنگین به پوسته آسیاب/سنگ‌شکن، کل هزینه سرمایه‌گذاری سیستم را چندین برابر پوشش می‌دهد."
+        },
+        {
+          num: "ROI · 05",
+          axis: "شات‌داون خط سری کارخانه (Shutdown ROI)",
+          statusQuo: "در خطوط سری فرآوری، شکست ناگهانی سنگ‌شکن، نوار نقاله اصلی، آسیاب SAG یا پمپ اسلاری کل تولید را متوقف می‌کند؛ در آمارهای سنتی هم توقفات تبعی (بی‌خوراکی) دوباره‌شماری شده و گلوگاه اصلی پنهان می‌ماند.",
+          impact: "همجوشی ۵ سیگنال سلامت روی دوقلوی دیجیتال خط سری (Plant PAI)، ترازوی عددی هزینه شات‌داون برنامه‌ریزی‌شده در برابر خسارت شکست ناگهانی و تفکیک سخت‌گیرانه توقف اصلی (Primary) از تبعی (Starved).",
+          outcome: "تبدیل توقفات اضطراری چندروزه به تعمیرات برنامه‌ریزی‌شده کوتاه‌مدت، کاهش مستقیم تناژ ازدست‌رفته و کاهش هزینه نت به ازای هر تن تولید."
+        },
+        {
+          num: "ROI · 06",
+          axis: "حذف سخت‌افزار چند ده‌هزار دلاری و ریسک ارزی",
+          statusQuo: "پلتفرم‌های صوتی/ارتعاشی و CMMS خارجی نیازمند ده‌ها هزار دلار سخت‌افزار سیمی، اشتراک دلاری سالانه و اینترنت دائم هستند، عموماً برای تجهیزات ثابت کارخانه ساخته شده‌اند و در معرض ریسک تحریم‌اند.",
+          impact: "معماری نرم‌افزاری، سه‌زبانه و آفلاین‌محور (آزمایشگاه صوتی ۳بعدی، دیتابیس SQLite WAL، پارت‌بوک +۸۰۰ هزار قطعه و سینک آفلاین JSON/ZIP) دقیقاً طراحی‌شده برای خط مقدم معادن و کارخانه‌ها.",
+          outcome: "حذف کامل هزینه‌های ارزی، سخت‌افزاری و وابستگی تحریمی؛ به علاوه تبدیل تجربه پراکنده تعمیرکاران به دانش فنی ماندگار در مالکیت سازمان."
+        },
+        {
+          num: "ROI · 07",
+          axis: "گزارش‌دهی هیئت‌مدیره (HQ) و بهای تمام‌شده (TCO)",
+          statusQuo: "مدیران ارشد معمولاً عدد دقیق گلوگاه‌های هزینه، سهم واقعی تعمیرات تکراری، بهای تمام‌شده هر ساعت دستگاه و علت اصلی خواب خط تولید را به‌صورت یکپارچه و قابل استناد در اختیار ندارند.",
+          impact: "تحلیل و گزارش‌دهی یکپارچه توقفات، تعمیرات تکراری، دسترس‌پذیری، MTBF/MTTR و بهای تمام‌شده واقعی (TCO) ناوگان و کارخانه در داشبورد کلان HQ مطابق IBCS / ISO 14224 با چاپ رسمی A4.",
+          outcome: "تصمیم‌گیری مدیران مبتنی بر عدد واقعی (نه حدس و گزارش‌های سلیقه‌ای) برای بستن گلوگاه‌های زیان‌ده و کاهش مستمر بهای تمام‌شده تولید."
+        }
+      ],
+      transparencyTitle: "شفافیت مهندسی و مرزهای واقعی سیستم (بدون بزرگ‌نمایی)",
+      transparencySub: "اعتبار یک سامانه مهندسی به صداقت در بیان مرزهای واقعی آن است. پیش از استقرار، این ۴ اصل را با شفافیت کامل با تیم فنی و مدیران سازمان در میان می‌گذاریم:",
+      transparencyItems: [
+        {
+          title: "جایگاه واقعی در معماری سازمان",
+          desc: "MineTech Pro مکمل مهندسی سیستم‌های مالی/اداری (ERP)، دستگاه‌های دیاگ اصلی سازنده (مانند CAT ET و Komatsu) و اتاق فرمان (PLC/SCADA) است؛ نه جایگزین آن‌ها."
+        },
+        {
+          title: "مرز دقیق آفلاین در برابر آنلاین",
+          desc: "هسته محاسباتی، پردازش فیزیکی و آزمایشگاه صوتی ۳بعدی (DSP)، پایگاه داده، پارت‌بوک و گزارش‌ها ۱۰۰٪ آفلاین کار می‌کنند؛ اینترنت صرفاً برای لایه تحلیل متنی هوش مصنوعی (AI) و همگام‌سازی ابری موبایل (با گزینه کاملاً آفلاین JSON/ZIP) نیاز است."
+        },
+        {
+          title: "مرز ابزارهای تشخیصی و صوتی",
+          desc: "آزمایشگاه‌های صوتی ۳بعدی (دیزل روشن، پمپ هیدرولیک، کمپرس استارت و پمپ اسلاری) و CBM دوره‌ای ابزار غربالگری سریع زیر ۲ دقیقه در خط مقدم هستند تا از باز کردن بی‌مورد و خسارت ناگهانی جلوگیری کنند، و در تصمیم اورهال سنگین مکمل ابزارهای دقیق کارگاهی (گیج فشار، فلومتر، دیاگ OEM و آزمایشگاه روغن) محسوب می‌شوند."
+        },
+        {
+          title: "شرط دستیابی به نتیجه حداکثری",
+          desc: "دقت خروجی‌های TCO، PAI، RUL و گزارش‌های مدیریتی مستقیماً به انضباط ثبت داده‌های واقعی میدانی (ساعت‌شمار، تعمیرات، سوخت و برگه‌های آزمایشگاه) توسط تیم سایت و کارخانه وابسته است."
+        }
+      ],
+      fleetGroupTitle: "بخش اول: مکانیزم‌های کنترل هزینه در استخراج و ناوگان ماشین‌آلات معدنی (Mobile Fleet)",
       fleetDrivers: [
         {
           num: "01",
           title: "آزمایشگاه صوتی ۳بعدی، دیاگ ECU و عیب‌یابی هیدرولیک",
-          desc: "آزمایشگاه صوتی ۳بعدی و آفلاین برای موتور روشن/توربو، پمپ هیدرولیک (K3V/K5V) و کمپرس حین استارت بدون نیاز به سخت‌افزارهای چند ده‌هزار دلاری کارخانه‌ای — همراه با عیب‌یابی هیدرولیک و ECU (SPN/FMI) برای جلوگیری از شکستن بلوک، ذوب پیستون و باز کردن بی‌مورد."
+          desc: "جلوگیری از سنگین‌ترین نشتی نقدینگی کارگاه (آزمون‌وخطا و تعویض قطعه سالم): غربالگری آفلاین موتور روشن/توربو، پمپ هیدرولیک (K3V/K5V) و کمپرس استارت در کمتر از ۲ دقیقه، همراه با درخت عیب‌یابی ECU و مدار LS/PC پیش از دمونتاژ."
         },
         {
           num: "02",
-          title: "مدیریت و عیب‌یابی لاستیک معدنی (OTR و TKPH)",
-          desc: "محاسبه عددی زیان سالانه هر برند در کارکرد، سایش و اسقاط زودهنگام؛ به علاوه عیب‌یابی علت واقعی خرابی (تفکیک کیفیت لاستیک از فشار باد، بار بیش‌ازحد / TKPH، وضعیت جاده یا عدم جابه‌جایی به‌موقع)."
+          title: "اقتصاد تایر معدنی (OTR) و تفکیک علت اسقاط (TKPH)",
+          desc: "محاسبه عددی زیان سالانه و بهای ساعتی (CPH) هر برند، همراه با ریشه‌یابی علمی علت خرابی (فشار باد سرد، اضافه‌بار/TKPH، جاده و Rotation در برابر کیفیت برند) تا بودجه خرید صرف برندهای کم‌عمر نشود."
         },
         {
           num: "03",
-          title: "آنالیز روغن ماشین‌آلات (OA)",
-          desc: "تبدیل اعداد پیچیده برگه آزمایشگاه روغن (ویسکوزیته، TBN، آهن، مس، سیلیس، سدیم، آب) به تشخیص دقیق قطعه در معرض آسیب و اقدام اصلاحی کارگاهی پیش از خرابی سنگین موتور و گیربکس."
+          title: "تریبولوژی روغن (OA) و افزایش عمر مجموعه‌های اصلی",
+          desc: "جلوگیری از دو خطای پرهزینه هم‌زمان: تعویض زودهنگام روغن سالم از روی احتیاط (صرفه‌جویی ده‌ها بشکه در سال) و کشف زودهنگام نشت کولر، گردوغبار یا خوردگی یاتاقان (Cu/Pb/Na/Si) پیش از قفل کردن موتور و گیربکس."
         },
         {
           num: "04",
-          title: "مدیریت سوخت (FMS) و مهندسی حفاری (DRILL)",
-          desc: "کشف اضافه‌مصرف سوخت، درجازنی (Idle)، تراز باک و زیان مالی؛ و پایش سرمته‌ها با کد خروج IADC، سرعت باد چال، ماتریس برندها با CPM دوگانه و تطبیق با نقشه‌برداری انفجار."
+          title: "کنترل انحراف سوخت (FMS) و اقتصاد حفاری (IADC/CPM)",
+          desc: "شناسایی عددی اضافه‌مصرف سوخت و درجازنی (Idle) به تفکیک دستگاه، شیفت و اپراتور با اتکا به عکس ساعت‌شمار؛ به علاوه ممیزی IADC، سرعت باد چال و ماتریس بهای هر متر حفاری (CPM دوگانه) برای انتخاب اقتصادی سرمته."
         },
         {
           num: "05",
-          title: "سرویس دوره‌ای (PM)، تاریخچه تعمیرات و درخواست خرید",
-          desc: "کنترل دقیق موعد سرویس‌ها بر اساس ساعت‌کار واقعی و عکس ساعت‌شمار، صدور دستور کار و لیست لوازم سرویس، شناسایی تعمیرات تکراری و دسترسی سریع به کاتالوگ قطعات."
+          title: "سرویس دوره‌ای (PM) بدون اختلاف ساعت‌شمار و پارت‌بوک آفلاین",
+          desc: "حذف تأخیر یا تعجیل سرویس‌های دوره‌ای با عکس واقعی ساعت‌شمار (SMU ±0 hr)، تولید خودکار کیت فیلتر و لوازم مورد نیاز، کشف تعمیرات تکراری و دسترسی آفلاین به +۸۰۰٬۰۰۰ رکورد قطعه برای جلوگیری از خواب انتظار قطعه."
         },
         {
           num: "06",
-          title: "گزارش‌دهی مدیریتی (HQ)، توقفات (KPI)، TCO و PAI",
-          desc: "کشف گلوگاه‌های پنهان هزینه و زیان واقعی توقفات، محاسبه دسترس‌پذیری، MTBF/MTTR، بهای تمام‌شده واقعی ناوگان و همجوشی ۶ ماژول عملیاتی روی منحنی P-F."
+          title: "بهای تمام‌شده واقعی (TCO)، دوقلوی PAI و گزارش هیئت‌مدیره",
+          desc: "تجمیع خودکار ۶ منبع داده روی منحنی تخریب P-F برای برنامه‌ریزی تعمیر پیشگیرانه (Cost-Avoidance ROI) و شفاف‌سازی بهای واقعی هر ساعت دستگاه، MTBF/MTTR و گلوگاه‌های هزینه در داشبورد HQ."
         }
       ],
-      plantGroupTitle: "بخش دوم: محورهای بازگشت سرمایه در کارخانه فرآوری (Processing Plant — دیتابیس مستقل)",
+      plantGroupTitle: "بخش دوم: مکانیزم‌های کنترل هزینه در کارخانه فرآوری (Processing Plant — دیتابیس مستقل)",
       plantDrivers: [
         {
           num: "01",
-          title: "درخت تجهیزات ۳ سطحی، QR آفلاین و روانکاری SKF",
-          desc: "ساختار خط / تجهیز / زیرتجهیز، BOM قطعات یدکی متصل به خرید، چاپ برچسب QR استاندارد کاملاً آفلاین و ماشین‌حساب مهندسی SKF برای مقدار و دوره دقیق گریس‌کاری یاتاقان‌ها."
+          title: "ساختار ۳ سطحی دارایی، QR آفلاین و مهندسی روانکاری SKF",
+          desc: "کاهش خواب ناشی از خرابی زودرس بیرینگ‌ها و کمبود یدکی با هیکله خط/تجهیز/زیرتجهیز، اتصال مستقیم BOM به خرید، مسیر بازرسی QR آفلاین و محاسبه دقیق حجم و دوره گریس‌کاری بر مبنای متد SKF."
         },
         {
           num: "02",
-          title: "پایش تجهیزات دوار و ارتعاش (ISO 20816-3 — CBM)",
-          desc: "ارزیابی ارتعاش ۳محوره (H/V/A) طبق ISO 20816-3 و پایش اختلاف دمای بیرینگ (ΔT)، با رعایت مرز استاندارد (مستثنی‌سازی صریح سرندهای ارتعاشی و پوسته‌های زیر ۱۲۰ RPM)."
+          title: "پایش ارتعاش (ISO 20816-3) و آزمایشگاه صوتی ۳بعدی پمپ اسلاری",
+          desc: "کشف زودهنگام آنبالانسی، ناهم‌محوری، کاویتاسیون، خرابی بیرینگ و سیل خشک‌کار در تجهیزات دوار حیاتی با پایش H/V/A و ΔT و رعایت دقیق مرزهای استاندارد (مستثنی‌سازی سرندها و پوسته‌های زیر ۱۲۰ RPM)."
         },
         {
           num: "03",
-          title: "مدیریت سایش لاینر و قطعات مصرفی (Plant Liner)",
-          desc: "پایش ضخامت بر مبنای تناژ عبوری، تشخیص شتاب سایش، تخمین روز و تناژ باقی‌مانده تا تعویض (Reline)، آلارم محافظت از پوسته و مقایسه اقتصادی برند/آلیاژ (هزینه بر تن)."
+          title: "اقتصاد سایش لاینر و محافظت از پوسته آسیاب و سنگ‌شکن",
+          desc: "محاسبه واقعی Cost/Ton آلیاژها و برندهای لاینر بر مبنای تناژ عبوری، تشخیص شتاب غیرعادی سایش و آلارم پیش‌ازموعد محافظت از پوسته (Shell) برای جلوگیری از خسارت‌های سنگین و خواب چندروزه خط."
         },
         {
           num: "04",
-          title: "آنالیز روغن صنعتی کارخانه (Plant OA)",
-          desc: "کالیبراسیون ۱۰۰٪ صنعتی برای گیربکس‌ها و پاورپک‌ها: ویسکوزیته ۴۰ درجه، کد تمیزی ISO 4406، عدد اسیدی TAN، آب، جداسازی آب، PQ و ۱۰ عنصر کلیدی (جدا از منطق دیزلی)."
+          title: "آنالیز روغن صنعتی خالص (Plant OA — ISO 4406 / TAN)",
+          desc: "حفاظت از گیربکس‌های سنگین و پاورپک‌های کارخانه با آستانه‌های ۱۰۰٪ صنعتی (ویسکوزیته ۴۰ درجه، کد تمیزی ذرات، TAN، آب، جداسازی آب و PQ) برای پیشگیری از شکست چرخ‌دنده‌های پرهزینه و دیرتأمین."
         },
         {
           num: "05",
-          title: "دیکودر خطاهای اینورتر و برق (VFD)",
-          desc: "بانک آفلاین درایوهای صنعتی ABB، Siemens، Schneider، Danfoss و سافت‌استارتر (+ افزودن کد اختصاصی) با تفکیک دقیق چک‌لیست‌های مکانیکی از الکتریکی."
+          title: "کاهش MTTR برق و درایو (بانک آفلاین VFD و ایمنی LOTO)",
+          desc: "کاهش مستقیم زمان خواب خط در خطاهای ABB، Siemens، Schneider و Danfoss با تفکیک سریع گیر مکانیکی از خطای الکتریکی و رعایت پروتکل‌های ایمنی DC-Bus و LOTO بدون معطلی مشاور بیرونی."
         },
         {
           num: "06",
-          title: "دوقلوی دیجیتال خط (PAI)، KPI خط سری و TCO",
-          desc: "ادغام وزن‌دار ۵ سیگنال روی شماتیک SVG خط، تفکیک توقف اصلی از تبعی، کشف گلوگاه توقف خط، محاسبه تناژ ازدست‌رفته و هزینه نت هر تن + سینک آفلاین JSON/ZIP موبایل."
+          title: "ترازوی اقتصادی شات‌داون (Plant PAI) و KPI ضد دوباره‌شماری",
+          desc: "مقایسه عددی هزینه شات‌داون برنامه‌ریزی‌شده با زیان شکست ناگهانی کل خط سری، تفکیک توقف اصلی (Primary) از بی‌خوراکی (Starved) و محاسبه شفاف تناژ ازدست‌رفته و هزینه نت هر تن تولید."
         }
       ],
       compareTitle: "مقایسه فنی و اقتصادی MineTech Pro در برابر نرم‌افزارهای سنتی نت (CMMS) و پلتفرم‌های خارجی",
@@ -1046,73 +1125,152 @@ window.MINETECH_I18N = {
     },
 
     economics: {
-      eyebrow: "05 / ECONOMIC JUSTIFICATION (ROI) & COMPARATIVE ANALYSIS",
-      heading: "MineTech Pro Is Not an Overhead Cost; It Is a Shield Against Hidden Multi-Billion Mining & Plant Losses",
-      manifesto: "Whether by preventing a single misdiagnosis across engines, hydraulics, electrical systems, or processing lines; exposing an unprofitable tyre or drill-bit brand and the true cause of wear; saving dozens of drums of oil and curbing excess fuel burn; or giving leadership total visibility over cost and downtime bottlenecks—the impact of just one module repays the entire investment, leaving the full platform as pure net profit and permanent institutional engineering knowledge.",
-      fleetGroupTitle: "Part I — Value & ROI Drivers in Mining & Mobile Fleet Operations",
+      eyebrow: "05 / ECONOMIC JUSTIFICATION (ROI), COST LEAKS & SYSTEM BOUNDARIES",
+      heading: "Financial & Engineering Case: Why Properly Deploying Just One Module Repays the Entire Platform",
+      manifesto: "In open-pit mining and mineral processing, the largest cash-flow drains are rarely IT budgets—they hide inside five recurring operational leaks: misdiagnosis and swapping healthy assemblies, premature OTR tyre and drill-bit scrap without root-cause separation, fuel and oil waste driven by manual hour-meter errors, unplanned series-line outages and mill shell damage, and lack of verified Total Cost of Ownership (TCO). MineTech Pro is engineered to seal those direct leaks while converting individual workshop know-how into permanent corporate capital.",
+      roiTitle: "Executive ROI Matrix: Status Quo Cost Leaks vs. Real Impact with MineTech Pro",
+      roiSub: "Grounded in actual workshop and plant economics—zero inflated marketing promises. Each row represents an independent, auditable payback pathway.",
+      roiCols: [
+        "Economic Lever / Cost Leak",
+        "Status Quo & Hidden Site Drain",
+        "Real Engineering Impact with MineTech Pro",
+        "Financial Outcome & Payback (ROI)"
+      ],
+      roiRows: [
+        {
+          num: "ROI · 01",
+          axis: "Specialist Leverage & Misdiagnosis Avoidance",
+          statusQuo: "Hiring even one veteran multi-discipline diagnostician carries heavy annual payroll, housing, and site overhead—yet no single individual masters hydraulics, diesels, ECU/VFD, oil tribology, vibration, and acoustics simultaneously. A single misdiagnosis or unnecessary teardown costs tens of thousands of dollars in parts and downtime.",
+          impact: "Structured diagnostics across hydraulics (LS/PC), diesel engines, ECU/VFD fault trees, oil lab parsing (OA), and offline 3D acoustic labs (<2 min screening for running diesel/turbo, hydraulic pumps, cranking compression & slurry pumps) available to the entire team.",
+          outcome: "Preventing even one unnecessary engine/pump teardown, healthy-part swap, or cracked block covers the platform investment immediately—at a fraction of a single specialist's annual cost."
+        },
+        {
+          num: "ROI · 02",
+          axis: "Mining OTR Tyres & True Brand Loss Isolation",
+          statusQuo: "Operations rarely hold auditable annual scrap-loss figures by tyre brand; premature tyre failures are routinely blamed on 'brand quality' without isolating operational abuse.",
+          impact: "Quantifies annual financial loss and Cost-Per-Hour (CPH) per brand on interactive CAD axle maps while scientifically separating manufacturing quality from cold inflation pressure, overloading/TKPH, haul-road condition, or missed rotations.",
+          outcome: "Eliminates loss-making brands from future tenders and extends expensive OTR tyre service life by correcting the true operational root cause."
+        },
+        {
+          num: "ROI · 03",
+          axis: "Zero-Discrepancy SMU Photos & Lubricant Savings",
+          statusQuo: "Manual hour-meter errors, lost paper sheets, and uninterpreted oil lab reports create a dual drain: precautionary early oil dumps wasting dozens of drums per year, or overdue wear and undetected coolant/dust ingress destroying bearings.",
+          impact: "2–3 minute mobile shift capture with photographic SMU hour-meter verification (±0 hr gap) paired with automated Oil Analysis (OA) interpretation converting wear metals into concrete workshop checks.",
+          outcome: "Direct savings of dozens of lubricant drums annually, complete elimination of paper-log discrepancies, and measurably longer engine, gearbox, and hydraulic life."
+        },
+        {
+          num: "ROI · 04",
+          axis: "Fuel Burn (FMS), Drilling CPM & Mill Liner Protection",
+          statusQuo: "Hidden excess fuel burn and excessive idling across shifts, drill-bit procurement without verified Cost-Per-Meter (CPM) data, and delayed mill/crusher relines risking catastrophic shell damage.",
+          impact: "OEM vs. actual fuel and idle tracking by machine/shift/operator, dual-CPM & IADC drill-bit brand benchmarking, and tonnage-based liner wear modeling with shell-protection alarms and alloy Cost/Ton comparisons.",
+          outcome: "Recovering just a few percent of excess fuel/idle waste—or preventing a single mill/crusher shell strike—repays the entire system multiple times over."
+        },
+        {
+          num: "ROI · 05",
+          axis: "Series-Line Shutdown ROI & Anti-Double-Count KPI",
+          statusQuo: "In series-connected processing plants, one late intervention on a crusher, primary conveyor, SAG mill, or slurry pump halts 100% of throughput—while traditional logs double-count downstream starved stops, masking true bottlenecks.",
+          impact: "5-signal Plant PAI digital twin with real-time Shutdown ROI balance (planned stop cost vs. catastrophic outage & lost tonnage) plus strict Primary vs. Consequential (Starved) downtime accounting.",
+          outcome: "Converts multi-day emergency outages into short scheduled interventions, directly lowering lost tonnage and Maintenance Cost-per-Ton."
+        },
+        {
+          num: "ROI · 06",
+          axis: "Zero Expensive Wired Hardware & FX Subscription Lock-In",
+          statusQuo: "Foreign acoustic/vibration monitoring platforms demand tens of thousands of dollars in wired sensors, recurring USD subscriptions, and permanent cloud access—and primarily target fixed factories rather than mobile mining fleets.",
+          impact: "Software-first, offline-capable architecture (3D acoustic DSP core, isolated SQLite WAL database, 800,000+ offline OEM part records & zero-signal JSON/ZIP sync) purpose-built for mining and plant frontlines.",
+          outcome: "Eliminates heavy hardware CapEx, recurring foreign-currency exposure, and sanction risk while retaining permanent technical knowledge in-house."
+        },
+        {
+          num: "ROI · 07",
+          axis: "Boardroom HQ Reporting & Verified Asset TCO",
+          statusQuo: "Executives rarely see verified machine hourly TCO, repeat-failure drain, and exact downtime cost drivers consolidated across both open-pit fleet and processing plant.",
+          impact: "Unified HQ reliability cockpit aligned with IBCS & ISO 14224 unifying Fleet + Plant Availability, MTBF/MTTR, failure Pareto, and true asset TCO with formal A4/PDF board reporting.",
+          outcome: "Replaces guesswork with auditable numbers so leadership can close chronic cost leaks and continuously reduce cost per tonne."
+        }
+      ],
+      transparencyTitle: "Engineering Transparency & Real System Boundaries (Zero Hype)",
+      transparencySub: "True engineering credibility comes from stating clear boundaries upfront. Before deployment, we align leadership and site teams on four honest principles:",
+      transparencyItems: [
+        {
+          title: "True Architectural Role",
+          desc: "MineTech Pro is an engineering complement to corporate financial ERPs, OEM diagnostic tools (such as CAT ET, Komatsu, Cummins), and plant control rooms (PLC/SCADA)—not a replacement for them."
+        },
+        {
+          title: "Exact Offline vs. Online Boundary",
+          desc: "The deterministic engineering engine, 3D acoustic DSP core, SQLite WAL database, OEM parts catalogs, and printed reports run 100% offline. Internet connectivity is only needed for optional narrative AI synthesis and cloud mobile sync (with a 100% offline JSON/ZIP transfer option)."
+        },
+        {
+          title: "Diagnostic & Acoustic Screening Boundaries",
+          desc: "The 3D acoustic labs (running diesel/turbo, hydraulic pump, relative compression, slurry pump) and periodic CBM serve as rapid <2-minute frontline screening tools to prevent catastrophic failures and needless teardowns; for major overhaul commits, they complement precision shop instruments (pressure gauges, flowmeters, OEM diag & oil labs)."
+        },
+        {
+          title: "Prerequisite for Maximum ROI",
+          desc: "The accuracy of TCO, PAI Digital Twin, RUL, and executive reports depends directly on disciplined real-world data logging (hour-meters, work orders, fuel fills, and oil labs) by the site and plant team—it empowers engineering discipline rather than promising magic without data."
+        }
+      ],
+      fleetGroupTitle: "Part I — Cost-Control Mechanisms in Open-Pit Mining & Mobile Fleets",
       fleetDrivers: [
         {
           num: "01",
           title: "3D Acoustic Lab, Hydraulic & ECU Diagnostics (Offline Core)",
-          desc: "Software-first, offline 3D acoustic labs for running diesels/turbochargers, hydraulic pumps (K3V/K5V) & cranking compression without tens-of-thousands-dollar factory hardware—paired with hydraulic & ECU (SPN/FMI) trees to prevent cracked blocks, melted pistons, and needless teardowns."
+          desc: "Stops the workshop's costliest bleed—trial-and-error part swapping: offline <2-min acoustic screening for running diesels/turbos, K3V/K5V hydraulic pumps & cranking compression, paired with LS/PC and ECU fault trees prior to disassembly."
         },
         {
           num: "02",
-          title: "Mining Tyre Economics & Root-Cause Analysis (OTR & TKPH)",
-          desc: "Quantifies annual financial losses per tyre brand from premature wear or scrap while isolating whether failures stem from tyre quality, cold inflation pressure, overloading/TKPH, haul-road condition, or missed rotations."
+          title: "OTR Tyre Economics & Root-Cause Failure Isolation (TKPH)",
+          desc: "Computes annual financial loss and Cost-Per-Hour (CPH) per tyre brand while scientifically isolating operational causes (cold pressure, overload/TKPH, haul road, rotation) from tyre quality so tenders stop funding weak brands."
         },
         {
           num: "03",
-          title: "Heavy Fleet Oil Analysis (OA)",
-          desc: "Converts complex laboratory readings (viscosity, TBN, Fe, Cu, Pb, Si, Na, water) into exact component risk diagnosis and actionable workshop checks before catastrophic engine or transmission failure."
+          title: "Oil Tribology (OA) & Major Component Life Extension",
+          desc: "Closes two simultaneous leaks: avoids precautionary early oil dumps (saving dozens of drums per year) while catching coolant leaks, dust ingress, or bearing corrosion (Cu/Pb/Na/Si) before engine or transmission seizure."
         },
         {
           num: "04",
-          title: "Fuel Control (FMS) & Drilling Engineering (DRILL)",
-          desc: "Uncovers excess fuel burn, idle waste, tank variances, and financial loss—alongside IADC bit wear grading, bailing air velocity, dual-CPM brand matrix, and blast-survey reconciliation."
+          title: "Fuel Variance Control (FMS) & Drilling Economics (IADC/CPM)",
+          desc: "Pinpoints excess burn and idle waste by asset, shift, and operator anchored to SMU photos—paired with IADC bit grading, bailing air velocity, and dual-CPM brand matrices to cut drilling cost per meter."
         },
         {
           num: "05",
-          title: "Periodic Service (PM), Repair History & Procurement",
-          desc: "Controls exact service intervals from photo-verified SMU hours, generates service work orders and required parts kits, detects repeat failures, and connects straight to OEM parts books."
+          title: "Zero-Gap PM Scheduling & Offline 800K+ OEM Parts Book",
+          desc: "Eliminates premature or overdue services via photo-verified SMU hours (±0 hr), auto-generates service filter/oil kits, exposes repeat repairs, and cuts parts-wait downtime with offline illustrated OEM catalogs."
         },
         {
           num: "06",
-          title: "Executive Reporting (HQ), Reliability (KPI), TCO & PAI",
-          desc: "Reveals hidden cost bottlenecks and true downtime losses via Availability, MTBF/MTTR, real fleet TCO, and 6-module predictive fusion along the P-F degradation curve."
+          title: "Verified Asset TCO, Fleet Digital Twin (PAI) & HQ Reporting",
+          desc: "Fuses 6 operational streams along the P-F degradation curve to quantify preventive Cost-Avoidance ROI, rolling verified hourly TCO, Availability, and MTBF/MTTR straight up to boardroom decisions."
         }
       ],
-      plantGroupTitle: "Part II — Value & ROI Drivers in Mineral Processing Plants (Isolated Database)",
+      plantGroupTitle: "Part II — Cost-Control Mechanisms in Mineral Processing Plants (Isolated Database)",
       plantDrivers: [
         {
           num: "01",
-          title: "3-Level Asset Tree, Offline QR & SKF Lubrication",
-          desc: "Line → Asset → Sub-Assembly hierarchy, spare-parts BOM linked to procurement, offline ISO QR tag printing, and deterministic SKF bearing regreasing calculator."
+          title: "3-Level Asset Tree, Offline QR & SKF Bearing Lubrication",
+          desc: "Cuts premature bearing losses and spare-parts delays via Line → Asset → Sub-Assembly BOMs linked to purchasing, offline ISO QR field routes, and deterministic SKF regreasing quantities and intervals."
         },
         {
           num: "02",
-          title: "Rotating Equipment Vibration & Thermal CBM (ISO 20816-3)",
-          desc: "3-axis (H/V/A) ISO 20816-3 vibration evaluation and bearing thermal ΔT tracking with strict engineering scope exclusions for vibrating screens and <120 RPM mill shells."
+          title: "ISO 20816-3 Vibration CBM & 3D Slurry Pump Acoustic Lab",
+          desc: "Detects unbalance, misalignment, cavitation, bearing wear, and dry-running seals early across critical rotating assets using H/V/A & ΔT diagnostics—with strict scope exclusions for screens and <120 RPM mill shells."
         },
         {
           num: "03",
-          title: "Liner Wear & Consumables Economics (Plant Liner)",
-          desc: "Tonnage-based thickness wear tracking, acceleration detection, remaining days/tonnage to reline, shell-protection alerts, and alloy/supplier Cost-per-Ton benchmarking."
+          title: "Liner Wear Economics (Cost/Ton) & Mill Shell Protection",
+          desc: "Benchmarks alloy and supplier Cost-per-Ton based on actual throughput tonnage, flags abnormal wear acceleration, and raises early shell-protection alerts to prevent catastrophic mill/crusher shell strikes."
         },
         {
           num: "04",
-          title: "Pure Industrial Plant Oil Analysis (Plant OA)",
-          desc: "100% industrial calibration for gearboxes and hydraulic power-packs: 40°C viscosity, ISO 4406 cleanliness, TAN, water %, demulsibility, PQ, and 10 key elements (zero diesel assumptions)."
+          title: "Pure Industrial Plant Oil Analysis (ISO 4406 · TAN)",
+          desc: "Protects high-value, long-lead plant gearboxes and hydraulic power-packs using 100% industrial limits (40°C viscosity, ISO 4406 cleanliness, TAN, water %, demulsibility & PQ) completely isolated from diesel logic."
         },
         {
           num: "05",
-          title: "VFD Inverter & Electrical Fault Decoder",
-          desc: "Offline fault library for ABB, Siemens, Schneider, Danfoss drives and soft-starters (+ custom codes) cleanly separating mechanical jams from electrical checklists."
+          title: "Electrical & VFD MTTR Reduction (Offline Drive KB + LOTO)",
+          desc: "Shrinks electrical outage time on ABB, Siemens, Schneider, and Danfoss drives by cleanly separating mechanical jams from drive faults with strict MV/LV DC-Bus and LOTO safety protocols."
         },
         {
           num: "06",
-          title: "Process Digital Twin (PAI), Series-Line KPI & TCO",
-          desc: "5-signal weighted fusion on a live SVG process schematic, Primary vs. Starved downtime separation, lost tonnage & Maintenance Cost/Ton, plus offline JSON/ZIP mobile sync."
+          title: "Series-Line Shutdown ROI (Plant PAI) & Anti-Double-Count KPI",
+          desc: "Weighs planned shutdown cost against sudden series-line outage loss in real time, separates Primary from Starved downtime, and tracks exact lost tonnage and Maintenance Cost/Ton."
         }
       ],
       compareTitle: "Technical & Economic Comparison: MineTech Pro vs. Traditional CMMS & Generic ERPs",
@@ -1679,73 +1837,152 @@ window.MINETECH_I18N = {
     },
 
     economics: {
-      eyebrow: "05 / الجدوى الاقتصادية (ROI) والتحليل المقارن الهندسي",
-      heading: "MineTech Pro ليس تكلفة إضافية؛ بل هو درع يمنع الخسائر المليارية الخفية في المنجم والمصنع",
-      manifesto: "سواء عبر تفادي تشخيص خاطئ واحد في المحرك أو الهيدروليك أو الكهرباء وخطوط المعالجة، أو بكشف العلامة الخاسرة للإطارات ورؤوس الحفر والسبب الحقيقي للتآكل، أو بتوفير عشرات براميل الزيت وضبط استهلاك الوقود، أو بكشف اختناقات التكلفة والتوقف أمام الإدارة — فإن وحدة واحدة فقط من هذه المنظومة تسترد كامل تكلفة استثمارها، ليبقى النظام بالكامل ربحاً صافياً ومعرفة هندسية دائمة داخل المؤسسة.",
-      fleetGroupTitle: "القسم الأول: محاور العائد الاقتصادي في الاستخراج وأسطول الآليات التعدينية (Mobile Fleet)",
+      eyebrow: "05 / الجدوى الاقتصادية (ROI)، تحليل تسريبات التكلفة والحدود الواقعية للنظام",
+      heading: "التحليل المالي والهندسي: لماذا يسترد التفعيل الصحيح لوحدة واحدة فقط كامل تكلفة المنظومة؟",
+      manifesto: "في المناجم ومصانع المعالجة، لا تكمن أكبر الخسائر في بنود البرمجيات؛ بل في 5 تسريبات تشغيلية متكررة: التشخيص الخاطئ وتبديل القطع السليمة، الإخراج المبكر للإطارات ورؤوس الحفر دون تحديد السبب الحقيقي، هدر الوقود والزيت بسبب أخطاء عداد الساعات الورقي، التوقف المفاجئ لخطوط الإنتاج المتسلسلة وتلف هياكل المطاحن، وغياب أرقام دقيقة للتكلفة الشاملة (TCO). صُمّم MineTech Pro لإغلاق هذه التسريبات المباشرة وتحويل الخبرة الفردية إلى أصل معرفي دائم للمؤسسة.",
+      roiTitle: "جدول الجدوى الاقتصادية: مقارنة الوضع التقليدي بالتأثير الفعلي لـ MineTech Pro",
+      roiSub: "تحليل واقعي مستند إلى اقتصاديات الورش ومصانع المعالجة دون أي مبالغة تسويقية؛ كل محور يمثّل مساراً مستقلاً وقابلاً للتدقيق لاسترداد رأس المال.",
+      roiCols: [
+        "محور التوفير / تسريب التكلفة",
+        "الوضع التقليدي والتحدي المالي بالموقع",
+        "التأثير الهندسي الفعلي مع MineTech Pro",
+        "النتيجة المالية والجدوى الاقتصادية (ROI)"
+      ],
+      roiRows: [
+        {
+          num: "ROI · 01",
+          axis: "مضاعفة كفاءة الكادر وإلغاء التشخيص الخاطئ",
+          statusQuo: "توظيف خبير تشخيص واحد فقط يفرض رواتب سنوية عالية وتكاليف سكن وتأمين وإشراف، ومع ذلك لا يمكن لشخص واحد الإحاطة التامة بالهيدروليك والديزل وECU/VFD والزيوت والصوتيات معاً؛ بينما يكلّف تشخيص خاطئ واحد وفك مكوّن سليم خسائر ضخمة وتوقفاً طويلاً للمعدة.",
+          impact: "تشخيص هندسي منهجي للهيدروليك (LS/PC) والمحركات ورموز ECU/VFD وتحليل الزيوت ومختبرات صوتية 3D محلية خلال أقل من دقيقتين (الديزل العامل، مضخة الهيدروليك، الانضغاط ومضخة الملاط) بمتناول كامل فريق الورشة والمصنع.",
+          outcome: "تفادي عملية فك خاطئة واحدة أو تبديل قطعة سليمة أو تلف كتلة محرك/مضخة يغطي كامل تكلفة المنظومة بسرعة، وبكلفة أقل بكثير من الراتب السنوي لخبير واحد."
+        },
+        {
+          num: "ROI · 02",
+          axis: "إطارات التعدين (OTR) وكشف خسائر العلامات التجارية",
+          statusQuo: "غياب إحصاءات رقمية لخسائر كل علامة في التآكل والإخراج المبكر من الخدمة، مع إلقاء اللوم دائماً على «جودة الإطار» دون تحليل السبب التشغيلي الحقيقي.",
+          impact: "تقرير عددي للخسارة السنوية والتكلفة الساعية (CPH) لكل علامة على مخطط CAD للمحاور + فصل علمي بين جودة الإطار وبين ضغط الهواء البارد والحمل الزائد/TKPH وحالة الطريق أو غياب التدوير.",
+          outcome: "استبعاد العلامات الخاسرة من المناقصات القادمة وإطالة عمر الإطارات التعدينية باهظة الثمن عبر معالجة السبب التشغيلي الحقيقي."
+        },
+        {
+          num: "ROI · 03",
+          axis: "إلغاء القوائم الورقية (SMU) وتوفير الزيوت (OA)",
+          statusQuo: "أخطاء التسجيل اليدوي لساعات التشغيل وضياع الأوراق وغياب تفسير المختبر تسبب خسارتين معاً: استبدال مبكر لزيوت سليمة «احتياطاً» (هدر عشرات البراميل سنوياً) أو تأخر التبديل وتجاهل تسرب المبرد والغبار.",
+          impact: "تسجيل وردية خلال 2–3 دقائق مع صورة حقيقية لعداد الساعات (SMU بلا فرق ساعة) + تحويل تلقائي لنتائج مختبر الزيت (OA) إلى خطة تحقق ميداني بالورشة.",
+          outcome: "توفير مباشر لعشرات براميل الزيت سنوياً، إلغاء أخطاء التوثيق الورقي بالكامل، وإطالة ملموسة لعمر المحركات ونواقل الحركة."
+        },
+        {
+          num: "ROI · 04",
+          axis: "ضبط الوقود، تكلفة الحفر (CPM) وحماية البطانات",
+          statusQuo: "استهلاك وقود زائد وتشغيل خامل (Idle) غير مرصود عبر الورديات، شراء رؤوس حفر دون بيانات CPM حقيقية، وتأخر استبدال بطانات المطاحن والكسارات بما يهدد الهيكل (Shell) بتلف جسيم.",
+          impact: "رصد انحراف الوقود والتشغيل الخامل حسب المعدة والوردية والمشغل، مصفوفة مقارنة اقتصادية لرؤوس الحفر (IADC / CPM)، ونمذجة تآكل البطانات حسب الطن مع إنذار حماية الهيكل وتكلفة الطن.",
+          outcome: "اكتشاف بضع نقاط مئوية فقط من هدر الوقود أو منع إصابة واحدة لهيكل طاحونة/كسارة يغطي تكلفة النظام عدة أضعاف."
+        },
+        {
+          num: "ROI · 05",
+          axis: "عائد التوقف المخطط لخط المصنع (Shutdown ROI)",
+          statusQuo: "في خطوط المعالجة المتسلسلة، يوقف عطل مفاجئ واحد في كسارة أو سير رئيسي أو طاحونة SAG الإنتاج بنسبة 100%، فيما تكرر التقارير التقليدية احتساب التوقفات التبعية (Starved) فتخفي الاختناق الحقيقي.",
+          impact: "توأم رقمي بدمج 5 إشارات صحة (Plant PAI) وميزان رقمي حي يقارن تكلفة التوقف المخطط بخسارة التوقف المفاجئ، مع فصل صارم بين التوقف الأساسي (Primary) والتبعي (Starved).",
+          outcome: "تحويل التوقفات الطارئة الممتدة لأيام إلى تدخلات مخططة قصيرة، وخفض مباشر للطن المفقود وتكلفة الصيانة لكل طن منتج."
+        },
+        {
+          num: "ROI · 06",
+          axis: "الاستغناء عن الأجهزة السلكية الباهظة والاشتراكات الدولارية",
+          statusQuo: "تتطلب أنظمة الصوتيات والاهتزازات الأجنبية عشرات آلاف الدولارات للمعدات السلكية واشتراكات سنوية بالعملة الصعبة وإنترنت دائم، وتقتصر غالباً على المصانع الثابتة دون أساطيل التعدين.",
+          impact: "منصة برمجية ثلاثية اللغات تعمل محلياً (محرك صوتيات 3D محلي، قاعدة SQLite WAL، أكثر من 800 ألف سجل OEM ومزامنة محلية JSON/ZIP) مصممة خصيصاً للخطوط الأمامية للمناجم والمصانع.",
+          outcome: "إلغاء النفقات الرأسمالية للأجهزة والاشتراكات الأجنبية ومخاطر القيود، مع تحويل خبرة الفنيين إلى معرفة مؤسسية دائمة."
+        },
+        {
+          num: "ROI · 07",
+          axis: "تقارير مجلس الإدارة (HQ) والتكلفة الشاملة (TCO)",
+          statusQuo: "غالباً لا تملك الإدارة العليا أرقاماً موثقة لاختناقات التكلفة، حجم الأعطال المتكررة، التكلفة الساعية الحقيقية للمعدات والسبب الجذري لتوقف الخط.",
+          impact: "لوحة قيادة موحدة للأسطول والمصنع وفق IBCS وISO 14224 لقياس التوقفات، الأعطال المتكررة، الجاهزية، MTBF/MTTR والتكلفة الشاملة (TCO) مع تقارير رسمية A4/PDF.",
+          outcome: "قرارات تنفيذية مبنية على أرقام موثقة (لا اجتهادات شخصية) لإغلاق الاختناقات الخاسرة وخفض تكلفة الإنتاج باستمرار."
+        }
+      ],
+      transparencyTitle: "الشفافية الهندسية والحدود الواقعية للنظام (دون أي مبالغة)",
+      transparencySub: "قوة أي نظام هندسي تبدأ بوضوح حدوده الواقعية؛ لذا نشارك هذه المبادئ الأربعة بشفافية كاملة مع الإدارة والفرق الفنية قبل التشغيل:",
+      transparencyItems: [
+        {
+          title: "الموقع الحقيقي في البنية المؤسسية",
+          desc: "يُعد MineTech Pro مكملاً هندسياً لأنظمة الإدارة المالية (ERP) وأجهزة التشخيص الأصلية للمصنعين (مثل CAT ET وKomatsu) وغرف التحكم (PLC/SCADA)، وليس بديلاً عنها."
+        },
+        {
+          title: "الحد الفاصل بين العمل المحلي والاتصال بالإنترنت",
+          desc: "تعمل النواة الحسابية ومحرك الصوتيات ثلاثي الأبعاد (DSP) وقواعد البيانات وكتالوجات القطع والتقارير 100% محلياً دون إنترنت؛ ولا يُطلب الإنترنت إلا لطبقة التحليل النصي الذكي (AI) والمزامنة السحابية للجوال (مع بديل محلي كامل عبر JSON/ZIP)."
+        },
+        {
+          title: "حدود أدوات التشخيص الصوتي ومراقبة الحالة",
+          desc: "تمثل مختبرات الصوتيات 3D (الديزل العامل، مضخة الهيدروليك، الانضغاط ومضخة الملاط) وفحوصات CBM أدوات فرز أولي سريعة في أقل من دقيقتين لمنع الكوارث والفك غير المبرر؛ وعند قرار العمرة الشاملة تكمّل أدوات القياس الدقيقة في الورشة (مقاييس الضغط والتدفق وجهاز OEM ومختبر الزيت)."
+        },
+        {
+          title: "شرط تحقيق أعلى عائد اقتصادي",
+          desc: "تعتمد دقة مخرجات TCO والتوأم الرقمي PAI وRUL وتقارير الإدارة مباشرةً على انضباط فريق الموقع والمصنع في تسجيل البيانات الميدانية الحقيقية؛ فالمشروع أداة تمكين هندسي دقيقة وليس وعداً سحرياً بلا بيانات."
+        }
+      ],
+      fleetGroupTitle: "القسم الأول: آليات ضبط التكلفة في الاستخراج وأسطول الآليات التعدينية (Mobile Fleet)",
       fleetDrivers: [
         {
           num: "01",
           title: "مختبر الصوتيات 3D، تشخيص الهيدروليك وأعطال ECU",
-          desc: "مختبرات صوتية ثلاثية الأبعاد ومحلية لمحرك الديزل العامل والتوربو ومضخات الهيدروليك (K3V/K5V) والانضغاط دون الحاجة لأجهزة باهظة الثمن؛ مع تشخيص الهيدروليك وECU لمنع كسر الكتلة وانصهار المكابس والفك غير المبرر."
+          desc: "إيقاف أكبر تسريب في الورشة (التبديل التجريبي وفك القطع السليمة): فرز صوتي محلي خلال دقيقتين للديزل العامل/التوربو ومضخات K3V/K5V والانضغاط، مع أشجار أعطال LS/PC وECU قبل الفك."
         },
         {
           num: "02",
-          title: "إدارة وتشخيص إطارات التعدين (OTR وTKPH)",
-          desc: "حساب عددي للخسارة السنوية لكل علامة في التآكل والإخراج المبكر، مع فصل جودة الإطار عن ضغط الهواء، الحمل الزائد/TKPH، حالة الطريق أو عدم التدوير."
+          title: "اقتصاديات الإطارات التعدينية (OTR) وعزل سبب التآكل (TKPH)",
+          desc: "حساب الخسارة السنوية والتكلفة الساعية (CPH) لكل علامة مع عزل أخطاء التشغيل (ضغط الهواء البارد، الحمل الزائد/TKPH، الطريق والتدوير) عن جودة الإطار لضبط قرارات الشراء."
         },
         {
           num: "03",
-          title: "تحليل زيوت المعدات الثقيلة (OA)",
-          desc: "تحويل أرقام تقرير المختبر المعقدة إلى تشخيص دقيق للقطعة المهددة وإجراء تصحيحي ميداني قبل حدوث عطل جسيم في المحرك أو ناقل الحركة."
+          title: "تحليل الزيوت (OA) وإطالة عمر المحركات ونواقل الحركة",
+          desc: "معالجة خسارتين معاً: منع التبديل المبكر للزيت السليم (توفير عشرات البراميل سنوياً) والكشف المبكر عن تسرب المبرد أو الغبار أو تآكل المحامل (Cu/Pb/Na/Si) قبل العطل الجسيم."
         },
         {
           num: "04",
-          title: "إدارة الوقود (FMS) وهندسة الحفر (DRILL)",
-          desc: "كشف الاستهلاك الزائد والتشغيل الخامل (Idle) وفجوة الخزان والخسارة المالية، مع تقييم رؤوس الحفر (IADC)، سرعة هواء التنظيف، مصفوفة CPM ومطابقة التفجير."
+          title: "ضبط انحراف الوقود (FMS) واقتصاديات الحفر (IADC/CPM)",
+          desc: "كشف الاستهلاك الزائد والتشغيل الخامل (Idle) حسب المعدة والوردية والمشغل استناداً لصورة العداد، إلى جانب تقييم IADC وسرعة هواء التنظيف ومصفوفة CPM لخفض تكلفة المتر المحفور."
         },
         {
           num: "05",
-          title: "الصيانة الدورية (PM)، سجل الإصلاحات وطلبات الشراء",
-          desc: "ضبط المواعيد بساعات التشغيل الموثّقة بالصورة، إصدار أوامر العمل وقوائم القطع، كشف الأعطال المتكررة والربط المباشر بكتالوجات القطع."
+          title: "الصيانة الدورية بلا تفاوت ساعات وكتالوج +800 ألف قطعة محلي",
+          desc: "ضبط مواعيد الصيانة بصورة عداد الساعات (SMU ±0 hr)، تجهيز قوائم الفلاتر والزيوت تلقائياً، كشف الأعطال المتكررة وتقليص انتظار القطع عبر الكتالوجات المصورة المحلية."
         },
         {
           num: "06",
-          title: "تقارير الإدارة (HQ)، التوقفات (KPI)، TCO وPAI",
-          desc: "كشف اختناقات التكلفة الخفية والخسارة الفعلية للتوقفات، وحساب الجاهزية وMTBF/MTTR والتكلفة الشاملة ودمج 6 وحدات على منحنى P-F."
+          title: "التكلفة الشاملة الحقيقية (TCO)، التوأم PAI وتقارير HQ",
+          desc: "دمج 6 مصادر بيانات على منحنى P-F لتقدير عائد الوقاية المالي (Cost-Avoidance ROI) ورفع الجاهزية وMTBF/MTTR والتكلفة الساعية الموثقة مباشرةً إلى مجلس الإدارة."
         }
       ],
-      plantGroupTitle: "القسم الثاني: محاور العائد الاقتصادي في مصنع المعالجة (Processing Plant — قاعدة بيانات مستقلة)",
+      plantGroupTitle: "القسم الثاني: آليات ضبط التكلفة في مصنع المعالجة (Processing Plant — قاعدة بيانات مستقلة)",
       plantDrivers: [
         {
           num: "01",
-          title: "شجرة المعدات الثلاثية، QR المحلي والتشحيم SKF",
-          desc: "هيكلة الخط والمعدة والجزء الفرعي، قائمة BOM متصلة بالشراء، طباعة محلية لملصقات QR وحاسبة SKF الهندسية للتشحيم الدقيق."
+          title: "هيكلة الأصول الثلاثية، QR المحلي وهندسة التشحيم SKF",
+          desc: "تقليص تلف المحامل وتأخر قطع الغيار عبر شجرة الخط/المعدة/الجزء المرتبطة بالشراء، مسارات QR المحلية وحاسبة SKF الدقيقة لكمية وفترات التشحيم."
         },
         {
           num: "02",
-          title: "مراقبة المعدات الدوارة والاهتزازات (ISO 20816-3 — CBM)",
-          desc: "تقييم الاهتزاز ثلاثي المحاور (H/V/A) وفق ISO 20816-3 ومراقبة فرق حرارة المحامل (ΔT) مع الاستثناء القياسي للغرابيل والمطاحن دون 120 دورة."
+          title: "اهتزازات ISO 20816-3 ومختبر صوتيات مضخة الملاط 3D",
+          desc: "رصد مبكر لعدم الاتزان والمحاذاة والتكهف وتلف المحامل ومانع التسرب الجاف في المعدات الدوارة الحرجة عبر H/V/A وΔT مع الالتزام الصارم بحدود المعيار للغرابيل والمطاحن."
         },
         {
           num: "03",
-          title: "إدارة تآكل البطانات والمستهلكات (Plant Liner)",
-          desc: "تتبع السماكة حسب الطن، كشف تسارع التآكل، توقع الأيام والأطنان المتبقية للاستبدال، تنبيه حماية الهيكل والمقارنة الاقتصادية (التكلفة لكل طن)."
+          title: "اقتصاديات تآكل البطانات (Cost/Ton) وحماية هيكل الطاحونة",
+          desc: "مقارنة التكلفة لكل طن بين السبائك والموردين وفق الإنتاج الفعلي، كشف تسارع التآكل وإصدار إنذار مبكر لحماية الهيكل (Shell) ومنع الأضرار الجسيمة والتوقف الطويل."
         },
         {
           num: "04",
-          title: "تحليل الزيوت الصناعية للمصنع (Plant OA)",
-          desc: "معايرة صناعية خالصة لصناديق التروس والأنظمة الهيدروليكية: اللزوجة 40°م، نظافة ISO 4406، TAN، الماء، الفصل المائي، PQ و10 عناصر رئيسية."
+          title: "تحليل الزيوت الصناعية الخالص (Plant OA — ISO 4406 / TAN)",
+          desc: "حماية صناديق التروس الثقيلة ووحدات القدرة الهيدروليكية بحدود صناعية 100% (اللزوجة 40°م، نظافة ISO 4406، TAN، الماء، الفصل المائي وPQ) لمنع تلف التروس عالية التكلفة."
         },
         {
           num: "05",
-          title: "فك رموز أعطال المغيرات والكهرباء (VFD)",
-          desc: "قاعدة بيانات محلية لمغيرات ABB وSiemens وSchneider وDanfoss وبادئات التشغيل مع فصل دقيق لقوائم الفحص الميكانيكية عن الكهربائية."
+          title: "خفض زمن أعطال الكهرباء والمغيرات (بنك VFD المحلي وLOTO)",
+          desc: "تقليص زمن توقف الخط عند أعطال ABB وSiemens وSchneider وDanfoss عبر الفصل السريع بين الانحشار الميكانيكي والخلل الكهربائي مع التزام بروتوكولات DC-Bus وLOTO."
         },
         {
           num: "06",
-          title: "التوأم الرقمي (PAI)، مؤشرات الخط المتسلسل وTCO",
-          desc: "دمج موزون لـ 5 إشارات على مخطط SVG حي، فصل التوقف الأساسي عن التبعي، حساب الطن المفقود وتكلفة الصيانة لكل طن مع مزامنة JSON/ZIP المحلية."
+          title: "ميزان التوقف المخطط (Plant PAI) ومؤشرات عدم الازدواجية",
+          desc: "مقارنة رقمية حية بين كلفة التوقف المخطط وخسارة التوقف المفاجئ للخط المتسلسل، مع فصل التوقف الأساسي (Primary) عن التبعي (Starved) وحساب الطن المفقود وتكلفة الصيانة لكل طن."
         }
       ],
       compareTitle: "مقارنة فنية واقتصادية: MineTech Pro مقابل برامج الصيانة التقليدية (CMMS) وأنظمة ERP العامة",

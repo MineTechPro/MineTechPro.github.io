@@ -394,6 +394,44 @@
     const ec = dict().economics;
     if (!ec) return;
 
+    const roiHead = document.getElementById("econ-roi-head");
+    const roiBody = document.getElementById("econ-roi-body");
+    if (roiHead && roiBody && ec.roiCols && ec.roiRows) {
+      roiHead.innerHTML = ec.roiCols.map((c) => `<th>${escapeHtml(c)}</th>`).join("");
+      roiBody.innerHTML = ec.roiRows
+        .map(
+          (r) => `
+        <tr>
+          <td class="roi-col-axis">
+            <span class="roi-axis-num" dir="ltr">${escapeHtml(r.num || "")}</span>
+            <strong>${escapeHtml(r.axis)}</strong>
+          </td>
+          <td class="roi-col-status">${escapeHtml(r.statusQuo)}</td>
+          <td class="roi-col-impact">${escapeHtml(r.impact)}</td>
+          <td class="roi-col-outcome">${escapeHtml(r.outcome)}</td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    const transGrid = document.getElementById("econ-transparency-grid");
+    if (transGrid && ec.transparencyItems) {
+      transGrid.innerHTML = ec.transparencyItems
+        .map(
+          (item) => `
+        <div class="transparency-card">
+          <div class="transparency-card-head">
+            <span class="transparency-dot" aria-hidden="true"></span>
+            <h4>${escapeHtml(item.title)}</h4>
+          </div>
+          <p>${escapeHtml(item.desc)}</p>
+        </div>
+      `
+        )
+        .join("");
+    }
+
     const renderList = (elId, items) => {
       const el = document.getElementById(elId);
       if (!el) return;
