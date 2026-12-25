@@ -14,6 +14,8 @@
   let currentLang = "fa";
   let activeExtractionIdx = 0;
   let activeExtractionSubView = 0;
+  let activeWarehouseGateIdx = 0;
+  let activeWarehouseEngineIdx = 0;
   let activeGalleryFilter = "all";
   let activeVideoFilter = "all";
   let activeHoveredChapter = 0;
@@ -355,6 +357,216 @@
     `
       )
       .join("");
+  }
+
+  function renderWarehouse() {
+    const wh = dict().warehouse;
+    if (!wh) return;
+
+    const metricsEl = document.getElementById("wh-hero-metrics");
+    if (metricsEl && wh.heroMetrics) {
+      metricsEl.innerHTML = wh.heroMetrics
+        .map(
+          (m) => `
+        <div class="wh-metric-cell">
+          <span class="wh-metric-code" dir="ltr">${escapeHtml(m.code)}</span>
+          <span class="wh-metric-title">${escapeHtml(m.title)}</span>
+          <span class="wh-metric-desc">${escapeHtml(m.desc)}</span>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    const rolesEl = document.getElementById("wh-governance-roles");
+    if (rolesEl && wh.governanceRoles) {
+      rolesEl.innerHTML = wh.governanceRoles
+        .map(
+          (r) => `
+        <div class="wh-role-row">
+          <div class="wh-role-top">
+            <strong>${escapeHtml(r.title)}</strong>
+            <span class="mono-tag ${r.tone === "cyan" ? "mono-cyan" : ""}" dir="ltr">${escapeHtml(r.badge)}</span>
+          </div>
+          <p>${escapeHtml(r.desc)}</p>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    const heroImg = document.getElementById("wh-hero-img");
+    if (heroImg) {
+      heroImg.alt = wh.heading;
+      heroImg.dataset.zoomTitle = wh.heading;
+      heroImg.dataset.zoomDesc = wh.heroCaption;
+    }
+
+    renderWarehouseGates();
+    renderWarehouseUnique();
+
+    const verdictsEl = document.getElementById("wh-verdicts-row");
+    if (verdictsEl && wh.verdicts) {
+      verdictsEl.innerHTML = wh.verdicts
+        .map(
+          (v) => `
+        <div class="wh-verdict-cell wh-verdict-${escapeHtml(v.tone)}">
+          <span class="mono-tag ${v.tone === "pass" ? "wh-tag-emerald" : v.tone === "reject" ? "wh-tag-danger" : ""}" dir="ltr">${escapeHtml(v.code)}</span>
+          <strong>${escapeHtml(v.title)}</strong>
+          <span class="wh-v-desc">${escapeHtml(v.desc)}</span>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    const modsEl = document.getElementById("wh-modules-grid");
+    if (modsEl && wh.modules) {
+      modsEl.innerHTML = wh.modules
+        .map(
+          (m) => `
+        <article class="wh-mod-tile">
+          <div class="wh-mod-tile-head">
+            <span class="wh-mod-num" dir="ltr">${escapeHtml(m.num)}</span>
+            <span class="wh-mod-code" dir="ltr">${escapeHtml(m.code)}</span>
+          </div>
+          <h4>${escapeHtml(m.title)}</h4>
+          <p>${escapeHtml(m.desc)}</p>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    const contrastEl = document.getElementById("wh-contrast-grid");
+    if (contrastEl && wh.contrastItems) {
+      contrastEl.innerHTML = wh.contrastItems
+        .map(
+          (c) => `
+        <div class="wh-contrast-card">
+          <h4>${escapeHtml(c.title)}</h4>
+          <div class="wh-contrast-old">${escapeHtml(c.oldWay)}</div>
+          <div class="wh-contrast-new">${escapeHtml(c.newWay)}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+  }
+
+  function renderWarehouseGates() {
+    const wh = dict().warehouse;
+    if (!wh || !wh.gates) return;
+    const trackEl = document.getElementById("wh-gates-track");
+    const inspEl = document.getElementById("wh-gate-inspector");
+    if (!trackEl || !inspEl) return;
+
+    if (activeWarehouseGateIdx >= wh.gates.length) activeWarehouseGateIdx = 0;
+
+    trackEl.innerHTML = wh.gates
+      .map(
+        (g, idx) => `
+      <button type="button" role="tab" aria-selected="${idx === activeWarehouseGateIdx}" class="wh-gate-btn ${idx === activeWarehouseGateIdx ? "is-active" : ""}" data-gate-idx="${idx}">
+        <div class="wh-gate-num-row">
+          <span class="wh-gate-num" dir="ltr">${escapeHtml(g.num)}</span>
+          <span class="wh-gate-risk" dir="ltr">${escapeHtml(g.risk)}</span>
+        </div>
+        <span class="wh-gate-title">${escapeHtml(g.title)}</span>
+        <span class="wh-gate-brief">${escapeHtml(g.brief)}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    trackEl.querySelectorAll(".wh-gate-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeWarehouseGateIdx = Number(btn.dataset.gateIdx);
+        const g = wh.gates[activeWarehouseGateIdx];
+        if (g) trackEvent(`warehouse/gate-${activeWarehouseGateIdx + 1}`, `Warehouse Gate (${g.num})`);
+        renderWarehouseGates();
+      });
+    });
+
+    const cur = wh.gates[activeWarehouseGateIdx] || wh.gates[0];
+    inspEl.innerHTML = `
+      <div class="wh-gate-insp-main">
+        <span class="mono-tag mono-cyan" dir="ltr">${escapeHtml(cur.num)} · ${escapeHtml(cur.code)}</span>
+        <h4>${escapeHtml(cur.detailTitle)}</h4>
+        <p>${escapeHtml(cur.detailDesc)}</p>
+      </div>
+      <div class="wh-gate-insp-rule">
+        <span class="wh-gate-rule-k">${escapeHtml(cur.ruleLabel)}</span>
+        <span class="wh-gate-rule-v">${escapeHtml(cur.ruleValue)}</span>
+      </div>
+    `;
+  }
+
+  function renderWarehouseUnique() {
+    const wh = dict().warehouse;
+    if (!wh || !wh.uniqueEngines) return;
+    const tabsEl = document.getElementById("wh-unique-tabs");
+    const stageEl = document.getElementById("wh-unique-stage");
+    if (!tabsEl || !stageEl) return;
+
+    if (activeWarehouseEngineIdx >= wh.uniqueEngines.length) activeWarehouseEngineIdx = 0;
+
+    tabsEl.innerHTML = wh.uniqueEngines
+      .map(
+        (e, idx) => `
+      <button type="button" role="tab" aria-selected="${idx === activeWarehouseEngineIdx}" class="wh-unique-tab ${idx === activeWarehouseEngineIdx ? "is-active" : ""}" data-eng-idx="${idx}">
+        <span class="wh-unique-tab-code" dir="ltr">${escapeHtml(e.code)}</span>
+        <span class="wh-unique-tab-name">${escapeHtml(e.tabName)}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    tabsEl.querySelectorAll(".wh-unique-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeWarehouseEngineIdx = Number(btn.dataset.engIdx);
+        const eng = wh.uniqueEngines[activeWarehouseEngineIdx];
+        if (eng) trackEvent(`warehouse/engine-${eng.id}`, `Warehouse Engine (${eng.code})`);
+        renderWarehouseUnique();
+      });
+    });
+
+    const cur = wh.uniqueEngines[activeWarehouseEngineIdx] || wh.uniqueEngines[0];
+    stageEl.innerHTML = `
+      <div class="wh-stage-left">
+        <div class="wh-stage-badges">
+          <span class="mono-tag mono-cyan" dir="ltr">${escapeHtml(cur.code)}</span>
+          <span class="wh-stage-tier" dir="ltr">${escapeHtml(cur.tier)}</span>
+        </div>
+        <h4>${escapeHtml(cur.headline)}</h4>
+        <p class="body-copy">${escapeHtml(cur.desc)}</p>
+        <ul class="tech-spec-list">
+          ${cur.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="wh-stage-right">
+        <span class="wh-proof-heading">${escapeHtml(cur.proofHeading)}</span>
+        <div class="wh-proof-grid">
+          ${cur.proofCards
+            .map(
+              (c) => `
+            <div class="wh-proof-card ${c.tone ? "is-" + escapeHtml(c.tone) : ""}">
+              <div class="wh-proof-card-top">
+                <strong>${escapeHtml(c.title)}</strong>
+                <span class="wh-proof-tag" dir="ltr">${escapeHtml(c.tag)}</span>
+              </div>
+              <p>${escapeHtml(c.desc)}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${
+          cur.formulaLabel
+            ? `<div class="wh-formula-box"><strong>${escapeHtml(cur.formulaLabel)}</strong>${escapeHtml(cur.formulaText)}</div>`
+            : ""
+        }
+      </div>
+    `;
   }
 
   function renderMobile() {
@@ -826,6 +1038,7 @@
     renderHeritage();
     renderExtractionTabs();
     renderPlant();
+    renderWarehouse();
     renderMobile();
     renderEconomics();
     renderStandards();
@@ -899,6 +1112,12 @@
 
     extZoomBtn.addEventListener("click", openExtractionZoom);
     extImgEl.addEventListener("click", openExtractionZoom);
+
+    const whHeroZoomBtn = document.getElementById("wh-hero-zoom-btn");
+    const whHeroImgEl = document.getElementById("wh-hero-img");
+    if (whHeroZoomBtn && whHeroImgEl) {
+      whHeroZoomBtn.addEventListener("click", () => whHeroImgEl.click());
+    }
 
     // Gallery filters
     document.querySelectorAll("#gallery-filters .filter-btn").forEach((btn) => {
