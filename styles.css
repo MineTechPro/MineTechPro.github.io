@@ -2364,33 +2364,90 @@ html[dir="rtl"] .wh-formula-box strong {
 .mobile-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
+  align-items: stretch;
 }
 
 .mobile-card {
   background: var(--bg-obsidian);
   border: 1px solid var(--line-subtle);
+  border-top: 3px solid var(--amber);
   display: flex;
   flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mobile-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.mobile-card.mobile-accent-amber {
+  --mob-accent: var(--amber);
+  border-top-color: var(--amber);
+}
+
+.mobile-card.mobile-accent-gold {
+  --mob-accent: #f3c65f;
+  border-top-color: #f3c65f;
+}
+
+.mobile-card.mobile-accent-emerald {
+  --mob-accent: #10b981;
+  border-top-color: #10b981;
+}
+
+.mobile-card.mobile-accent-cyan {
+  --mob-accent: #38bdf8;
+  border-top-color: #38bdf8;
+}
+
+.mobile-card-top {
+  padding: 12px 15px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--line-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.mobile-app-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--mob-accent, var(--amber));
 }
 
 .mobile-bezel {
   padding: 14px;
-  background: #050608;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.045), #050608 72%);
   border-bottom: 1px solid var(--line-subtle);
+  cursor: zoom-in;
 }
 
 .mobile-bezel img {
+  display: block;
   width: 100%;
-  max-height: 410px;
+  aspect-ratio: 472 / 1024;
+  max-height: 440px;
   object-fit: contain;
   margin-inline: auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.mobile-bezel:hover img {
+  transform: scale(1.018);
+  border-color: var(--mob-accent, var(--amber));
 }
 
 .mobile-card-body {
-  padding: 18px;
+  padding: 16px 17px 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -2398,21 +2455,30 @@ html[dir="rtl"] .wh-formula-box strong {
 }
 
 .mobile-tag {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--amber);
+  color: #ffffff;
 }
 
 .mobile-card-body h3 {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 15px;
   color: #ffffff;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.mobile-summary {
+  margin: 0;
+  font-size: 12.6px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .mobile-points {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -2422,7 +2488,7 @@ html[dir="rtl"] .wh-formula-box strong {
 .mobile-points li {
   position: relative;
   padding-inline-start: 14px;
-  font-size: 13px;
+  font-size: 12.6px;
   color: var(--ink-secondary);
   line-height: 1.6;
 }
@@ -2431,10 +2497,10 @@ html[dir="rtl"] .wh-formula-box strong {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: 9px;
+  top: 8px;
   width: 5px;
   height: 5px;
-  background: var(--amber);
+  background: var(--mob-accent, var(--amber));
 }
 
 /* ============================================================================

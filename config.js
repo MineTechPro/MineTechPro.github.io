@@ -501,6 +501,38 @@ window.MINETECH_CONFIG = {
       }
     },
     {
+      id: "mobile-plant",
+      category: "mobile",
+      code: "MOB-PLANT",
+      image: "assets/images/mobile-plant.jpg",
+      title: {
+        fa: "اپلیکیشن کارخانه فرآوری (MineTech Plant) — اسکن QR، پایش CBM و صدای WAV",
+        en: "Processing Plant Field App (MineTech Plant) — QR Scan, CBM, Liners & WAV",
+        ar: "تطبيق مصنع المعالجة (MineTech Plant) — مسح QR، مراقبة CBM، البطانات وWAV"
+      },
+      caption: {
+        fa: "ابزار اختصاصی بازرسی خطوط خردایش و فرآوری با ۶ گزارش استاندارد (CBM + صدای WAV، ضخامت لاینر، گریس‌کاری SKF، خرابی/VFD، تحویل شیفت و روغن) و همگام‌سازی آنلاین و آفلاین ZIP.",
+        en: "Dedicated plant inspection app covering 6 international field workflows (CBM + WAV audio, liner thickness, SKF greasing, VFD/faults, shift handover & oil) with offline QR scan and ZIP sync.",
+        ar: "تطبيق فحص مخصص لخطوط التكسير والمعالجة بستة تقارير دولية ومسح QR محلي ومزامنة ثنائية عبر الشبكة أو حزم ZIP."
+      }
+    },
+    {
+      id: "mobile-warehouse",
+      category: "mobile",
+      code: "MOB-WH",
+      image: "assets/images/mobile-warehouse.jpg",
+      title: {
+        fa: "اپلیکیشن انبار قطعات (MineTech Warehouse) — اصالت ۵ گیتی و قطعات گردشی",
+        en: "Isolated Spare Parts Warehouse App — 5-Gate Authenticity QC & Rotables",
+        ar: "تطبيق مستودع القطع المعزول — فحص الأصالة بـ 5 بوابات والقطع الدوارة"
+      },
+      caption: {
+        fa: "اپلیکیشن ایزوله انبار برای کنترل اصالت ۵ گیتی (اسکنر بارکد/QR/OCR آفلاین، وزن مرجع و AI)، شناسنامه قطعات گردشی (CPH)، جستجوی قفسه، حواله خروج و داغی و انبارگردانی سریع.",
+        en: "Isolated spare-parts mobile suite featuring 5-gate counterfeit screening (offline Barcode/QR/OCR, reference weight & AI), rotable CPH passports, bin lookup, core-return issuing, and cycle counting.",
+        ar: "تطبيق مستودع معزول لفحص الأصالة بـ 5 بوابات، جواز سفر القطع الدوارة (CPH)، البحث بالرفوف، الصرف والرجيع والجرد السريع."
+      }
+    },
+    {
       id: "mobile-mod1",
       category: "mobile",
       code: "MOB-FLEET",

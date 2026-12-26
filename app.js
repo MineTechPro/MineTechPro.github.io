@@ -587,25 +587,25 @@
     }
 
     const screens = mob.screens;
-    document.getElementById("mobile-grid").innerHTML = screens
+    const gridEl = document.getElementById("mobile-grid");
+    gridEl.innerHTML = screens
       .map(
         (s, idx) => `
-      <article class="mobile-card">
-        <div class="mobile-bezel">
+      <article class="mobile-card ${s.accent ? "mobile-accent-" + escapeHtml(s.accent) : ""}">
+        <div class="mobile-card-top">
+          <span class="mobile-app-code" dir="ltr">${escapeHtml(s.appCode || "APP 0" + (idx + 1))}</span>
+          <span class="mobile-tag">${escapeHtml(s.tag)}</span>
+        </div>
+        <div class="mobile-bezel" data-mob-idx="${idx}" role="button" tabindex="0" aria-label="${escapeHtml(s.title)}">
           <img
             src="${escapeHtml(s.image)}"
             alt="${escapeHtml(s.title)}"
-            class="clickable-zoom"
-            data-zoom-src="${escapeHtml(s.image)}"
-            data-zoom-code="MOBILE-0${idx + 1}"
-            data-zoom-title="${escapeHtml(s.title)}"
-            data-zoom-desc="${escapeHtml(s.points.join(" • "))}"
             loading="lazy"
           >
         </div>
         <div class="mobile-card-body">
-          <span class="mobile-tag">${escapeHtml(s.tag)}</span>
           <h3>${escapeHtml(s.title)}</h3>
+          ${s.summary ? `<p class="mobile-summary">${escapeHtml(s.summary)}</p>` : ""}
           <ul class="mobile-points">
             ${s.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
           </ul>
@@ -614,6 +614,27 @@
     `
       )
       .join("");
+
+    const lbMapped = screens.map((s, idx) => ({
+      src: s.image,
+      code: s.appCode || "MOBILE-0" + (idx + 1),
+      title: `${s.tag} — ${s.title}`,
+      desc: (s.summary ? s.summary + " • " : "") + s.points.join(" • ")
+    }));
+
+    gridEl.querySelectorAll(".mobile-bezel").forEach((bezel) => {
+      const openMobileSlide = () => {
+        const idx = Number(bezel.dataset.mobIdx) || 0;
+        openLightbox(lbMapped, idx);
+      };
+      bezel.addEventListener("click", openMobileSlide);
+      bezel.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMobileSlide();
+        }
+      });
+    });
   }
 
   function renderEconomics() {

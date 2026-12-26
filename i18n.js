@@ -53,9 +53,9 @@ window.MINETECH_I18N = {
         {
           id: "mobile",
           num: "05",
-          title: "اپلیکیشن موبایل میدانی و حذف چک‌لیست کاغذی",
-          subtitle: "اپلیکیشن اپراتور، مهندس نت و انباردار (MineTechWarehouse)، عکس ساعت‌شمار بدون ۱ ساعت اختلاف، FFT و همگام‌سازی آفلاین",
-          image: "assets/images/mobile-operator.jpg"
+          title: "اکوسیستم ۴ اپلیکیشن موبایل میدانی (حذف کامل کاغذبازی)",
+          subtitle: "۴ اپ اختصاصی اندروید کنار هم: مهندس نت (MineTechPro)، اپراتور و حفاری (Driver)، کارخانه فرآوری (Plant) و انبار قطعات (Warehouse)",
+          image: "assets/images/mobile-plant.jpg"
         },
         {
           id: "economics",
@@ -636,56 +636,72 @@ window.MINETECH_I18N = {
     },
 
     mobile: {
-      eyebrow: "05 / اپلیکیشن موبایل میدانی و پایان چک‌لیست‌های کاغذی",
-      heading: "ارتباط زنده و مستند از کابین دستگاه تا اتاق مهندسی نت — بدون یک ساعت اختلاف",
-      intro: "طراحی‌شده در دو محیط هدفمند و سبک برای شرایط واقعی معدن و کارخانه؛ داده‌های میدانی هم از طریق شبکه داخلی و هم به‌صورت کاملاً آفلاین (بسته JSON/ZIP و QR) مستقیماً وارد کارتابل تأیید مهندس نت می‌شوند.",
-      paperlessTag: "مستندسازی دیجیتال شیفت",
+      eyebrow: "05 / اکوسیستم ۴ اپلیکیشن موبایل میدانی و پایان چک‌لیست‌های کاغذی",
+      heading: "۴ اپلیکیشن تخصصی اندروید برای تمام نقش‌های معدن، کارخانه فرآوری و انبار — یکپارچه و آفلاین‌محور",
+      intro: "به‌جای یک اپ شلوغ و عمومی، هر بخش عملیاتی اپلیکیشن اختصاصی، سبک و ایزوله خود را دارد: مهندس نت ناوگان، اپراتور ماشین‌آلات و حفاری، بازرس کارخانه فرآوری و انباردار کنترل اصالت؛ همه با همگام‌سازی آنلاین و آفلاین (JSON/ZIP و QR) مستقیم به سامانه مرکزی.",
+      paperlessTag: "مستندسازی دیجیتال شیفت و عملیات",
       paperlessTitle: "دوره چک‌لیست‌های کاغذی گذشته است",
-      paperlessBody: "فرم‌های کاغذی پرخطا، گم‌شدنی و با تأخیر چندروزه دیگر پاسخگوی پروژه‌های معدنی مدرن نیستند. با اپلیکیشن اپراتور MineTech Pro، هر اپراتور در ابتدای شیفت تنها ظرف ۲ تا ۳ دقیقه یک چک‌لیست کامل ایمنی و فنی ثبت می‌کند، از هر اتفاق، نشتی یا خرابی عکس و سند مستند می‌فرستد و تصویر واقعی ساعت‌شمار (SMU) دستگاه را ارسال می‌کند تا پایش مصرف سوخت و موعد تعویض روغن و سرویس دوره‌ای با دقت کامل و بدون حتی یک ساعت اختلاف انجام شود.",
+      paperlessBody: "فرم‌های کاغذی پرخطا، گم‌شدنی و با تأخیر چندروزه دیگر پاسخگوی معادن و کارخانه‌های مدرن نیستند. با ۴ اپلیکیشن اختصاصی MineTech Pro، هر نقش دقیقاً ابزارهای کار خودش را در دست دارد: ثبت شیفت ۲ دقیقه‌ای همراه با عکس ساعت‌شمار (SMU)، اسکن QR تجهیزات کارخانه و ضبط صدای WAV، کنترل اصالت ۵ گیتی قطعات در انبار و ابزارهای پیش‌بینانه در جیب مهندس نت — بدون حتی یک ساعت اختلاف.",
       paperlessHighlights: [
-        { num: "2–3 min", title: "چک‌لیست جامع ابتدای شیفت", desc: "تکمیل سریع چک‌لیست کامل ایمنی و فنی توسط اپراتور بدون کاغذبازی و اتلاف وقت شروع کار." },
-        { num: "PHOTO", title: "ارسال عکس و سند از اتفاقات", desc: "ثبت مستند تصویری خرابی‌ها، نشتی‌ها و حوادث میدانی دقیقاً در لحظه وقوع برای تصمیم‌گیری سریع تعمیرگاه." },
-        { num: "±0 hr", title: "عکس ساعت‌شمار بدون ۱ ساعت اختلاف", desc: "ارسال تصویر واقعی ساعت کارکرد (SMU) جهت کنترل دقیق مصرف سوخت، تراز باک و موعد تعویض روغن و PM." }
+        { num: "4 APPS", title: "۴ اپلیکیشن مجزا و هدفمند", desc: "محیط کاربری کاملاً تخصصی برای مهندس نت، اپراتور معدن، بازرس کارخانه فرآوری و انباردار قطعات یدکی." },
+        { num: "±0 hr", title: "عکس ساعت‌شمار و اسکن QR", desc: "تأیید تصویری ساعت کارکرد (SMU) و اسکن QR پای تجهیز برای حذف خطای انسانی، کاغذبازی و گزارش صوری." },
+        { num: "OFFLINE", title: "۱۰۰٪ آفلاین‌محور در دل معدن", desc: "ذخیره مطمئن در دیتابیس داخلی گوشی و همگام‌سازی دوطرفه آنلاین یا بسته فشرده ZIP حتی بدون آنتن اینترنت." }
       ],
       screens: [
         {
-          tag: "نسخه اپراتور میدانی",
-          title: "شروع شیفت ۲ دقیقه‌ای، عکس ساعت‌شمار و حادثه",
-          image: "assets/images/mobile-operator.jpg",
-          points: [
-            "ارسال چک‌لیست کامل ابتدای شیفت در ۲ تا ۳ دقیقه + عکس واقعی ساعت‌شمار (SMU) بدون اختلاف",
-            "ثبت متراژ چال حفاری، کنتور کمپرسور، سرعت باد و تعویض سرمته",
-            "ثبت دقیق سوخت‌گیری، بازرسی تایرها و ارسال عکس و سند مستند از اتفاقات و خرابی‌ها"
-          ]
-        },
-        {
-          tag: "ابزار مهندسی پیشرفته",
-          title: "پایش وضعیت هوشمند در جیب مهندس نت",
+          appCode: "APP 01 · MineTechPro",
+          accent: "amber",
+          tag: "مهندس نت و مدیر فنی ناوگان",
+          title: "سامانه مهندسی نت، دوقلوی دیجیتال و آکوستیک",
+          summary: "مرکز مهندسی نت همراه با بیش از ۲۰ ماژول تخصصی از پایش وضعیت هوشمند و هیدرولیک تا پارت‌بوک PDF آفلاین و کارتابل تأیید.",
           image: "assets/images/mobile-ai-pai.jpg",
           points: [
-            "ارتعاش‌سنج و آکوستیک AI (آنالیز FFT پمپ، موتور و کاویتاسیون)",
-            "پایش سایش GET، زیربندی و جاده (کولیس تصویری و اسکنر IMU/GPS)",
-            "راندمان و نشت هیدرولیک بدون فلومتر (ΔT) + کالبدشکافی فیلتر و مگنت"
+            "دوقلوی دیجیتال (PAI)، ارتعاش‌سنج و آکوستیک AI (آنالیز FFT) و کالبدشکافی فیلتر و مگنت",
+            "تست راندمان و نشت هیدرولیک بدون فلومتر (ΔT) + پایش سایش GET، زیربندی و جاده (IMU/GPS)",
+            "کارتابل بررسی و تأیید گزارش‌های اپراتورها، آنالیز روغن، KPI (MTBF/MTTR) و بهای ساعتی TCO",
+            "پارت‌بوک مصور PDF کاملاً آفلاین، بانک کد خطای ECU و هشدارهای سرویس دوره‌ای PM"
           ]
         },
         {
-          tag: "مدیریت ناوگان همراه",
-          title: "کارتابل تأیید، آنالیز روغن، KPI و TCO",
-          image: "assets/images/mobile-modules-1.jpg",
+          appCode: "APP 02 · MineTechDriver",
+          accent: "gold",
+          tag: "اپراتور ماشین‌آلات و دریل حفاری",
+          title: "شروع شیفت ۲ دقیقه‌ای، حفاری و گزارش حادثه",
+          summary: "اپلیکیشن سریع و ساده اختصاصی کابین دستگاه برای حذف فرم‌های کاغذی و ثبت مستند شیفت، متراژ حفاری، سوخت، لاستیک و حوادث.",
+          image: "assets/images/mobile-operator.jpg",
           points: [
-            "کارتابل بررسی و تأیید مستندات و عکس‌های ارسالی اپراتورها",
-            "درختواره عیب‌یابی تخصصی ۶ بخشی و آنالیز آزمایشگاهی روغن",
-            "محاسبه شاخص‌های MTBF/MTTR و بهای تمام‌شده هر ساعت دستگاه"
+            "ارسال چک‌لیست ایمنی و فنی ابتدای شیفت در ۲ تا ۳ دقیقه + عکس واقعی ساعت‌شمار (SMU) بدون اختلاف",
+            "ثبت مهندسی حفاری: متراژ چال، کنتور کمپرسور، سرعت باد چال و تعویض سرمته (IADC)",
+            "ثبت دقیق لیتر سوخت‌گیری، بازدید دوره‌ای تایرها (OTR) و گزارش خرابی و حادثه با عکس",
+            "پیگیری زنده وضعیت تأیید یا رد هر گزارش در کارتابل سرپرست نت از بخش تاریخچه اپراتور"
           ]
         },
         {
-          tag: "مرجع آفلاین کارگاهی",
-          title: "پارت‌بوک PDF، کد خطای ECU و PM",
-          image: "assets/images/mobile-modules-2.jpg",
+          appCode: "APP 03 · MineTechPlant",
+          accent: "emerald",
+          tag: "بازرس و اپراتور کارخانه فرآوری",
+          title: "اسکن QR تجهیز، پایش دوار CBM، لاینر و WAV",
+          summary: "اپلیکیشن اختصاصی خطوط خردایش و فرآوری مواد معدنی با ۶ گزارش استاندارد بین‌المللی، اسکنر QR آفلاین و ضبط صدای تجهیزات دوار.",
+          image: "assets/images/mobile-plant.jpg",
           points: [
-            "کاتالوگ مصور پارت‌بوک PDF کاملاً آفلاین در کنار دستگاه",
-            "رمزگشایی فوری کدهای خطای ECU بدون نیاز به اتصال اینترنت",
-            "چک‌لیست و هشدار سرویس دوره‌ای PM، دستورالعمل‌ها و دفترچه یادآور"
+            "اسکن ۱۰۰٪ آفلاین QR برچسب تجهیز جهت انتخاب فوری دستگاه و تأیید حضور فیزیکی پای تجهیز",
+            "پایش دوار (CBM) شامل ارتعاش، دما و ضبط صدای WAV + ثبت ضخامت‌سنجی التراسونیک لاینر و پیچ",
+            "ثبت گریس‌کاری SKF، خرابی‌ها و خطای درایو VFD/HSE، نمونه‌برداری روغن صنعتی و تحویل شیفت و تناژ",
+            "همگام‌سازی دوطرفه آنلاین با دسکتاپ کارخانه + ارسال و دریافت کاملاً آفلاین از طریق بسته ZIP"
+          ]
+        },
+        {
+          appCode: "APP 04 · MineTechWarehouse",
+          accent: "cyan",
+          tag: "انباردار و کنترل کیفیت قطعات (QC)",
+          title: "کنترل اصالت ۵ گیتی، اسکنر لیزری و قطعات گردشی",
+          summary: "فضای کاملاً ایزوله انبار قطعات یدکی برای شناسایی قطعات تقلبی، جستجوی قفسه، حواله خروج و داغی و ردیابی شناسنامه قطعات گردشی.",
+          image: "assets/images/mobile-warehouse.jpg",
+          points: [
+            "کنترل اصالت ۵ گیتی کالا: اسکنر آفلاین بارکد/QR/OCR، ترازوی وزن مرجع، چک‌لیست و بررسی مقایسه‌ای AI",
+            "شناسنامه قطعات گردشی (CPH)، ارسال به تعمیرگاه و شکارچی خودکار کسری عمر گارانتی",
+            "جستجوی فوری قفسه و معادل‌های OEM، حواله خروج به دستگاه همراه با ثبت تعهد تحویل داغی",
+            "همراه خرید و سفارش‌های باز (PO)، انبارگردانی سریع با اسکنر و صف آفلاین با تأیید دسکتاپ"
           ]
         }
       ]
@@ -1058,9 +1074,9 @@ window.MINETECH_I18N = {
         {
           id: "mobile",
           num: "05",
-          title: "Paperless Field Mobile Ecosystem",
-          subtitle: "Operator, Maintenance Engineer & Warehouse (MineTechWarehouse) apps, zero-gap SMU photos, FFT & offline sync",
-          image: "assets/images/mobile-operator.jpg"
+          title: "4-App Paperless Field Mobile Suite",
+          subtitle: "4 dedicated Android apps side-by-side: Fleet Engineer (MineTechPro), Operator & Drilling (Driver), Processing Plant (Plant) & Spare Parts Warehouse",
+          image: "assets/images/mobile-plant.jpg"
         },
         {
           id: "economics",
@@ -1641,56 +1657,72 @@ window.MINETECH_I18N = {
     },
 
     mobile: {
-      eyebrow: "05 / PAPERLESS FIELD MOBILE ECOSYSTEM",
-      heading: "Verified Field Data from Machine Cab to Maintenance Office — Zero Hour-Meter Discrepancy",
-      intro: "Engineered as two focused, rugged mobile interfaces tailored for real mine and plant conditions. Shift walkarounds, SMU photos, drilling meterage, and fault evidence sync online or completely offline via JSON/ZIP packages and ISO QR tags.",
-      paperlessTag: "DIGITAL SHIFT VERIFICATION",
+      eyebrow: "05 / 4-APP PAPERLESS FIELD MOBILE SUITE",
+      heading: "Four Purpose-Built Android Apps for Mine Fleet, Operators, Processing Plant & Spare Parts Warehouse",
+      intro: "Instead of a bloated one-size-fits-all app, every operational role gets a fast, isolated Android app tailored to real mine and plant conditions—with offline-first SQLite storage and seamless online or ZIP/QR sync back to desktop HQ.",
+      paperlessTag: "UNIFIED DIGITAL FIELD CAPTURE",
       paperlessTitle: "The Era of Paper Checklists Is Over",
-      paperlessBody: "Delayed, torn, and error-prone paper inspection sheets no longer belong in modern mining operations. With the MineTech Pro Operator App, operators submit a complete pre-start safety and technical checklist in just 2 to 3 minutes at the start of every shift, attach photographic proof of any incident or leak, and send a real photo of the machine's SMU hour-meter—ensuring exact fuel monitoring and oil-change/PM intervals without even a single hour of discrepancy.",
+      paperlessBody: "Delayed, torn, and error-prone paper sheets no longer belong in modern mining and mineral processing. With the 4 dedicated MineTech Pro Android apps, every role captures verified evidence at the source: 2-minute shift walkarounds with SMU photos, QR-verified plant CBM & WAV audio rounds, 5-gate spare-parts authenticity QC in the warehouse, and pocket predictive diagnostics for maintenance engineers.",
       paperlessHighlights: [
-        { num: "2–3 min", title: "Complete Pre-Start Shift Checklist", desc: "Fast digital walkaround submitted at shift start with zero paper clutter or operational delay." },
-        { num: "PHOTO", title: "Photographic Incident Documentation", desc: "Instant field photos and structured evidence of leaks, damages, or breakdowns directly from the pit." },
-        { num: "±0 hr", title: "Photo-Verified SMU Hour-Meter", desc: "Real hour-meter photograph guarantees exact fuel burn tracking and oil-change/PM scheduling without a 1-hour gap." }
+        { num: "4 APPS", title: "Four Dedicated Role-Based Apps", desc: "Isolated, purpose-built Android apps for Maintenance Engineers, Pit Operators, Plant Inspectors, and Warehouse QC Staff." },
+        { num: "±0 hr", title: "Photo-Verified SMU & QR Tags", desc: "Real hour-meter photos and on-asset QR scanning eliminate manual errors, paper delays, and phantom inspections." },
+        { num: "OFFLINE", title: "100% Offline-First in Remote Pits", desc: "Local SQLite queue works zero-signal underground or in-pit, syncing cleanly online or via portable ZIP bundles." }
       ],
       screens: [
         {
-          tag: "Field Operator Interface",
-          title: "2–3 Min Pre-Start, SMU Photo & Incidents",
-          image: "assets/images/mobile-operator.jpg",
-          points: [
-            "Complete shift pre-start checklist in 2–3 minutes + real photo of SMU hour-meter (zero discrepancy)",
-            "Blast-hole drilling logs: meterage, compressor counter, air speed & bit changes",
-            "Verified fuel fills, periodic OTR tyre checks & photographic breakdown documentation"
-          ]
-        },
-        {
-          tag: "Field Diagnostics Pocket Suite",
-          title: "Predictive Tools in the Engineer's Hand",
+          appCode: "APP 01 · MineTechPro",
+          accent: "amber",
+          tag: "Maintenance Engineer & Fleet Manager",
+          title: "Digital Twin (PAI), FFT Acoustics & Offline Parts",
+          summary: "Complete 20+ module mobile engineering suite combining predictive diagnostics, ΔT hydraulics, operator approval inbox, and offline PDF parts catalogs.",
           image: "assets/images/mobile-ai-pai.jpg",
           points: [
-            "Vibration & Acoustic AI (FFT spectrum analysis for pumps, motors & cavitation)",
-            "GET, Undercarriage & Haul-Road monitoring (visual caliper + IMU/GPS scanner)",
-            "Flowmeter-free ΔT hydraulic leak efficiency test + filter & magnet debris analysis"
+            "Predictive PAI Digital Twin, pocket FFT vibration/cavitation analyzer & filter/magnet forensics",
+            "Flowmeter-free ΔT hydraulic leak efficiency test + visual GET/undercarriage & IMU/GPS haul-road scanner",
+            "Operator submission approval inbox, oil lab tracking, MTBF/MTTR KPIs & hourly TCO analytics",
+            "100% offline illustrated OEM PDF parts books, ECU fault code decoder & scheduled PM alarms"
           ]
         },
         {
-          tag: "Mobile Fleet Oversight",
-          title: "Operator Inbox, Oil Lab, KPI & TCO",
-          image: "assets/images/mobile-modules-1.jpg",
+          appCode: "APP 02 · MineTechDriver",
+          accent: "gold",
+          tag: "Heavy Equipment & Drill Rig Operator",
+          title: "2-Min Pre-Start, SMU Photo & Drilling Logs",
+          summary: "Clean, rugged cab interface built to replace paper shift books with fast pre-start checklists, drilling meterage, fuel fills, tyre checks, and photo incidents.",
+          image: "assets/images/mobile-operator.jpg",
           points: [
-            "Review and approve incoming field checklists and photo documentation",
-            "6-domain step-by-step troubleshooting trees & laboratory oil tracking",
-            "Instant visibility into MTBF/MTTR downtime metrics and hourly TCO"
+            "Complete shift pre-start safety & technical checklist in 2–3 minutes + photo-verified SMU hour-meter",
+            "Blast-hole drilling logs: meterage, compressor counter, bailing air velocity & IADC bit changes",
+            "Verified fuel fills, periodic OTR tyre inspections & photographic breakdown/incident reporting",
+            "Live supervisor approval/rejection status tracking directly inside the operator's history tab"
           ]
         },
         {
-          tag: "Offline Workshop Reference",
-          title: "PDF Parts Books, ECU Codes & PM Alerts",
-          image: "assets/images/mobile-modules-2.jpg",
+          appCode: "APP 03 · MineTechPlant",
+          accent: "emerald",
+          tag: "Mineral Processing Plant Inspector",
+          title: "Asset QR Scan, Rotating CBM, Liners & WAV",
+          summary: "Dedicated mineral processing plant field app covering 6 international inspection workflows, offline ML Kit QR verification, and rotating-asset WAV audio capture.",
+          image: "assets/images/mobile-plant.jpg",
           points: [
-            "Offline illustrated OEM PDF parts catalogs right beside the machine",
-            "Instant ECU fault code decoding with zero internet dependency",
-            "Scheduled PM checklists, maintenance standards & technical reminder log"
+            "100% offline on-device QR tag scanning to lock physical presence and open equipment forms instantly",
+            "Rotating equipment CBM (vibration, bearing temp & WAV audio recording) + ultrasonic liner thickness",
+            "SKF greasing logs, breakdown/VFD/HSE fault capture, industrial oil sampling & shift tonnage handover",
+            "Two-way online cloud sync with Desktop Plant HQ plus 100% offline ZIP export/import packages"
+          ]
+        },
+        {
+          appCode: "APP 04 · MineTechWarehouse",
+          accent: "cyan",
+          tag: "Warehouse & Spare Parts QC Officer",
+          title: "5-Gate Authenticity QC, Laser Scan & Rotables",
+          summary: "Completely isolated spare-parts warehouse app engineered to stop counterfeit parts, accelerate bin lookups, enforce core returns, and track rotable passports.",
+          image: "assets/images/mobile-warehouse.jpg",
+          points: [
+            "5-Gate authenticity inspection: offline Barcode/QR/OCR scanner, reference weight scale, checklist & AI compare",
+            "Rotable component CPH passport, rebuild workshop dispatch & automated warranty shortfall hunter",
+            "Instant bin & OEM cross-reference lookup, rapid machine part issuing & core-return accountability",
+            "Procurement PO companion, supplier blacklist warnings, fast cycle counts & desktop-verified offline queue"
           ]
         }
       ]
@@ -2063,9 +2095,9 @@ window.MINETECH_I18N = {
         {
           id: "mobile",
           num: "05",
-          title: "تطبيقات الجوال الميدانية ونهاية القوائم الورقية",
-          subtitle: "تطبيقات المشغل ومهندس الصيانة وأمين المستودع (MineTechWarehouse)، صورة عداد الساعات بلا فرق، FFT والمزامنة المحلية",
-          image: "assets/images/mobile-operator.jpg"
+          title: "منظومة التطبيقات الميدانية الـ 4 (نهاية الأوراق)",
+          subtitle: "4 تطبيقات أندرويد مخصصة جنباً إلى جنب: مهندس الصيانة (MineTechPro)، المشغل والحفر (Driver)، مصنع المعالجة (Plant) والمستودع (Warehouse)",
+          image: "assets/images/mobile-plant.jpg"
         },
         {
           id: "economics",
@@ -2646,56 +2678,72 @@ window.MINETECH_I18N = {
     },
 
     mobile: {
-      eyebrow: "05 / تطبيق الجوال الميداني ونهاية القوائم الورقية",
-      heading: "بيانات ميدانية موثّقة من مقصورة المعدة إلى مهندس الصيانة — بلا فرق ساعة واحدة",
-      intro: "صُمم في واجهتين ميدانيتين خفيفتين لظروف المناجم القاسية؛ وتنتقل التقارير والصور عبر الشبكة أو محلياً بالكامل عبر حزم JSON/ZIP ورموز QR إلى مكتب الاعتماد الهندسي.",
-      paperlessTag: "التوثيق الرقمي للورديات",
+      eyebrow: "05 / منظومة التطبيقات الميدانية الـ 4 ونهاية القوائم الورقية",
+      heading: "4 تطبيقات أندرويد متخصصة لأسطول التعدين والمشغلين ومصنع المعالجة ومستودع القطع — متكاملة ومحلية بالكامل",
+      intro: "بدلاً من تطبيق واحد مزدحم، يمتلك كل دور تشغيلي تطبيقه المستقل والخفيف لظروف المناجم والمصانع الحقيقية؛ مع حفظ محلي كامل ومزامنة ثنائية عبر الشبكة أو حزم ZIP ورموز QR مباشرة إلى المنظومة المكتبية.",
+      paperlessTag: "التوثيق الرقمي الموحد للعمليات",
       paperlessTitle: "لقد انتهى عصر قوائم الفحص الورقية",
-      paperlessBody: "لم تعد النماذج الورقية المتأخرة والمليئة بأخطاء النقل صالحة للمناجم الحديثة. عبر تطبيق مشغل MineTech Pro، يُكمل المشغل خلال دقيقتين إلى ثلاث دقائق فقط في بداية كل وردية قائمة فحص شاملة للسلامة والفحص الفني، ويرسل صوراً ومستندات حقيقية لأي حادث أو تسرب، كما يلتقط صورة حقيقية لعداد ساعات التشغيل (SMU) لضبط استهلاك الوقود ومواعيد تغيير الزيت والصيانة الدورية بدقة تامة ودون اختلاف ساعة واحدة.",
+      paperlessBody: "لم تعد النماذج الورقية المتأخرة والمليئة بالأخطاء صالحة للمناجم ومصانع المعالجة الحديثة. عبر تطبيقات MineTech Pro الأربعة، يمتلك كل فريق أدواته الميدانية الدقيقة: فحص وردية خلال دقيقتين مع صورة عداد الساعات (SMU)، مسح QR لمعدات المصنع وتسجيل صوت WAV، فحص أصالة القطع بـ 5 بوابات في المستودع، وأدوات التشخيص التنبؤي بيد مهندس الصيانة.",
       paperlessHighlights: [
-        { num: "2–3 min", title: "قائمة فحص شاملة ببداية الوردية", desc: "إنجاز فحص السلامة والفحص الفني كاملاً خلال 2 إلى 3 دقائق دون أوراق أو تأخير." },
-        { num: "PHOTO", title: "توثيق بالصور للحوادث والأعطال", desc: "إرسال صور ومستندات فورية من موقع العمل لكل تسرب أو عطل لتسريع قرار الورشة." },
-        { num: "±0 hr", title: "صورة عداد الساعات بلا فرق ساعة", desc: "توثيق بصري لعداد الساعات (SMU) لمراقبة دقيقة للوقود وتغيير الزيت دون أي تفاوت." }
+        { num: "4 APPS", title: "4 تطبيقات مستقلة حسب الدور", desc: "تطبيق مخصص لمهندس الصيانة، مشغل الآليات، مفتش مصنع المعالجة وأمين مستودع قطع الغيار." },
+        { num: "±0 hr", title: "صورة عداد الساعات ومسح QR", desc: "توثيق بصري لعداد الساعات (SMU) ومسح QR للمعدة لإلغاء الأخطاء اليدوية والتقارير الوهمية." },
+        { num: "OFFLINE", title: "عمل محلي 100% بلا إنترنت", desc: "قاعدة بيانات محلية داخل الهاتف ومزامنة عبر الشبكة أو حزم ZIP المضغوطة في المواقع النائية." }
       ],
       screens: [
         {
-          tag: "واجهة مشغل المعدة",
-          title: "فحص بداية الوردية، صورة العداد والحوادث",
-          image: "assets/images/mobile-operator.jpg",
-          points: [
-            "إرسال قائمة فحص شاملة خلال 2-3 دقائق + صورة حقيقية لعداد ساعات التشغيل (SMU) بلا تفاوت",
-            "توثيق أمتار الحفر، عداد الضاغط، سرعة الهواء وتبديل رؤوس الحفر",
-            "تسجيل الوقود، فحص الإطارات وبلاغات الأعطال والحوادث الموثقة بالصور"
-          ]
-        },
-        {
-          tag: "حقيبة مهندس الصيانة",
-          title: "أدوات التشخيص التنبؤي في جيب المهندس",
+          appCode: "APP 01 · MineTechPro",
+          accent: "amber",
+          tag: "مهندس الصيانة ومدير الأسطول",
+          title: "التوأم الرقمي (PAI)، الصوتيات FFT والكتالوج المحلي",
+          summary: "منظومة هندسة صيانة متكاملة على الجوال تضم أكثر من 20 وحدة من التشخيص التنبؤي والهيدروليك حتى كتالوجات PDF بدون إنترنت.",
           image: "assets/images/mobile-ai-pai.jpg",
           points: [
-            "محلل الاهتزاز والصوتيات FFT للمضخات والمحركات وكشف التكهف",
-            "قياس تآكل GET والهيكل السفلي وطرق النقل (الفرجار البصري وIMU/GPS)",
-            "اختبار كفاءة وتسرب الهيدروليك بدون مقياس تدفق (ΔT) وفحص الفلاتر"
+            "التوأم الرقمي PAI، محلل الاهتزاز والصوتيات FFT وفحص شوائب الفلاتر والمغناطيس",
+            "اختبار كفاءة وتسرب الهيدروليك بدون مقياس تدفق (ΔT) + قياس تآكل GET وطرق النقل (IMU/GPS)",
+            "بريد اعتماد تقارير المشغلين، تحاليل الزيت المخبرية، مؤشرات MTBF/MTTR والتكلفة الساعية TCO",
+            "كتالوجات قطع OEM بصيغة PDF بدون إنترنت، فك رموز أعطال ECU وتنبيهات الصيانة الدورية PM"
           ]
         },
         {
-          tag: "إدارة الأسطول المتنقلة",
-          title: "بريد الاعتماد، الزيوت، KPI وTCO",
-          image: "assets/images/mobile-modules-1.jpg",
+          appCode: "APP 02 · MineTechDriver",
+          accent: "gold",
+          tag: "مشغل الآليات الثقيلة والحفارات",
+          title: "فحص بداية الوردية، الحفر وبلاغات الحوادث",
+          summary: "واجهة ميدانية سريعة داخل مقصورة المعدة لإلغاء الدفاتر الورقية وتوثيق الوردية، أمتار الحفر، الوقود، الإطارات والأعطال.",
+          image: "assets/images/mobile-operator.jpg",
           points: [
-            "مراجعة واعتماد التقارير والصور الواردة من مشغلي المعدات في الموقع",
-            "شجرة تشخيص الأعطال متعددة الأقسام ومتابعة تحاليل الزيت المخبرية",
-            "حساب مؤشرات MTBF/MTTR والتكلفة الساعية الشاملة لكل معدة"
+            "إرسال قائمة فحص السلامة والفحص الفني خلال 2–3 دقائق + صورة حقيقية لعداد ساعات التشغيل (SMU)",
+            "توثيق هندسة الحفر: أمتار الثقوب، عداد الضاغط، سرعة هواء التنظيف وتبديل رؤوس الحفر (IADC)",
+            "تسجيل دقيق لتعبئة الوقود، فحص الإطارات التعدينية (OTR) وبلاغات الحوادث والأعطال بالصور",
+            "متابعة فورية لحالة اعتماد أو رفض كل تقرير من مشرف الصيانة داخل سجل المشغل"
           ]
         },
         {
-          tag: "المرجع الميداني بدون إنترنت",
-          title: "كتالوجات PDF، أعطال ECU وجداول PM",
-          image: "assets/images/mobile-modules-2.jpg",
+          appCode: "APP 03 · MineTechPlant",
+          accent: "emerald",
+          tag: "مفتش ومشغل مصنع المعالجة",
+          title: "مسح QR للمعدة، مراقبة CBM، البطانات وWAV",
+          summary: "تطبيق ميداني مخصص لخطوط التكسير والمعالجة بستة تقارير دولية، ماسح QR محلي وتسجيل صوتي WAV للمعدات الدوارة.",
+          image: "assets/images/mobile-plant.jpg",
           points: [
-            "تصفح كتالوجات القطع المصورة PDF محلياً بالكامل بجانب الآلية",
-            "فك رموز أعطال كمبيوتر المعدة ECU فوراً بدون إنترنت",
-            "تنبيهات وقوائم الصيانة الدورية PM ومعايير المستودع الفني"
+            "مسح QR محلي 100% لملصق المعدة لتأكيد التواجد الفعلي وفتح نموذج الفحص فوراً",
+            "مراقبة المعدات الدوارة (الاهتزاز، الحرارة وتسجيل صوت WAV) + قياس سماكة البطانات بالموجات فوق الصوتية",
+            "تسجيل التشحيم SKF، الأعطال ورموز محركات VFD والسلامة، عينات الزيوت وتسليم الوردية والطنّاج",
+            "مزامنة ثنائية عبر الشبكة مع المنظومة المكتبية + تصدير واستيراد محلي بالكامل عبر حزم ZIP"
+          ]
+        },
+        {
+          appCode: "APP 04 · MineTechWarehouse",
+          accent: "cyan",
+          tag: "أمين المستودع ومراقبة جودة القطع (QC)",
+          title: "فحص الأصالة بـ 5 بوابات، الماسح والقطع الدوارة",
+          summary: "بيئة معزولة تماماً لمستودع قطع الغيار لكشف القطع المقلدة، البحث بالرفوف، أذونات الصرف والرجيع وتتبع القطع الدوارة.",
+          image: "assets/images/mobile-warehouse.jpg",
+          points: [
+            "فحص أصالة القطع بـ 5 بوابات: ماسح باركد/QR/OCR محلي، ميزان الوزن المرجعي، القائمة والمقارنة بالذكاء الاصطناعي",
+            "جواز سفر القطع الدوارة (CPH)، إرسال للورش وصائد تلقائي لنقص عمر الضمان",
+            "بحث فوري للرفوف والبدائل المكافئة OEM، صرف سريع للمعدة مع توثيق تعهد تسليم القطعة التالفة",
+            "مرافق المشتريات وأوامر الشراء المفتوحة (PO)، الجرد السريع بالماسح وقائمة محلية معتمدة من المكتب"
           ]
         }
       ]
