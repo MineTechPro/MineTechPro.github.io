@@ -12,6 +12,11 @@ window.MINETECH_I18N = {
     metaDescription: "MineTech Pro v2.0 — سامانه یکپارچه مهندسی نت، پایش وضعیت (PdM)، دوقلوی دیجیتال و انبار ایزوله قطعات یدکی با ۵ گیت اصالت، دوقلوی قطعات گردشی (Rotable) و رادار ضدتقلب؛ حاصل ۲۰ سال تجربه میدانی مهندس غلامرضا نوروزی.",
 
     nav: {
+      offlineBadge: "۱۰۰٪ آفلاین",
+      offlineNoticeLead: "قابل توجه شرکت‌ها و هلدینگ‌هایی که دارای سیاست‌های اختصاصی حفظ اطلاعات هستند:",
+      offlineNoticeBody: "این نرم‌افزار و سامانه به‌صورت کاملاً آفلاین و بدون نیاز به اینترنت، با تمام امکانات و کلیه ماژول‌ها قابل راه‌اندازی می‌باشد.",
+      coverOfflineLead: "نسخه ۱۰۰٪ آفلاین ویژه شرکت‌ها و هلدینگ‌ها:",
+      coverOfflineBody: "قابل راه‌اندازی بدون اینترنت با تمام امکانات و کلیه ماژول‌ها",
       menuBtn: "منو و بخش‌ها",
       closeMenu: "بستن منو",
       panoramaBtn: "نمای کامل معدن",
@@ -1033,6 +1038,11 @@ window.MINETECH_I18N = {
     metaDescription: "MineTech Pro v2.0 — Offline-first Predictive Maintenance (PdM), Digital Twin, and Isolated Spare Parts Warehouse with 5-Gate Authenticity QC, Rotable Component Twin & Anti-Fraud Leakage Radar.",
 
     nav: {
+      offlineBadge: "100% OFFLINE",
+      offlineNoticeLead: "For enterprises and holding groups with dedicated data-protection policies:",
+      offlineNoticeBody: "This software and platform can be deployed 100% offline with zero internet dependency, retaining full features and all modules.",
+      coverOfflineLead: "100% Offline Enterprise Edition:",
+      coverOfflineBody: "Deployable without internet with full features & all modules",
       menuBtn: "Menu",
       closeMenu: "Close",
       panoramaBtn: "Panorama View",
@@ -2054,6 +2064,11 @@ window.MINETECH_I18N = {
     metaDescription: "MineTech Pro v2.0 — منصة الصيانة التنبؤية (PdM)، التوأم الرقمي، والمستودع المعزول لقطع الغيار بـ 5 بوابات لأصالة القطع، توأم القطع الدوارة (Rotable) ورادار مكافحة التسريب والاحتيال.",
 
     nav: {
+      offlineBadge: "أوفلاين 100%",
+      offlineNoticeLead: "عناية الشركات والمجموعات القابضة ذات السياسات الخاصة بحماية المعلومات:",
+      offlineNoticeBody: "يمكن تشغيل هذا البرنامج والمنظومة بشكل كامل دون اتصال بالإنترنت (أوفلاين)، وبكامل الإمكانيات وجميع الوحدات.",
+      coverOfflineLead: "نسخة أوفلاين 100% للشركات والقابضات:",
+      coverOfflineBody: "قابلة للتشغيل دون إنترنت بكامل الإمكانيات وجميع الوحدات",
       menuBtn: "القائمة والأقسام",
       closeMenu: "إغلاق القائمة",
       panoramaBtn: "عرض المنجم الكامل",

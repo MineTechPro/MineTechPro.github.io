@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=2026.4">
+  <link rel="stylesheet" href="styles.css?v=2026.5">
 </head>
 <body class="cover-locked">
 
@@ -42,6 +42,20 @@
        exploring engineering sections.
        ====================================================================== -->
   <header class="top-bar" id="top-bar">
+    <!-- Enterprise Offline & Confidentiality Notice Strip -->
+    <div class="offline-notice-bar" role="region" aria-label="Enterprise Offline Deployment Notice">
+      <div class="offline-notice-inner">
+        <span class="offline-pulse-badge" aria-hidden="true">
+          <span class="offline-pulse-dot"></span>
+          <span data-i18n="nav.offlineBadge">۱۰۰٪ آفلاین</span>
+        </span>
+        <p class="offline-notice-text">
+          <strong class="offline-notice-lead" data-i18n="nav.offlineNoticeLead">قابل توجه شرکت‌ها و هلدینگ‌هایی که دارای سیاست‌های اختصاصی حفظ اطلاعات هستند:</strong>
+          <span class="offline-notice-body" data-i18n="nav.offlineNoticeBody">این نرم‌افزار و سامانه به‌صورت کاملاً آفلاین و بدون نیاز به اینترنت، با تمام امکانات و کلیه ماژول‌ها قابل راه‌اندازی می‌باشد.</span>
+        </p>
+      </div>
+    </div>
+
     <div class="top-bar-inner">
       <button type="button" class="brand-mark" id="brand-home-btn" aria-label="MineTech Pro Panorama">
         <img src="assets/images/logo.png" alt="MineTech Pro" class="brand-logo" width="34" height="34">
@@ -101,6 +115,13 @@
     </div>
 
     <div class="panorama-dock">
+      <div class="cover-offline-strip">
+        <span class="offline-pulse-dot" aria-hidden="true"></span>
+        <p class="cover-offline-text">
+          <strong class="cover-offline-lead" data-i18n="nav.coverOfflineLead">نسخه ۱۰۰٪ آفلاین ویژه شرکت‌ها و هلدینگ‌ها:</strong>
+          <span class="cover-offline-body" data-i18n="nav.coverOfflineBody">قابل راه‌اندازی بدون اینترنت با تمام امکانات و کلیه ماژول‌ها</span>
+        </p>
+      </div>
       <button type="button" class="cover-action-btn" id="cover-enter-btn">
         <span class="cover-action-dot" aria-hidden="true"></span>
         <span class="cover-action-text" data-i18n="nav.exploreCoverBtn">ورود به بخش‌ها و معرفی سامانه</span>
@@ -887,9 +908,9 @@
   </div>
 
   <script src="config.js?v=2026.4"></script>
-  <script src="i18n.js?v=2026.4"></script>
+  <script src="i18n.js?v=2026.5"></script>
   <script src="cinema3d.js"></script>
-  <script src="app.js?v=2026.4"></script>
+  <script src="app.js?v=2026.5"></script>
   <script data-goatcounter="https://minetechpro.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

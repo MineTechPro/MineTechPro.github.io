@@ -34,6 +34,7 @@
 
   // DOM Elements
   const body = document.body;
+  const topBar = document.getElementById("top-bar");
   const siteContent = document.getElementById("site-content");
   const archMenu = document.getElementById("arch-menu");
   const menuOpenBtn = document.getElementById("menu-open-btn");
@@ -92,6 +93,14 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function syncHeaderHeight() {
+    if (!topBar) return;
+    const h = Math.ceil(topBar.getBoundingClientRect().height);
+    if (h > 0) {
+      document.documentElement.style.setProperty("--header-h", h + "px");
+    }
   }
 
   function dict() {
@@ -1066,6 +1075,7 @@
     renderGallery();
     renderVideos();
     bindStaticZoomTriggers();
+    requestAnimationFrame(syncHeaderHeight);
   }
 
   function bindStaticZoomTriggers() {
@@ -1248,6 +1258,13 @@
       if (stored && I18N[stored]) savedLang = stored;
     } catch (_) {}
     setLanguage(savedLang);
+    syncHeaderHeight();
+
+    window.addEventListener("resize", syncHeaderHeight, { passive: true });
+    if (topBar && typeof ResizeObserver === "function") {
+      const headerRo = new ResizeObserver(syncHeaderHeight);
+      headerRo.observe(topBar);
+    }
 
     // Respect direct section hashes if someone shares a deep link (e.g. #plant)
     const initialHash = window.location.hash.replace("#", "").trim();
